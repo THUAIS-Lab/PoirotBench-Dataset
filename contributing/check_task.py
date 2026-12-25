@@ -118,7 +118,9 @@ def validate(names, op, against=None):
     for field in ("title", "difficulty", "solution", "sources", "reuse_terms", "privacy", "scoring_command"):
         need(isinstance(meta.get(field), str) and meta[field].strip(), f"Fill in {field} in task.json")
     need(meta["cleared_for_release"] is True, "Check privacy and permission before marking cleared_for_release true")
-    need(meta["category"] in ("reconstruct", "identify", "estimate"), "Unknown category")
+    category = meta.get("category", "")
+    need(isinstance(category, str) and category.isprintable(), "Use a single line of text for category")
+    category = category.strip() or "undecided"
     need(meta["grading"] in ("automatic", "human", "hybrid"), "Unknown grading method")
     need(type(meta["partial_credit"]) is bool, "Specify partial_credit as true or false")
     rubric = f"tasks/{t}.md"
@@ -165,7 +167,7 @@ def validate(names, op, against=None):
         withheld = [keys,g+"answer.txt",*evidence]
         blind.update(get_hash(f) for f in allowed)
         refs.update(get_hash(f) for f in withheld)
-        rows.append(dict(id=uid, task=t, case=case, category=meta["category"],
+        rows.append(dict(id=uid, task=t, case=case, category=category,
                          condition=c.get("condition",""), level=c.get("level",""),
                          weight=c["weight"], grading=meta["grading"], prompt=prompt, inputs=inputs,
                          ground_truth=keys, rubric=rubric, note=c.get("note",""),
@@ -229,9 +231,11 @@ def pack(root):
 
 
 def report(path, t, digest, rows):
-    """Write only checked IDs and counts. Never copy contributor prose into an issue."""
+    """Keep the submitted family name literal in the Markdown review sheet."""
+    family = rows[0]["category"]
+    ticks = "`" * (1 + max((len(run) for run in re.findall(r"`+", family)), default=0))
     lines = [f"## Review of `{t}`", "", f"Archive SHA-256 `{digest}`", "",
-             f"Family **{rows[0]['category']}** · {rows[0]['grading']} grading · {len(rows)} case(s)",
+             f"Family {ticks} {family} {ticks} · {rows[0]['grading']} grading · {len(rows)} case(s)",
              "", "| Case | Inputs | Evidence files | Weight | Blind run | Reference check |",
              "| --- | ---: | ---: | ---: | --- | --- |"]
     for r in rows:

@@ -13,12 +13,23 @@ body:
     id: category
     attributes:
       label: Task family
+      description: We welcome tasks that span several families or introduce a new one. You may leave this open for review.
       options:
         - Reconstruct
         - Identify
         - Estimate
+        - Cross-family
+        - Propose a new family
     validations:
-      required: true
+      required: false
+  - type: input
+    id: proposed_family
+    attributes:
+      label: Proposed family or combination
+      description: If the three existing families do not fit, name the capability or combination your task tests. You can elaborate in the research question below.
+      placeholder: "For example, causal reasoning or estimation and reconstruction"
+    validations:
+      required: false
   - type: textarea
     id: task
     attributes:

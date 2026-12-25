@@ -8,6 +8,8 @@ We welcome difficult tasks that a person can solve from indirect evidence and an
 | A reusable task | [Prepare the package](contributing/README.md) and choose **Submit a complete task**. No prior proposal or Git experience is required. |
 | An implementation | Link your submission in a pull request. Keep large files in the versioned package. Include the small text files, scoring script, any review sheet, examples and tests for review. |
 
+**Task families are open.** The first release groups tasks into reconstruction, identification and estimation. You can combine families, propose a new one or leave the choice to reviewers. Tell us what your task tests and how to verify the answer.
+
 **Both issues and pull requests are public.** Share only material cleared for public distribution. Do not post personal details, credentials, raw private footage or signed consent forms. If authorization is uncertain, describe the idea without sharing files.
 
 ## What makes a task reusable?

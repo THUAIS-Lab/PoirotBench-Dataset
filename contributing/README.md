@@ -40,7 +40,9 @@ This creates a starter folder. Replace the empty fields and add the actual data.
 | `worksheets/shadow_speed.md` | For human or hybrid grading, add a blank worksheet with observable criteria and list it in `grading_files`. Explain how to convert a completed sheet into fields for your script. |
 | `grading/shadow_speed/examples.json` | An array of responses with fields `id`, `answer`, `points` and `why`. Give a full-credit and zero-credit answer plus at least one partial example if applicable. |
 
-Choose a category from `reconstruct`, `identify`, `estimate` and a grading method from `automatic`, `human`, `hybrid`. Use a positive integer weight per case. Each case needs its own ID, inputs, prompt, answer and evidence. Duplicate the case entry and folders for additional cases. Keep grading files outside all solver directories.
+The `category` field in `task.json` is optional. Use an existing family (`reconstruct`, `identify`, `estimate`), a combination such as `estimate + reconstruct`, or a new name such as `causal reasoning`. Write the name on one line. If you omit it or leave it blank, the kit records `undecided` for review.
+
+Choose a grading method from `automatic`, `human` and `hybrid`. Use a positive integer weight per case. Each case needs its own ID, inputs, prompt, answer and evidence. Duplicate the case entry and folders for additional cases. Keep grading files outside all solver directories.
 
 Your script should accept a new response or a completed set of human judgments, compare the relevant fields and report a case score. Document the expected format, environment and invocation in the rubric. For example, a reviewer can mark each of 20 scene checks as pass or fail. The script awards five points per passed check. A reviewer who marks 14 passes should get 70 points.
 
