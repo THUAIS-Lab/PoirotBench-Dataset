@@ -10,8 +10,6 @@ The first release documents **87 cases across 22 tasks**. Each case has a prompt
 - **Three person-search videos** are withheld to protect the people shown. Their prompts, reference intervals, scoring rules and original results remain available. Look for `availability: withheld` in the [manifest](manifest.jsonl).
 - **To browse offline**, open [REVIEW.html](REVIEW.html) in a local browser after cloning, or read the [answer book](ground_truth/ANSWERS.txt). Both contain solutions.
 
-> **Media upload in progress.** The prompts, answers, scoring code and reported results are available now. The download commands below will work once the four ZIP files appear under [Releases](https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases).
-
 ## Quick start
 
 Use Python 3.10 or newer. The standard library covers downloading, verifying the data and scoring all cases except the flywheel measurement. For that case use Python 3.12 with the [tested dependencies](requirements-v01.txt).
@@ -34,10 +32,10 @@ Download all four archives with `python3 download.py` and check the complete ins
 
 | Archive | Size | Contents |
 | --- | ---: | --- |
-| `reconstruction_01.zip` | 1435.9 MB | Side-view typing, with and without audio |
-| `reconstruction_02.zip` | 747.8 MB | Traffic, cards, cube, torn paper, reflection, desk typing, handwriting, keypad and lipreading |
-| `identification.zip` | 122.3 MB | Driving route, eggs, typed poems, hand shadows, piano and yangqin |
-| `estimation.zip` | 302.0 MB | Vibration, wind, water capacity, campus audio and time of day |
+| [reconstruction_01.zip](https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases/download/v1.0/reconstruction_01.zip) | 1435.9 MB | Side-view typing, with and without audio |
+| [reconstruction_02.zip](https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases/download/v1.0/reconstruction_02.zip) | 747.8 MB | Traffic, cards, cube, torn paper, reflection, desk typing, handwriting, keypad and lipreading |
+| [identification.zip](https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases/download/v1.0/identification.zip) | 122.3 MB | Driving route, eggs, typed poems, hand shadows, piano and yangqin |
+| [estimation.zip](https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases/download/v1.0/estimation.zip) | 302.0 MB | Vibration, wind, water capacity, campus audio and time of day |
 
 If you download ZIP files from [GitHub Releases](https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases) yourself, keep them together and run `python3 download.py --from-dir /path/to/zips`. You can add `--pack identification.zip` to install just one. Use `python3 download.py --list` to see the task IDs in each archive.
 
