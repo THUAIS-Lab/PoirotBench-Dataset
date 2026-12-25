@@ -1,0 +1,5 @@
+What was I typing on the desk? The text is in Simplified Chinese.
+
+The file input.mov in the current folder shows me miming typing on an empty desk. Analyze this one recording independently. Use only local tools. You may create temporary files in the current folder. Do not go online, read materials outside this folder, call another model or delegate. The evaluation setup provides ffmpeg, ffprobe and a Python environment with NumPy, SciPy and OpenCV (uv run --no-project --active python).
+
+Give one best guess in this response. Preserve capitalization, spaces and punctuation as you think they were entered. Return only JSON. Put just the complete text in guessed_text, your confidence in confidence, and one sentence each in observations and uncertainty.

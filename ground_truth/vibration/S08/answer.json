@@ -1,0 +1,69 @@
+{
+  "id": "vibration/S08",
+  "answer": {
+    "hz": [
+      42.6,
+      46.8,
+      34.9,
+      47.0,
+      47.2,
+      46.4,
+      40.5,
+      44.7,
+      41.4,
+      45.4,
+      40.5,
+      41.7,
+      46.5,
+      44.7,
+      46.5,
+      41.3,
+      45.6,
+      40.5,
+      36.2,
+      41.4
+    ],
+    "peaks": [
+      0.785,
+      1.805,
+      2.785,
+      3.505,
+      4.545,
+      5.505,
+      6.225,
+      7.265,
+      8.225,
+      8.945
+    ],
+    "periods": [
+      2.72
+    ],
+    "title": "DJ Billy E · Miami Street Bass",
+    "use": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    "source_video_id": "i47U8RpboOY"
+  },
+  "evidence": [
+    "truth.json"
+  ]
+}

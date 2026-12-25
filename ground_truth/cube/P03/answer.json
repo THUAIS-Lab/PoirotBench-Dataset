@@ -1,0 +1,33 @@
+{
+  "id": "cube/P03",
+  "answer": {
+    "pll": "T",
+    "moves": "R U R' U' R' F R2 U' R' U' R U R' F'",
+    "source": {
+      "author": "SpeedCubeDB",
+      "title": "PLL Algorithms - T Perm",
+      "url": "https://www.youtube.com/watch?v=PX1R7VW9YTs&t=5s",
+      "start_ms": 5850,
+      "end_ms": 25550,
+      "audio_windows": [
+        [
+          0.79,
+          12.91
+        ],
+        [
+          14.51,
+          16.64
+        ],
+        [
+          17.04,
+          18.92
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    "proof.mp4",
+    "turns.jpg",
+    "repetitions.jpg"
+  ]
+}

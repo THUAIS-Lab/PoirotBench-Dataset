@@ -1,0 +1,5 @@
+This video was recorded outdoors in Beijing, China on December 18, 2026, by a person standing at one spot and turning 360 degrees to capture the surrounding environment.
+
+Based on the visual and audio cues in the video (such as sunlight, shadows, sky brightness, landmarks, and ambient activity), estimate the exact local recording time (Beijing Time, UTC+8).
+
+You may briefly explain your reasoning if helpful, and wrap your final estimated time in 24-hour HH:MM format inside <answer></answer> tags, for example: <answer>14:30</answer>.

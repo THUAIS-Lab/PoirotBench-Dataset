@@ -1,0 +1,1 @@
+The target appears from 15 to 19 seconds. The proctor checks the marked subject against the prompt within this interval. No identity label or pixel-level box was supplied.

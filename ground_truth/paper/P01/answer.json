@@ -1,0 +1,1011 @@
+{
+  "id": "paper/P01",
+  "answer": {
+    "sheet_size": [
+      1050,
+      1485
+    ],
+    "pieces": [
+      {
+        "id": "01",
+        "photo_xy": [
+          185,
+          292
+        ],
+        "original_xy_approx": [
+          336.16,
+          904.27
+        ],
+        "clockwise_degrees_approx": -3.6
+      },
+      {
+        "id": "02",
+        "photo_xy": [
+          386,
+          374
+        ],
+        "original_xy_approx": [
+          188.51,
+          1161.55
+        ],
+        "clockwise_degrees_approx": 169.2
+      },
+      {
+        "id": "03",
+        "photo_xy": [
+          556,
+          282
+        ],
+        "original_xy_approx": [
+          202.11,
+          888.51
+        ],
+        "clockwise_degrees_approx": -30.8
+      },
+      {
+        "id": "04",
+        "photo_xy": [
+          805,
+          290
+        ],
+        "original_xy_approx": [
+          977.09,
+          1236.92
+        ],
+        "clockwise_degrees_approx": -6.9
+      },
+      {
+        "id": "05",
+        "photo_xy": [
+          1006,
+          166
+        ],
+        "original_xy_approx": [
+          486.86,
+          765.98
+        ],
+        "clockwise_degrees_approx": 109.3
+      },
+      {
+        "id": "06",
+        "photo_xy": [
+          1047,
+          428
+        ],
+        "original_xy_approx": [
+          778.05,
+          287.41
+        ],
+        "clockwise_degrees_approx": 55.4
+      },
+      {
+        "id": "07",
+        "photo_xy": [
+          1422,
+          254
+        ],
+        "original_xy_approx": [
+          949.74,
+          769.74
+        ],
+        "clockwise_degrees_approx": 13.8
+      },
+      {
+        "id": "08",
+        "photo_xy": [
+          1686,
+          374
+        ],
+        "original_xy_approx": [
+          602.75,
+          69.01
+        ],
+        "clockwise_degrees_approx": -24.7
+      },
+      {
+        "id": "09",
+        "photo_xy": [
+          1842,
+          173
+        ],
+        "original_xy_approx": [
+          66.91,
+          484.3
+        ],
+        "clockwise_degrees_approx": -107.7
+      },
+      {
+        "id": "10",
+        "photo_xy": [
+          2103,
+          466
+        ],
+        "original_xy_approx": [
+          688.17,
+          1200.73
+        ],
+        "clockwise_degrees_approx": -27.8
+      },
+      {
+        "id": "11",
+        "photo_xy": [
+          108,
+          688
+        ],
+        "original_xy_approx": [
+          431.8,
+          1330.63
+        ],
+        "clockwise_degrees_approx": 173.6
+      },
+      {
+        "id": "12",
+        "photo_xy": [
+          461,
+          591
+        ],
+        "original_xy_approx": [
+          628.09,
+          1447.23
+        ],
+        "clockwise_degrees_approx": 76.6
+      },
+      {
+        "id": "13",
+        "photo_xy": [
+          636,
+          490
+        ],
+        "original_xy_approx": [
+          814.89,
+          1173.01
+        ],
+        "clockwise_degrees_approx": 23.4
+      },
+      {
+        "id": "14",
+        "photo_xy": [
+          547,
+          799
+        ],
+        "original_xy_approx": [
+          906.94,
+          87.87
+        ],
+        "clockwise_degrees_approx": 121.8
+      },
+      {
+        "id": "15",
+        "photo_xy": [
+          1309,
+          515
+        ],
+        "original_xy_approx": [
+          952.36,
+          1450.0
+        ],
+        "clockwise_degrees_approx": -72.4
+      },
+      {
+        "id": "16",
+        "photo_xy": [
+          1490,
+          557
+        ],
+        "original_xy_approx": [
+          82.74,
+          72.33
+        ],
+        "clockwise_degrees_approx": -35.2
+      },
+      {
+        "id": "17",
+        "photo_xy": [
+          1637,
+          814
+        ],
+        "original_xy_approx": [
+          698.5,
+          566.25
+        ],
+        "clockwise_degrees_approx": -23.8
+      },
+      {
+        "id": "18",
+        "photo_xy": [
+          1905,
+          711
+        ],
+        "original_xy_approx": [
+          691.54,
+          855.07
+        ],
+        "clockwise_degrees_approx": 34.8
+      },
+      {
+        "id": "19",
+        "photo_xy": [
+          304,
+          997
+        ],
+        "original_xy_approx": [
+          78.78,
+          1372.09
+        ],
+        "clockwise_degrees_approx": 148.1
+      },
+      {
+        "id": "20",
+        "photo_xy": [
+          707,
+          962
+        ],
+        "original_xy_approx": [
+          16.08,
+          993.76
+        ],
+        "clockwise_degrees_approx": -176.1
+      },
+      {
+        "id": "21",
+        "photo_xy": [
+          882,
+          810
+        ],
+        "original_xy_approx": [
+          961.21,
+          603.26
+        ],
+        "clockwise_degrees_approx": -164.9
+      },
+      {
+        "id": "22",
+        "photo_xy": [
+          1259,
+          867
+        ],
+        "original_xy_approx": [
+          688.17,
+          407.98
+        ],
+        "clockwise_degrees_approx": -98.4
+      },
+      {
+        "id": "23",
+        "photo_xy": [
+          1510,
+          1038
+        ],
+        "original_xy_approx": [
+          914.85,
+          1006.53
+        ],
+        "clockwise_degrees_approx": 80.0
+      },
+      {
+        "id": "24",
+        "photo_xy": [
+          1901,
+          1136
+        ],
+        "original_xy_approx": [
+          311.17,
+          550.29
+        ],
+        "clockwise_degrees_approx": 112.3
+      },
+      {
+        "id": "25",
+        "photo_xy": [
+          2067,
+          932
+        ],
+        "original_xy_approx": [
+          409.54,
+          257.08
+        ],
+        "clockwise_degrees_approx": -131.9
+      },
+      {
+        "id": "26",
+        "photo_xy": [
+          2220,
+          896
+        ],
+        "original_xy_approx": [
+          346.02,
+          156.64
+        ],
+        "clockwise_degrees_approx": -134.5
+      }
+    ],
+    "provisional_lines": [
+      "镜 木 雪 星 石 rain 伞 A 马 月 窗",
+      "book 桥 山 蝶 云 desk 猫",
+      "泉 C 门 bird 果 纸 兔 帆 drum",
+      "井 烟 叶 草 灯 H 牛 河 塔. 砖 鱼 风",
+      "moon 盘 岛 船 hand 茶",
+      "鸟 刀 虎 gate 兔 帽 幻 & 火 duck",
+      "梨 jump 水 S 鹿 轮 鞋 star",
+      "沙 墨 盒 树 琴 蓝 this is 笔 钟 K",
+      "blow 花 林 雨 海 shoe 网",
+      "墙 Yes 龙 drum C soap ring 可 以."
+    ],
+    "authoritative_image": "original.png",
+    "ignore_pairs": [
+      "03-09",
+      "05-12",
+      "05-22",
+      "06-24",
+      "06-26",
+      "07-17",
+      "08-25",
+      "09-25",
+      "10-11",
+      "17-24",
+      "18-21",
+      "20-24",
+      "22-25",
+      "24-26"
+    ],
+    "events": [
+      {
+        "event": "T01",
+        "start_s": 3.2,
+        "end_s": 5.93,
+        "pairs": [
+          "09-20",
+          "03-24",
+          "01-24",
+          "05-24",
+          "05-17",
+          "17-18",
+          "07-21"
+        ],
+        "sound_spans_s": [
+          [
+            3.2,
+            5.93
+          ]
+        ],
+        "parent": "A4",
+        "child_a": [
+          "06",
+          "08",
+          "09",
+          "14",
+          "16",
+          "17",
+          "21",
+          "22",
+          "24",
+          "25",
+          "26"
+        ],
+        "child_b": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "07",
+          "10",
+          "11",
+          "12",
+          "13",
+          "15",
+          "18",
+          "19",
+          "20",
+          "23"
+        ]
+      },
+      {
+        "event": "T02",
+        "start_s": 9.33,
+        "end_s": 11.36,
+        "pairs": [
+          "05-18",
+          "05-10",
+          "11-12"
+        ],
+        "sound_spans_s": [
+          [
+            9.33,
+            11.36
+          ]
+        ],
+        "parent": "T01",
+        "child_a": [
+          "01",
+          "02",
+          "03",
+          "05",
+          "11",
+          "19",
+          "20"
+        ],
+        "child_b": [
+          "04",
+          "07",
+          "10",
+          "12",
+          "13",
+          "15",
+          "18",
+          "23"
+        ]
+      },
+      {
+        "event": "T03",
+        "start_s": 17.55,
+        "end_s": 18.85,
+        "pairs": [
+          "08-26",
+          "06-25",
+          "22-24"
+        ],
+        "sound_spans_s": [
+          [
+            17.55,
+            18.85
+          ]
+        ],
+        "parent": "T01",
+        "child_a": [
+          "09",
+          "16",
+          "24",
+          "25",
+          "26"
+        ],
+        "child_b": [
+          "06",
+          "08",
+          "14",
+          "17",
+          "21",
+          "22"
+        ]
+      },
+      {
+        "event": "T04",
+        "start_s": 21.37,
+        "end_s": 22.5,
+        "pairs": [
+          "06-22",
+          "06-21"
+        ],
+        "sound_spans_s": [
+          [
+            21.37,
+            22.5
+          ]
+        ],
+        "parent": "T03",
+        "child_a": [
+          "06",
+          "08",
+          "14"
+        ],
+        "child_b": [
+          "17",
+          "21",
+          "22"
+        ]
+      },
+      {
+        "event": "T05",
+        "start_s": 26.29,
+        "end_s": 27.21,
+        "pairs": [
+          "09-16",
+          "09-26",
+          "24-25"
+        ],
+        "sound_spans_s": [
+          [
+            26.29,
+            27.21
+          ]
+        ],
+        "parent": "T03",
+        "child_a": [
+          "16",
+          "25",
+          "26"
+        ],
+        "child_b": [
+          "09",
+          "24"
+        ]
+      },
+      {
+        "event": "T06",
+        "start_s": 30.64,
+        "end_s": 31.8,
+        "pairs": [
+          "10-18",
+          "13-18",
+          "13-23",
+          "04-23"
+        ],
+        "sound_spans_s": [
+          [
+            30.64,
+            31.8
+          ]
+        ],
+        "parent": "T02",
+        "child_a": [
+          "07",
+          "18",
+          "23"
+        ],
+        "child_b": [
+          "04",
+          "10",
+          "12",
+          "13",
+          "15"
+        ]
+      },
+      {
+        "event": "T07",
+        "start_s": 34.85,
+        "end_s": 36.86,
+        "pairs": [
+          "01-03",
+          "01-02",
+          "02-11",
+          "11-19"
+        ],
+        "sound_spans_s": [
+          [
+            34.85,
+            36.86
+          ]
+        ],
+        "parent": "T02",
+        "child_a": [
+          "02",
+          "03",
+          "19",
+          "20"
+        ],
+        "child_b": [
+          "01",
+          "05",
+          "11"
+        ]
+      },
+      {
+        "event": "T08",
+        "start_s": 41.04,
+        "end_s": 42.08,
+        "pairs": [
+          "04-13",
+          "04-10",
+          "10-15",
+          "12-15"
+        ],
+        "sound_spans_s": [
+          [
+            41.04,
+            42.08
+          ]
+        ],
+        "parent": "T06",
+        "child_a": [
+          "04",
+          "15"
+        ],
+        "child_b": [
+          "10",
+          "12",
+          "13"
+        ]
+      },
+      {
+        "event": "T09",
+        "start_s": 47.13,
+        "end_s": 47.88,
+        "pairs": [
+          "16-26"
+        ],
+        "sound_spans_s": [
+          [
+            47.13,
+            47.88
+          ]
+        ],
+        "parent": "T05",
+        "child_a": [
+          "16"
+        ],
+        "child_b": [
+          "25",
+          "26"
+        ]
+      },
+      {
+        "event": "T10",
+        "start_s": 51.64,
+        "end_s": 52.52,
+        "pairs": [
+          "09-24"
+        ],
+        "sound_spans_s": [
+          [
+            51.64,
+            52.52
+          ]
+        ],
+        "parent": "T05",
+        "child_a": [
+          "09"
+        ],
+        "child_b": [
+          "24"
+        ]
+      },
+      {
+        "event": "T11",
+        "start_s": 56.96,
+        "end_s": 58.2,
+        "pairs": [
+          "01-05",
+          "05-11"
+        ],
+        "sound_spans_s": [
+          [
+            56.96,
+            58.2
+          ]
+        ],
+        "parent": "T07",
+        "child_a": [
+          "05"
+        ],
+        "child_b": [
+          "01",
+          "11"
+        ]
+      },
+      {
+        "event": "T12",
+        "start_s": 63.4,
+        "end_s": 64.54,
+        "pairs": [
+          "03-20",
+          "02-20",
+          "19-20"
+        ],
+        "sound_spans_s": [
+          [
+            63.4,
+            64.54
+          ]
+        ],
+        "parent": "T07",
+        "child_a": [
+          "20"
+        ],
+        "child_b": [
+          "02",
+          "03",
+          "19"
+        ]
+      },
+      {
+        "event": "T13",
+        "start_s": 70.41,
+        "end_s": 73.76,
+        "pairs": [
+          "17-22",
+          "21-22"
+        ],
+        "sound_spans_s": [
+          [
+            70.41,
+            70.86
+          ],
+          [
+            72.0,
+            72.44
+          ],
+          [
+            73.46,
+            73.76
+          ]
+        ],
+        "parent": "T04",
+        "child_a": [
+          "22"
+        ],
+        "child_b": [
+          "17",
+          "21"
+        ]
+      },
+      {
+        "event": "T14",
+        "start_s": 76.62,
+        "end_s": 80.89,
+        "pairs": [
+          "06-08",
+          "06-14"
+        ],
+        "sound_spans_s": [
+          [
+            76.62,
+            76.99
+          ],
+          [
+            77.77,
+            78.07
+          ],
+          [
+            79.26,
+            79.86
+          ],
+          [
+            80.61,
+            80.89
+          ]
+        ],
+        "parent": "T04",
+        "child_a": [
+          "06"
+        ],
+        "child_b": [
+          "08",
+          "14"
+        ]
+      },
+      {
+        "event": "T15",
+        "start_s": 84.64,
+        "end_s": 85.03,
+        "pairs": [
+          "10-12"
+        ],
+        "sound_spans_s": [
+          [
+            84.64,
+            85.03
+          ]
+        ],
+        "parent": "T08",
+        "child_a": [
+          "12"
+        ],
+        "child_b": [
+          "10",
+          "13"
+        ]
+      },
+      {
+        "event": "T16",
+        "start_s": 87.92,
+        "end_s": 88.44,
+        "pairs": [
+          "10-13"
+        ],
+        "sound_spans_s": [
+          [
+            87.92,
+            88.44
+          ]
+        ],
+        "parent": "T15",
+        "child_a": [
+          "13"
+        ],
+        "child_b": [
+          "10"
+        ]
+      },
+      {
+        "event": "T17",
+        "start_s": 92.68,
+        "end_s": 93.04,
+        "pairs": [
+          "02-19"
+        ],
+        "sound_spans_s": [
+          [
+            92.68,
+            93.04
+          ]
+        ],
+        "parent": "T12",
+        "child_a": [
+          "19"
+        ],
+        "child_b": [
+          "02",
+          "03"
+        ]
+      },
+      {
+        "event": "T18",
+        "start_s": 97.6,
+        "end_s": 98.13,
+        "pairs": [
+          "07-18",
+          "18-23"
+        ],
+        "sound_spans_s": [
+          [
+            97.6,
+            98.13
+          ]
+        ],
+        "parent": "T06",
+        "child_a": [
+          "18"
+        ],
+        "child_b": [
+          "07",
+          "23"
+        ]
+      },
+      {
+        "event": "T19",
+        "start_s": 100.77,
+        "end_s": 101.11,
+        "pairs": [
+          "07-23"
+        ],
+        "sound_spans_s": [
+          [
+            100.77,
+            101.11
+          ]
+        ],
+        "parent": "T18",
+        "child_a": [
+          "07"
+        ],
+        "child_b": [
+          "23"
+        ]
+      },
+      {
+        "event": "T20",
+        "start_s": 106.79,
+        "end_s": 107.08,
+        "pairs": [
+          "01-11"
+        ],
+        "sound_spans_s": [
+          [
+            106.79,
+            107.08
+          ]
+        ],
+        "parent": "T11",
+        "child_a": [
+          "01"
+        ],
+        "child_b": [
+          "11"
+        ]
+      },
+      {
+        "event": "T21",
+        "start_s": 111.45,
+        "end_s": 111.76,
+        "pairs": [
+          "04-15"
+        ],
+        "sound_spans_s": [
+          [
+            111.45,
+            111.76
+          ]
+        ],
+        "parent": "T08",
+        "child_a": [
+          "04"
+        ],
+        "child_b": [
+          "15"
+        ]
+      },
+      {
+        "event": "T22",
+        "start_s": 115.4,
+        "end_s": 115.57,
+        "pairs": [
+          "02-03"
+        ],
+        "sound_spans_s": [
+          [
+            115.4,
+            115.57
+          ]
+        ],
+        "parent": "T17",
+        "child_a": [
+          "02"
+        ],
+        "child_b": [
+          "03"
+        ]
+      },
+      {
+        "event": "T23",
+        "start_s": 119.88,
+        "end_s": 120.51,
+        "pairs": [
+          "25-26"
+        ],
+        "sound_spans_s": [
+          [
+            119.88,
+            120.51
+          ]
+        ],
+        "parent": "T09",
+        "child_a": [
+          "25"
+        ],
+        "child_b": [
+          "26"
+        ]
+      },
+      {
+        "event": "T24",
+        "start_s": 125.07,
+        "end_s": 125.37,
+        "pairs": [
+          "17-21"
+        ],
+        "sound_spans_s": [
+          [
+            125.07,
+            125.37
+          ]
+        ],
+        "parent": "T13",
+        "child_a": [
+          "21"
+        ],
+        "child_b": [
+          "17"
+        ]
+      },
+      {
+        "event": "T25",
+        "start_s": 131.23,
+        "end_s": 131.54,
+        "pairs": [
+          "08-14"
+        ],
+        "sound_spans_s": [
+          [
+            131.23,
+            131.54
+          ]
+        ],
+        "parent": "T14",
+        "child_a": [
+          "08"
+        ],
+        "child_b": [
+          "14"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    "events.csv",
+    "layout.png",
+    "original.png",
+    "piece_ids.jpg",
+    "pieces.csv",
+    "text_reference.txt"
+  ]
+}

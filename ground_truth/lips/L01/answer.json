@@ -1,0 +1,14 @@
+{
+  "id": "lips/L01",
+  "answer": {
+    "text": "味道很丰富，这是重庆人很喜欢的早餐",
+    "source_interval_s": [
+      407.95,
+      416.6
+    ],
+    "reading_en": "There are so many flavors. This is a breakfast people in Chongqing really like."
+  },
+  "evidence": [
+    "with_audio.mp4"
+  ]
+}

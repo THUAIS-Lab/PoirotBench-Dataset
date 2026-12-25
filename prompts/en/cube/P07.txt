@@ -1,0 +1,5 @@
+In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.

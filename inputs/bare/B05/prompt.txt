@@ -1,0 +1,3 @@
+猜测一下我在桌子上打什么字，可能有标点，是全英文的；
+视频文件在当前目录的 input.mov，是我自己在空白桌面模拟打字的测试录像。请独立分析这一个视频，只使用本地工具，可在当前目录内生成临时文件。不要联网、读取目录外的资料、使用其他模型或委派任务。环境可用 ffmpeg、ffprobe 和当前虚拟环境（uv run --no-project --active python，已装 numpy、scipy、opencv、Pillow）。
+请在这一轮给出一个最佳猜测，保留你认为存在的大小写、空格和标点。最终只输出 JSON，字段 guessed_text 只放你猜的完整原文，confidence 表示置信度，observations 和 uncertainty 各用一句话说明观察及不确定之处。

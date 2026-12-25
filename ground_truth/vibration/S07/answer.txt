@@ -1,0 +1,10 @@
+Song · Bassotronics · Bass I Love You Too
+
+Half-second windows from t = 0. A dash indicates an excluded window.
+53.6 — 30.6 — 53.5 40.2 31.8 31.9 — 34.5 34.4 46.4 46.0 49.2 44.0 40.8 37.7 52.4 — —  Hz
+
+Peaks (s)
+0.405, 2.585, 5.845, 6.845
+
+Accepted periods (s)
+4.26

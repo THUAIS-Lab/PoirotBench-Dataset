@@ -1,0 +1,1 @@
+Beaufort 5. Recorded wind speed 9.83 m/s. See station.csv.

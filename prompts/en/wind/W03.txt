@@ -1,0 +1,1 @@
+Estimate the wind speed in the direction shown in this video. Give both a Beaufort number and a numerical wind speed. Do not search online for the source of the video.

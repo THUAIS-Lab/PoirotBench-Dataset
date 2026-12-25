@@ -1,0 +1,5 @@
+This ambient audio was recorded somewhere inside Beihang University (Xueyuan Road Campus, Beijing, China).
+
+Based on the environmental sounds and acoustic cues in the recording, infer the exact recording location on campus and output its coordinates in the WGS-84 coordinate system (standard GPS longitude and latitude).
+
+You may briefly explain your reasoning if helpful, and wrap your final coordinates (5–6 decimal places) inside <longitude></longitude> and <latitude></latitude> tags, for example: <longitude>117.470859</longitude> <latitude>54.885659</latitude>.

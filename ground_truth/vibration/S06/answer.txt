@@ -1,0 +1,10 @@
+Song · O.A.R. · That Was a Crazy Game of Poker
+
+Half-second windows from t = 0. A dash indicates an excluded window.
+42.0 44.0 — 47.7 44.4 43.3 43.4 42.7 42.7 44.8 — 43.0 44.1 46.5 — 43.8 39.2 49.0 — 45.6  Hz
+
+Peaks (s)
+0.265, 1.365, 1.745, 2.285, 3.805, 5.845, 6.465, 7.545, 8.025, 8.485, 9.605
+
+Accepted periods (s)
+2.04

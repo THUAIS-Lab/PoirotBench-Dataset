@@ -1,0 +1,33 @@
+{
+  "id": "cube/P04",
+  "answer": {
+    "pll": "H",
+    "moves": "M2 U' M2 U2 M2 U' M2",
+    "source": {
+      "author": "SpeedCubeDB",
+      "title": "PLL Algorithms - H Perm",
+      "url": "https://www.youtube.com/watch?v=pmA8ToRfOXQ&t=4s",
+      "start_ms": 4640,
+      "end_ms": 19560,
+      "audio_windows": [
+        [
+          0.92,
+          8.69
+        ],
+        [
+          9.99,
+          12.17
+        ],
+        [
+          12.55,
+          14.38
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    "proof.mp4",
+    "turns.jpg",
+    "repetitions.jpg"
+  ]
+}

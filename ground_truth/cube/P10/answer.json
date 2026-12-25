@@ -1,0 +1,33 @@
+{
+  "id": "cube/P10",
+  "answer": {
+    "pll": "Z",
+    "moves": "M2 U' M2 U' M' U2 M2 U2 M'",
+    "source": {
+      "author": "SpeedCubeDB",
+      "title": "PLL Algorithms - Z Perm",
+      "url": "https://www.youtube.com/watch?v=I0haU9Z2MeA&t=5s",
+      "start_ms": 5930,
+      "end_ms": 19720,
+      "audio_windows": [
+        [
+          1.14,
+          8.07
+        ],
+        [
+          8.68,
+          10.79
+        ],
+        [
+          11.12,
+          13.35
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    "proof.mp4",
+    "turns.jpg",
+    "repetitions.jpg"
+  ]
+}

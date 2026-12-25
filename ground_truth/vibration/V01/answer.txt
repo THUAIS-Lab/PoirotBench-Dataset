@@ -1,0 +1,6 @@
+The frequency varies over time. Use the strongest peak from 20 to 120 Hz over the reported interval in wheel.wav. Example windows in seconds and their measured peaks
+
+4.9104–5.9067 s    75.614929 Hz
+4.9067–5.9067 s    75.614929 Hz
+4.8000–5.9000 s    75.546265 Hz
+4.4067–5.9067 s    75.424194 Hz

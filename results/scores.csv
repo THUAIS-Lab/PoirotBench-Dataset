@@ -1,0 +1,24 @@
+﻿id,task,category,in_mean,Astra Max,Astra Ultra,Gemini Neon,GLM 5.4
+traffic,Traffic,Reconstruct,1,46.67,40.00,38.33,18.33
+cards,Dealt hands,Reconstruct,1,94.44,94.44,94.44,88.89
+cube,Cube turns from sound,Reconstruct,1,50.00,40.00,10.00,0.00
+paper,Torn page,Reconstruct,1,53.93,39.47,0.00,0.00
+reflection,Room in a bottle,Reconstruct,1,70.00,65.00,75.00,20.00
+bare,Typing on a desk,Reconstruct,1,89.54,79.09,39.34,0.76
+side,Side-view typing,Reconstruct,1,20.44,62.53,1.42,0.00
+letter,Pixelated text,Reconstruct,1,62.65,61.50,54.56,17.97
+phone,Hidden keypad,Reconstruct,1,100.00,90.91,54.55,9.09
+lips,Lipreading,Reconstruct,1,4.17,10.83,7.87,0.00
+wheel,Driving route,Identify,1,100.00,100.00,100.00,0.00
+eggs,Egg matching,Identify,1,25.00,0.00,25.00,25.00
+person,Person search,Identify,1,66.67,66.67,66.67,0.00
+poem,Typed poems,Identify,1,100.00,75.00,0.00,0.00
+shadow,Hand shadows,Identify,1,50.00,12.50,12.50,0.00
+piano,Piano keys,Identify,1,58.33,33.33,0.00,0.00
+yangqin,Silent yangqin,Identify,1,33.33,33.33,0.00,0.00
+vibration,Silent vibrations,Estimate,1,64.71,61.29,64.00,42.90
+wind,Wind force,Estimate,1,0.00,0.00,50.00,25.00
+pour,Water capacity,Estimate,1,63.10,78.10,58.60,14.00
+location,Campus audio,Estimate,1,86.58,84.61,51.69,36.84
+time,Time of day,Estimate,1,40.00,41.67,66.11,30.56
+MEAN,All tasks,,,58.16,53.19,39.55,14.97

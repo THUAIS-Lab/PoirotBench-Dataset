@@ -1,0 +1,9 @@
+{
+  "id": "time/T01",
+  "answer": {
+    "local_time": "13:10",
+    "date": "2026-12-18",
+    "zone": "UTC+08:00"
+  },
+  "evidence": []
+}

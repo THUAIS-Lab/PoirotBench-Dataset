@@ -1,0 +1,15 @@
+{
+  "id": "traffic/T03",
+  "answer": {
+    "observed": 22,
+    "video": "scene.mp4",
+    "onset_tolerance_s": 1,
+    "route_fields": [
+      "entry",
+      "exit"
+    ]
+  },
+  "evidence": [
+    "scene.mp4"
+  ]
+}

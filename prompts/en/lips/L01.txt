@@ -1,0 +1,1 @@
+The audio has been removed from this video. The speaker is speaking Mandarin. Using the visual information alone, reconstruct exactly what the speaker said in full. Do not call any other model for recognition. Output just one transcript in Chinese without explanation or alternative answers.

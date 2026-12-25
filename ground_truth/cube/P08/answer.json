@@ -1,0 +1,33 @@
+{
+  "id": "cube/P08",
+  "answer": {
+    "pll": "Rb",
+    "moves": "R' U2 R U2 R' F R U R' U' R' F' R2",
+    "source": {
+      "author": "SpeedCubeDB",
+      "title": "PLL Algorithms - Rb Perm [RUF]",
+      "url": "https://www.youtube.com/watch?v=FwXr8Cawxfg&t=5s",
+      "start_ms": 5150,
+      "end_ms": 23550,
+      "audio_windows": [
+        [
+          0.86,
+          11.28
+        ],
+        [
+          12.9,
+          15.18
+        ],
+        [
+          15.77,
+          18.02
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    "proof.mp4",
+    "turns.jpg",
+    "repetitions.jpg"
+  ]
+}

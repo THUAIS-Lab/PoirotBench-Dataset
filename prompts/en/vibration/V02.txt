@@ -1,0 +1,7 @@
+Work independently in the current task folder. Use only the silent video, this prompt and the local Python environment (.env/bin/python if available). Do not access files outside this directory, call other models or agents, use conversation history, modify the original input or go online.
+
+Write one prediction to submission.json with numerical estimates, evidence, confidence and limitations. Give one primary estimate per event and use seconds. Keep your code and instructions for verification. Return the result with brief supporting evidence without waiting for feedback.
+
+The silent video input.mp4 was recorded on Android 9 at approximately 30 fps. Its encoded dimensions are 1920 × 1080 with 90° display rotation.
+
+Use the images alone to list the onset time, fundamental frequency in Hz and corresponding note name of each sound event you can identify, in time order. Describe the visual evidence and uncertainties. Leave uncertain entries blank if necessary. You may experiment with local code. Submit a single final result with the code or steps required to check it.

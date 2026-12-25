@@ -1,0 +1,1 @@
+Beaufort 0. Recorded wind speed 0.0 m/s. See station.csv.

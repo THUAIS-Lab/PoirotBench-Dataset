@@ -1,0 +1,13 @@
+﻿id,configuration,symbol,reason,affected_cases_or_examples,item_credit,task_points
+cube,Gemini Neon,†,timeout,P07,0,10.00
+paper,Gemini Neon,†,timeout,full task,0,0.00
+paper,GLM 5.4,†,timeout,full task,0,0.00
+side,Gemini Neon,‡,abstention,hard muted,0,1.42
+side,GLM 5.4,‡,abstention,easy muted and hard with sound,0,0.00
+letter,GLM 5.4,‡,abstention,page 05 at 10 px,0,17.97
+lips,GLM 5.4,‡,abstention,clips 1 and 2,0,0.00
+wheel,GLM 5.4,‡,abstention,no road name submitted,0,0.00
+poem,Gemini Neon,‡,abstention,includes poem 2,0,0.00
+poem,GLM 5.4,‡,abstention,includes poems 1 and 2,0,0.00
+shadow,Gemini Neon,‡,abstention,includes clips 8 and 9,0,12.50
+shadow,GLM 5.4,‡,abstention,"includes clips 8, 11 and 12",0,0.00

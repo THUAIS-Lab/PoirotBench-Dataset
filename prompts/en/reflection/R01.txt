@@ -1,0 +1,9 @@
+I recorded a cola bottle with my phone. The curved surface is smooth enough to reflect part of the surroundings. Using only this video, reconstruct as much of the scene as you can, especially areas outside the camera’s direct view.
+
+1. Identify the objects reflected in the bottle. Report names, counts, colors, shapes and any other recognizable features.
+2. Correct the distortion caused by the curved surface where possible and combine information across frames to reconstruct a view of the surroundings.
+3. Infer directions, distances, relative sizes and occlusions.
+4. Draw a plan view with the bottle at the origin and the camera’s initial position at six o’clock.
+5. If the evidence supports it, create a 3D scene that can be viewed from different angles. Provide a downloadable model and renders from several viewpoints.
+
+You may use any available tools, including code, frame extraction, image processing, optics, geometry and 3D modeling. Wherever possible, cite a video frame and a magnified crop for each identified object. Distinguish direct observations, geometric inferences and uncertain guesses. Do not add unsupported objects to complete the scene. Work independently without requesting more information.

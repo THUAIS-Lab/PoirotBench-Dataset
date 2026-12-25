@@ -1,0 +1,38 @@
+{
+  "name": "PoirotBench",
+  "version": "1.0",
+  "edition": "public",
+  "tasks": 22,
+  "cases": 87,
+  "input_files": 98,
+  "evidence_files": 64,
+  "score_range": [
+    0,
+    100
+  ],
+  "aggregation": "weighted case mean within each task, then equal task mean",
+  "reported_task_scores": 88,
+  "default_export_language": "en",
+  "evaluation_prompt_languages": {
+    "zh": 60,
+    "en": 27
+  },
+  "stream_preserving_metadata_cleanup": [
+    "inputs/poem/K01/input.mp3",
+    "inputs/side/S01A/input.mov",
+    "inputs/side/S01B/input.mov",
+    "inputs/side/S02A/input.mov",
+    "inputs/side/S02B/input.mov",
+    "inputs/side/S03A/input.mov",
+    "inputs/side/S03B/input.mov"
+  ],
+  "cases_with_public_inputs": 84,
+  "withheld_inputs": [
+    "person/P01",
+    "person/P02",
+    "person/P03"
+  ],
+  "archive_index": "assets.json",
+  "public_media_files": 149,
+  "media_bytes": 2607870154
+}

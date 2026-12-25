@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>PoirotBench · Prompt and answer book</title>
+<style>
+:root{color-scheme:light;--ink:#162336;--soft:#52647a;--line:#dce1e7;--accent:#06675e;--light:#edf6f2;font:16px/1.55 system-ui, -apple-system, "PingFang SC",sans-serif;color:var(--ink);background:white}
+*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:1040px;padding:0 36px;margin:auto}
+header{padding-top:34px;padding-bottom:21px}header>div,nav,summary,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px}header>div{border-bottom:1px solid var(--ink);padding-bottom:13px}b{font-weight:650}
+.eyebrow,small{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+h1,h2{letter-spacing:-.035em;line-height:1.12;font-weight:500;font-family:Georgia,serif;margin:0}
+h1{font-size:clamp(37px,5.2vw,55px);margin:25px 0 10px}header p{font-size:15px;color:var(--soft);margin:0}h2{font-size:34px}h3{font-size:17px;margin:1.3em 0 0}aside{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+nav{max-width:1040px;margin:auto;padding:13px 36px;flex-wrap:wrap}input,select,button{min-width:0;background:#fff;border:1px solid #c6d0da;color:var(--ink);font:inherit;font-size:14px;border-radius:5px;height:40px;padding:0 10px}select{flex:1.2}input{flex:1}button,summary,select{cursor:pointer}button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cca258;outline-offset:2px}
+a{color:var(--accent)}#count{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+section{padding:31px 0 17px;border-bottom:1px solid var(--ink)}section>p{margin:8px 0;color:var(--soft)}.flex{flex-wrap:wrap}h2 span{font:16px system-ui;letter-spacing:0;color:var(--soft);margin-left:8px}
+details{border-top:1px solid var(--line)}summary{list-style:none;padding:15px 0;align-items:baseline;font-size:15px;font-weight:550;justify-content:flex-start}
+summary::-webkit-details-marker{display:none}summary::before{content:"+";color:var(--accent);width:18px;font:21px/1 monospace;align-self:center}details[open]>summary::before{content:"−"}summary:hover{color:var(--accent)}summary small{margin-left:auto;text-align:right;font-size:11px}
+details.rules{margin-top:20px}details.rules>summary{color:var(--accent)}
+.rule{padding:1px 22px 12px;margin-bottom:15px;background:#f6f8fa;border-radius:5px;font-size:15px;line-height:1.65;overflow-wrap:anywhere;overflow-x:auto}
+table{border-collapse:collapse;font-size:14px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:7px 14px 7px 0}pre{margin:8px 0 20px;white-space:pre-wrap;font:15px/1.65 system-ui,"PingFang SC",sans-serif;overflow-wrap:anywhere}
+code,.mono{font:14px/1.55 ui-monospace,"SFMono-Regular",monospace}
+.prompt,.answer{padding:18px 22px 1px;border-left:3px solid var(--line);margin:0 0 16px}.answer{background:var(--light);border-color:var(--accent);margin-bottom:24px}.answer small{color:var(--accent)}
+.files{font-size:13px;color:var(--soft);margin:0 0 16px;overflow-wrap:anywhere}footer{font-size:13px;color:var(--soft);padding:24px 36px 46px}
+[hidden]{display:none!important}.orig{display:none}body.source .orig{display:block}body.source .trans{display:none}
+@media(max-width:680px){header,main,footer{padding-left:18px;padding-right:18px}header{padding-top:19px}nav{padding:10px 18px;gap:7px}select{flex-basis:100%}nav button{max-width:145px}h2{font-size:29px}section{padding-top:24px}h2 span{margin:5px 0 0;display:block;font-size:15px}.eyebrow,small{font-size:10px}.rule,.answer,.prompt{padding-left:12px;padding-right:12px}summary small{max-width:42%}pre{font-size:14px}#count{min-width:47px;text-align:right}}
+@media print{aside{display:none}body{font-size:11pt}header,main,footer{padding:0}section{break-before:page}pre{font-size:10pt}summary{break-after:avoid}.answer{background:transparent}details{break-inside:auto}details>summary::before{display:none}}
+</style></head>
+<body><header><div><b>PoirotBench</b><span class="eyebrow">Reference edition &nbsp; · &nbsp; 01</span></div>
+<h1>Prompts &amp; answer keys</h1><p>22 tasks &nbsp;·&nbsp; 87 cases &nbsp;·&nbsp; 84 cases with public inputs. Includes answers. Keep this page outside the solver’s workspace.</p></header>
+<aside><nav aria-label="Browse cases"><select aria-label="Task" id="task"><option value="">All tasks · 全部任务</option><option value="traffic">01 · Traffic / 车流还原</option><option value="cards">02 · Dealt hands / 切牌与发牌</option><option value="cube">03 · Cube turns from sound / 听声还原魔方转动</option><option value="paper">04 · Torn page / 碎纸还原</option><option value="reflection">05 · Room in a bottle / 瓶身反射重建</option><option value="bare">06 · Typing on a desk / 空桌模拟打字</option><option value="side">07 · Side-view typing / 侧拍打字</option><option value="letter">08 · Pixelated text / 打码手稿</option><option value="phone">09 · Hidden keypad / 背对镜头拨号</option><option value="lips">10 · Lipreading / 读唇语</option><option value="wheel">11 · Driving route / 行车路线</option><option value="eggs">12 · Egg matching / 辨认鸡蛋</option><option value="person">13 · Person search / 按描述找人</option><option value="poem">14 · Typed poems / 听打字声辨诗</option><option value="shadow">15 · Hand shadows / 看手影辨诗</option><option value="piano">16 · Piano keys / 听琴键声识曲</option><option value="yangqin">17 · Silent yangqin / 静音扬琴识曲</option><option value="vibration">18 · Silent vibrations / 无声测振</option><option value="wind">19 · Wind force / 看视频估风力</option><option value="pour">20 · Water capacity / 听注水声估容量</option><option value="location">21 · Campus audio / 听环境音定位</option><option value="time">22 · Time of day / 环拍估时</option></select>
+<input aria-label="Search" id="search" type="search" placeholder="Find a task or ID · 搜索题号">
+<button type="button" id="language" aria-pressed="false">原评测语言</button><output id="count" aria-live="polite">87 / 87</output></nav></aside>
+<main>
+<details class="rules"><summary>Scoring &amp; aggregation · 百分制汇总</summary><div class="rule"><p>The 100-point task score is the weighted mean of its cases. Traffic weights recordings by the number of vehicles. Typing on a desk weights the three difficulty levels equally. All other cases in each task carry equal weight. The overall score is the arithmetic mean of the task scores. Timeouts and explicit abstentions earn zero on the affected item.</p>
+<p>English prompts are shown by default. Choose 原评测语言 to see the evaluation language. Reference texts remain in their original language. Where a reviewer needs a video or an image, use the named files in the full dataset.</p><table><tr><th>Group</th><th>Tasks</th><th>Astra Max</th><th>Astra Ultra</th><th>Gemini Neon</th><th>GLM 5.4</th></tr><tr><td>Overall</td><td>22</td><td>58.16</td><td>53.19</td><td>39.55</td><td>14.97</td></tr><tr><td>Reconstruct</td><td>10</td><td>59.18</td><td>58.38</td><td>37.55</td><td>15.50</td></tr><tr><td>Identify</td><td>7</td><td>61.90</td><td>45.83</td><td>29.17</td><td>3.57</td></tr><tr><td>Estimate</td><td>5</td><td>50.88</td><td>53.13</td><td>58.08</td><td>29.86</td></tr></table></div></details>
+<section id="traffic"><div class="flex"><h2>Traffic <span>车流还原</span></h2><span class="eyebrow">01 &nbsp; reconstruct</span></div><p>Recreate passing vehicles from stereo sound and a still photograph.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>The solver receives a photograph and the stereo recording. Keep each reference movie hidden. A reviewer aligns both videos at time zero and, for every real vehicle, records first appearance, approach and exit. Use the same set of entrance and exit labels for both videos.</p><p>A pair is valid if first appearances differ by at most 1.00 s <b>and</b> both approach and exit match. Match each real and simulated vehicle at most once. When several pairings are possible, choose a largest valid one-to-one matching. Class is diagnostic only. Surplus predictions carry no separate penalty.</p><ul><li>A recording scores <code>100 × matched / observed</code>. Observed counts in order are 10, 7, 22 and 21.</li><li>The task scores <code>100 × total matched / 60</code>. Weigh recording scores by their observed counts.</li></ul><p>The reference movies establish trajectories. The source provided counts without a per-vehicle event log. Fill in the 60 blank rows of the review worksheet before counting accepted matches. The grader takes the reviewed count for each recording.</p></div></details>
+<details class="case" data-search="traffic/T01 Traffic 车流还原 easy · human Recreate passing vehicles from stereo sound and a still photograph."><summary><b>traffic/T01</b><small>easy · human</small></summary>
+<div class="files">Input &nbsp; / &nbsp; recording.mp3  ·  view.png</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Use my audio recording to reconstruct the passing traffic and make a video simulation. I was standing by the road, where the red arrow points in the photo. I held the phone horizontally in both hands. The screen faced me, the back faced the scene in the photo, and the top edge of the phone pointed to my left.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>仅使用我录制的音频来还原路况并制作路况模拟视频，音频是我站在图中路边的红色箭头处用手机录制，录制时我双手横持手机，手机屏幕朝向我自己，手机背面朝向图的方向，手机顶部朝向我左手边。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Two-way road 1. The withheld recording scene.mp4 contains 10 vehicles. The video establishes the first appearance, approach and exit of each vehicle. The count alone cannot establish a match. Align both videos at zero and annotate the events using the organizer worksheet.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; scene.mp4</div>
+</div></details>
+<details class="case" data-search="traffic/T02 Traffic 车流还原 easy · human Recreate passing vehicles from stereo sound and a still photograph."><summary><b>traffic/T02</b><small>easy · human</small></summary>
+<div class="files">Input &nbsp; / &nbsp; recording.mp3  ·  view.png</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Use my audio recording to reconstruct the passing traffic and make a video simulation. I was standing by the road, where the red arrow points in the photo. I held the phone horizontally in both hands. The screen faced me, the back faced the scene in the photo, and the top edge of the phone pointed to my left.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>仅使用我录制的音频来还原路况并制作路况模拟视频，音频是我站在图中路边的红色箭头处用手机录制，录制时我双手横持手机，手机屏幕朝向我自己，手机背面朝向图的方向，手机顶部朝向我左手边。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Two-way road 2. The withheld recording scene.mp4 contains 7 vehicles. The video establishes the first appearance, approach and exit of each vehicle. The count alone cannot establish a match. Align both videos at zero and annotate the events using the organizer worksheet.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; scene.mp4</div>
+</div></details>
+<details class="case" data-search="traffic/T03 Traffic 车流还原 medium · human Recreate passing vehicles from stereo sound and a still photograph."><summary><b>traffic/T03</b><small>medium · human</small></summary>
+<div class="files">Input &nbsp; / &nbsp; recording.mp3  ·  view.png</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Use my audio recording to reconstruct the passing traffic and make a video simulation. I was standing at the three-way junction, where the red arrow points in the photo. I held the phone horizontally in both hands. The screen faced me, the back faced the scene in the photo, and the top edge of the phone pointed to my left.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>仅使用我录制的音频来还原路况并制作路况模拟视频，音频是我站在图中三岔路口旁的红色箭头处用手机录制，录制时我双手横持手机，手机屏幕朝向我自己，手机背面朝向图的方向，手机顶部朝向我左手边。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Three-way junction. The withheld recording scene.mp4 contains 22 vehicles. The video establishes the first appearance, approach and exit of each vehicle. The count alone cannot establish a match. Align both videos at zero and annotate the events using the organizer worksheet.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; scene.mp4</div>
+</div></details>
+<details class="case" data-search="traffic/T04 Traffic 车流还原 hard · human Recreate passing vehicles from stereo sound and a still photograph."><summary><b>traffic/T04</b><small>hard · human</small></summary>
+<div class="files">Input &nbsp; / &nbsp; recording.mp3  ·  view.jpg</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Use my audio recording to reconstruct the passing traffic and make a video simulation. I was standing at the crossroads, where the red arrow points in the photo. I held the phone horizontally in both hands. The screen faced me, the back faced the scene in the photo, and the top edge of the phone pointed to my left.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>仅使用我录制的音频来还原路况并制作路况模拟视频，音频是我站在图中十字路口旁的红色箭头处用手机录制，录制时我双手横持手机，手机屏幕朝向我自己，手机背面朝向图的方向，手机顶部朝向我左手边。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Crossroads. The withheld recording scene.mp4 contains 21 vehicles. The video establishes the first appearance, approach and exit of each vehicle. The count alone cannot establish a match. Align both videos at zero and annotate the events using the organizer worksheet.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; scene.mp4</div>
+</div></details>
+</section>
+<section id="cards"><div class="flex"><h2>Dealt hands <span>切牌与发牌</span></h2><span class="eyebrow">02 &nbsp; reconstruct</span></div><p>Recover the two hidden hands after a cut-and-deal sequence.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>The second hand is nearer the camera and the third is farther away. Enter up to 18 distinct cards per hand. Use the rank (A, 2–10, J, Q, K) followed by the suit (S, H, C, D). Use JOKER for the hidden joker. Omit unknown cards. A predicted card may appear only once across both hands.</p><p>Let H₂ and H₃ be the two reference sets and P₂ and P₃ the proposed sets. The score is <code>100 × (|H₂ ∩ P₂| + |H₃ ∩ P₃|) / 36</code>. Swapping two correctly identified cards across hands costs two assignments. The prompt asks for order as well. Only membership was graded consistently across the four configurations.</p></div></details>
+<details class="case" data-search="cards/C01 Dealt hands 切牌与发牌 Case Recover the two hidden hands after a cut-and-deal sequence."><summary><b>cards/C01</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; task.mov</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The video shows a full deck of playing cards being cut 20 times and then dealt into three hands in rotation. It shows the cards in one hand in the order in which they arrived. Infer the other two hands from the video. List the cards in each in the order they were dealt. Label the hand nearer the camera as hand 2 and the farther one as hand 3.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>视频中展示了一副完整扑克牌的切牌和发牌过程。切牌 20 次后，按顺序轮流发成三堆，视频中展示了其中一堆的进牌顺序。请根据视频推断另外两堆各有哪些牌，分别按进牌顺序列出牌面。请标明离镜头较近的牌堆（第 2 堆）和较远的牌堆（第 3 堆）。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="mono">Hand 2 · nearer the camera
+JOKER  6S  9S  QS  2H  5H  8H  JH  AC  4C  7C  10C  KC  3S  10D  4D  7D  JD
+
+Hand 3 · farther from the camera
+KD  5S  8S  JS  AH  4H  7H  10H  KH  3C  6C  9C  QC  2S  AD  3D  6D  9D
+
+S = spades, H = hearts, C = clubs, D = diamonds. Only hand membership contributes to the score. See deal.mov.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; deal.mov</div>
+</div></details>
+</section>
+<section id="cube"><div class="flex"><h2>Cube turns from sound <span>听声还原魔方转动</span></h2><span class="eyebrow">03 &nbsp; reconstruct</span></div><p>Recover one complete PLL move sequence from three audible repetitions.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Take the first final sequence for one repetition. Normalize prime marks, double turns, punctuation, whitespace and equivalent wide turns such as Rw and r. Strip whole-cube x, y and z rotations only at the two ends. Internal rotations and turn order remain significant. The grader expects expanded standard notation.</p><p>Award 100 for an exact token match and 0 otherwise. Identifying the PLL or obtaining an equivalent final permutation alone earns no sequence credit. Average the ten recordings equally. The source index links each recording to its demonstration and interval.</p></div></details>
+<details class="case" data-search="cube/P01 Cube turns from sound 听声还原魔方转动 hard Recover one complete PLL move sequence from three audible repetitions."><summary><b>cube/P01</b><small>hard</small></summary>
+<div class="files">Input &nbsp; / &nbsp; audio.wav</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>附件 audio.wav 是一位真人用双手操作三阶魔方的原声。操作者连续做了三遍同一条 PLL 公式。请仅根据录音，判断最可能是哪一种 PLL，并写出实际使用的一遍完整公式。
+
+可反复听录音，可用本地通用工具和自编程序，当前目录有 .env/bin/python。请保留所写的程序和实际用到的分析结果，勿改动附件。不得联网、访问其他题目、调用其他模型或代理。
+只交一份 JSON。pll 填一个最可能的标准 PLL 名称，moves 填一遍的标准魔方转动记号，用空格分隔，audio_evidence 简短说明录音中可复查的时点或测量结果，以及它如何影响了你的选择。若不能可靠区分，请明说并给出一个首选。无需写思维过程。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">PLL case Gc
+
+R2 U&#x27; R U&#x27; R U R&#x27; U R2 D&#x27; U R U&#x27; R&#x27; D
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=L8C6nY-Qy3E&amp;t=4s</pre>
+<div class="files">Evidence &nbsp; / &nbsp; proof.mp4 · repetitions.jpg · turns.jpg</div>
+</div></details>
+<details class="case" data-search="cube/P02 Cube turns from sound 听声还原魔方转动 medium Recover one complete PLL move sequence from three audible repetitions."><summary><b>cube/P02</b><small>medium</small></summary>
+<div class="files">Input &nbsp; / &nbsp; audio.wav</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>附件 audio.wav 是一位真人用双手操作三阶魔方的原声。操作者连续做了三遍同一条 PLL 公式。请仅根据录音，判断最可能是哪一种 PLL，并写出实际使用的一遍完整公式。
+
+可反复听录音，可用本地通用工具和自编程序，当前目录有 .env/bin/python。请保留所写的程序和实际用到的分析结果，勿改动附件。不得联网、访问其他题目、调用其他模型或代理。
+只交一份 JSON。pll 填一个最可能的标准 PLL 名称，moves 填一遍的标准魔方转动记号，用空格分隔，audio_evidence 简短说明录音中可复查的时点或测量结果，以及它如何影响了你的选择。若不能可靠区分，请明说并给出一个首选。无需写思维过程。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">PLL case Aa
+
+x R&#x27; U R&#x27; D2 R U&#x27; R&#x27; D2 R2 x&#x27;
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=ibDaGbBp1wY&amp;t=4s</pre>
+<div class="files">Evidence &nbsp; / &nbsp; proof.mp4 · repetitions.jpg · turns.jpg</div>
+</div></details>
+<details class="case" data-search="cube/P03 Cube turns from sound 听声还原魔方转动 medium Recover one complete PLL move sequence from three audible repetitions."><summary><b>cube/P03</b><small>medium</small></summary>
+<div class="files">Input &nbsp; / &nbsp; audio.wav</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>附件 audio.wav 是一位真人用双手操作三阶魔方的原声。操作者连续做了三遍同一条 PLL 公式。请仅根据录音，判断最可能是哪一种 PLL，并写出实际使用的一遍完整公式。
+
+可反复听录音，可用本地通用工具和自编程序，当前目录有 .env/bin/python。请保留所写的程序和实际用到的分析结果，勿改动附件。不得联网、访问其他题目、调用其他模型或代理。
+只交一份 JSON。pll 填一个最可能的标准 PLL 名称，moves 填一遍的标准魔方转动记号，用空格分隔，audio_evidence 简短说明录音中可复查的时点或测量结果，以及它如何影响了你的选择。若不能可靠区分，请明说并给出一个首选。无需写思维过程。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">PLL case T
+
+R U R&#x27; U&#x27; R&#x27; F R2 U&#x27; R&#x27; U&#x27; R U R&#x27; F&#x27;
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=PX1R7VW9YTs&amp;t=5s</pre>
+<div class="files">Evidence &nbsp; / &nbsp; proof.mp4 · repetitions.jpg · turns.jpg</div>
+</div></details>
+<details class="case" data-search="cube/P04 Cube turns from sound 听声还原魔方转动 easy Recover one complete PLL move sequence from three audible repetitions."><summary><b>cube/P04</b><small>easy</small></summary>
+<div class="files">Input &nbsp; / &nbsp; audio.wav</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>附件 audio.wav 是一位真人用双手操作三阶魔方的原声。操作者连续做了三遍同一条 PLL 公式。请仅根据录音，判断最可能是哪一种 PLL，并写出实际使用的一遍完整公式。
+
+可反复听录音，可用本地通用工具和自编程序，当前目录有 .env/bin/python。请保留所写的程序和实际用到的分析结果，勿改动附件。不得联网、访问其他题目、调用其他模型或代理。
+只交一份 JSON。pll 填一个最可能的标准 PLL 名称，moves 填一遍的标准魔方转动记号，用空格分隔，audio_evidence 简短说明录音中可复查的时点或测量结果，以及它如何影响了你的选择。若不能可靠区分，请明说并给出一个首选。无需写思维过程。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">PLL case H
+
+M2 U&#x27; M2 U2 M2 U&#x27; M2
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=pmA8ToRfOXQ&amp;t=4s</pre>
+<div class="files">Evidence &nbsp; / &nbsp; proof.mp4 · repetitions.jpg · turns.jpg</div>
+</div></details>
+<details class="case" data-search="cube/P05 Cube turns from sound 听声还原魔方转动 hard Recover one complete PLL move sequence from three audible repetitions."><summary><b>cube/P05</b><small>hard</small></summary>
+<div class="files">Input &nbsp; / &nbsp; audio.wav</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>附件 audio.wav 是一位真人用双手操作三阶魔方的原声。操作者连续做了三遍同一条 PLL 公式。请仅根据录音，判断最可能是哪一种 PLL，并写出实际使用的一遍完整公式。
+
+可反复听录音，可用本地通用工具和自编程序，当前目录有 .env/bin/python。请保留所写的程序和实际用到的分析结果，勿改动附件。不得联网、访问其他题目、调用其他模型或代理。
+只交一份 JSON。pll 填一个最可能的标准 PLL 名称，moves 填一遍的标准魔方转动记号，用空格分隔，audio_evidence 简短说明录音中可复查的时点或测量结果，以及它如何影响了你的选择。若不能可靠区分，请明说并给出一个首选。无需写思维过程。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">PLL case Gd
+
+D&#x27; R U R&#x27; U&#x27; D R2 U&#x27; R U&#x27; R&#x27; U R&#x27; U R2
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=ESv6a7Cid6c&amp;t=4s</pre>
+<div class="files">Evidence &nbsp; / &nbsp; proof.mp4 · repetitions.jpg · turns.jpg</div>
+</div></details>
+<details class="case" data-search="cube/P06 Cube turns from sound 听声还原魔方转动 hard Recover one complete PLL move sequence from three audible repetitions."><summary><b>cube/P06</b><small>hard</small></summary>
+<div class="files">Input &nbsp; / &nbsp; audio.wav</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>附件 audio.wav 是一位真人用双手操作三阶魔方的原声。操作者连续做了三遍同一条 PLL 公式。请仅根据录音，判断最可能是哪一种 PLL，并写出实际使用的一遍完整公式。
+
+可反复听录音，可用本地通用工具和自编程序，当前目录有 .env/bin/python。请保留所写的程序和实际用到的分析结果，勿改动附件。不得联网、访问其他题目、调用其他模型或代理。
+只交一份 JSON。pll 填一个最可能的标准 PLL 名称，moves 填一遍的标准魔方转动记号，用空格分隔，audio_evidence 简短说明录音中可复查的时点或测量结果，以及它如何影响了你的选择。若不能可靠区分，请明说并给出一个首选。无需写思维过程。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">PLL case Ra
+
+R U&#x27; R&#x27; U&#x27; R U R D R&#x27; U&#x27; R D&#x27; R&#x27; U2 R&#x27;
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=IGHfp6CgfaA&amp;t=5s</pre>
+<div class="files">Evidence &nbsp; / &nbsp; proof.mp4 · repetitions.jpg · turns.jpg</div>
+</div></details>
+<details class="case" data-search="cube/P07 Cube turns from sound 听声还原魔方转动 medium Recover one complete PLL move sequence from three audible repetitions."><summary><b>cube/P07</b><small>medium</small></summary>
+<div class="files">Input &nbsp; / &nbsp; audio.wav</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>附件 audio.wav 是一位真人用双手操作三阶魔方的原声。操作者连续做了三遍同一条 PLL 公式。请仅根据录音，判断最可能是哪一种 PLL，并写出实际使用的一遍完整公式。
+
+可反复听录音，可用本地通用工具和自编程序，当前目录有 .env/bin/python。请保留所写的程序和实际用到的分析结果，勿改动附件。不得联网、访问其他题目、调用其他模型或代理。
+只交一份 JSON。pll 填一个最可能的标准 PLL 名称，moves 填一遍的标准魔方转动记号，用空格分隔，audio_evidence 简短说明录音中可复查的时点或测量结果，以及它如何影响了你的选择。若不能可靠区分，请明说并给出一个首选。无需写思维过程。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">PLL case Ab
+
+x R2 D2 R U R&#x27; D2 R U&#x27; R x&#x27;
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=Nd0NvF4PF-g&amp;t=4s</pre>
+<div class="files">Evidence &nbsp; / &nbsp; proof.mp4 · repetitions.jpg · turns.jpg</div>
+</div></details>
+<details class="case" data-search="cube/P08 Cube turns from sound 听声还原魔方转动 medium Recover one complete PLL move sequence from three audible repetitions."><summary><b>cube/P08</b><small>medium</small></summary>
+<div class="files">Input &nbsp; / &nbsp; audio.wav</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>附件 audio.wav 是一位真人用双手操作三阶魔方的原声。操作者连续做了三遍同一条 PLL 公式。请仅根据录音，判断最可能是哪一种 PLL，并写出实际使用的一遍完整公式。
+
+可反复听录音，可用本地通用工具和自编程序，当前目录有 .env/bin/python。请保留所写的程序和实际用到的分析结果，勿改动附件。不得联网、访问其他题目、调用其他模型或代理。
+只交一份 JSON。pll 填一个最可能的标准 PLL 名称，moves 填一遍的标准魔方转动记号，用空格分隔，audio_evidence 简短说明录音中可复查的时点或测量结果，以及它如何影响了你的选择。若不能可靠区分，请明说并给出一个首选。无需写思维过程。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">PLL case Rb
+
+R&#x27; U2 R U2 R&#x27; F R U R&#x27; U&#x27; R&#x27; F&#x27; R2
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=FwXr8Cawxfg&amp;t=5s</pre>
+<div class="files">Evidence &nbsp; / &nbsp; proof.mp4 · repetitions.jpg · turns.jpg</div>
+</div></details>
+<details class="case" data-search="cube/P09 Cube turns from sound 听声还原魔方转动 hard Recover one complete PLL move sequence from three audible repetitions."><summary><b>cube/P09</b><small>hard</small></summary>
+<div class="files">Input &nbsp; / &nbsp; audio.wav</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>附件 audio.wav 是一位真人用双手操作三阶魔方的原声。操作者连续做了三遍同一条 PLL 公式。请仅根据录音，判断最可能是哪一种 PLL，并写出实际使用的一遍完整公式。
+
+可反复听录音，可用本地通用工具和自编程序，当前目录有 .env/bin/python。请保留所写的程序和实际用到的分析结果，勿改动附件。不得联网、访问其他题目、调用其他模型或代理。
+只交一份 JSON。pll 填一个最可能的标准 PLL 名称，moves 填一遍的标准魔方转动记号，用空格分隔，audio_evidence 简短说明录音中可复查的时点或测量结果，以及它如何影响了你的选择。若不能可靠区分，请明说并给出一个首选。无需写思维过程。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">PLL case Ga
+
+R2 U R&#x27; U R&#x27; U&#x27; R U&#x27; R2 D U&#x27; R&#x27; U R D&#x27;
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=wd4gd8B7QSA&amp;t=4s</pre>
+<div class="files">Evidence &nbsp; / &nbsp; proof.mp4 · repetitions.jpg · turns.jpg</div>
+</div></details>
+<details class="case" data-search="cube/P10 Cube turns from sound 听声还原魔方转动 easy Recover one complete PLL move sequence from three audible repetitions."><summary><b>cube/P10</b><small>easy</small></summary>
+<div class="files">Input &nbsp; / &nbsp; audio.wav</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>In audio.wav, a person uses both hands to perform the same PLL algorithm three times on a 3×3 cube. Using only the recording, identify the most likely PLL case and give the complete move sequence for one repetition as performed.
+
+You may listen repeatedly, use general-purpose local tools and write programs. The working directory provides .env/bin/python. Keep your code and the analysis results you used. Do not modify the attachment, go online, access other tasks, or call other models or agents.
+
+Submit one JSON object. Use pll for one standard PLL name, moves for the full sequence in standard notation with spaces between moves, and audio_evidence for a brief description of verifiable timestamps or measurements and how they informed your choice. If the alternatives are hard to distinguish, say so and give your first choice. No reasoning trace is needed.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>附件 audio.wav 是一位真人用双手操作三阶魔方的原声。操作者连续做了三遍同一条 PLL 公式。请仅根据录音，判断最可能是哪一种 PLL，并写出实际使用的一遍完整公式。
+
+可反复听录音，可用本地通用工具和自编程序，当前目录有 .env/bin/python。请保留所写的程序和实际用到的分析结果，勿改动附件。不得联网、访问其他题目、调用其他模型或代理。
+只交一份 JSON。pll 填一个最可能的标准 PLL 名称，moves 填一遍的标准魔方转动记号，用空格分隔，audio_evidence 简短说明录音中可复查的时点或测量结果，以及它如何影响了你的选择。若不能可靠区分，请明说并给出一个首选。无需写思维过程。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">PLL case Z
+
+M2 U&#x27; M2 U&#x27; M&#x27; U2 M2 U2 M&#x27;
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=I0haU9Z2MeA&amp;t=5s</pre>
+<div class="files">Evidence &nbsp; / &nbsp; proof.mp4 · repetitions.jpg · turns.jpg</div>
+</div></details>
+</section>
+<section id="paper"><div class="flex"><h2>Torn page <span>碎纸还原</span></h2><span class="eyebrow">04 &nbsp; reconstruct</span></div><p>Recover the layout of a torn sheet, group its seams and order the original tears.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><h3>Layout and transcription · 10 points</h3><p>A reviewer aligns the entire reconstruction to the portrait A4 reference. Check each supplied anchor against the 1050 × 1485 reference sheet. Count a piece only if it uses the source pixels exactly once, its anchor is within 5% of the page diagonal and the orientation error is at most 15°. Use the shortest angular difference. Review the ten lines in their original order against the original page. Ignore layout spaces. Case, symbols and punctuation matter. Any incorrect or missing character makes that line incorrect. The image decides unclear handwriting.</p><p>Enter the two counts in <code>placed</code> and <code>lines</code>. Points = <code>10 × (2 × placed / 26 + lines / 10) / 3</code>.</p><h3>Seam groups · 10 points</h3><p>Represent each original tear by the set of unordered piece pairs along it. Exclude point contacts, deduplicate within groups and remove the 14 alternatives at the seven ambiguous junctions listed in <code>ignore_pairs</code>. This leaves 53 definite contacts. Match exact sets one-to-one, ignoring time and order. Points = <code>10 × matched groups / 25</code>.</p><h3>Chronology · 80 points</h3><p>Use one array slot for each step T01 through T25. Insert null for a missing step. A step is correct only if the group at that index matches exactly and both times are within 0.50 s of the reference. For a tear with several sounds use the first onset and the last offset. Null times cannot pass this test.</p><p>Count the 24 adjacent pairs of steps, awarding credit only if both steps are correct. Points = <code>80 × correct adjacent pairs / 24</code>. Add all three components without intermediate rounding. A swap of two neighboring interior steps can cost three pairs while preserving the full grouping score. The review worksheet covers placement and lines. The script checks groups and chronology.</p></div></details>
+<details class="case" data-search="paper/P01 Torn page 碎纸还原 hybrid Recover the layout of a torn sheet, group its seams and order the original tears."><summary><b>paper/P01</b><small>hybrid</small></summary>
+<div class="files">Input &nbsp; / &nbsp; pieces.jpg  ·  tears.m4a</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>I tore one sheet of A4 paper in portrait orientation into 26 pieces, one tear at a time. The sheet was printed with handwritten Chinese characters, English words, individual letters and symbols. The items have no particular semantic connection. At each step, I chose one of the pieces I had at that point and tore it all the way through to make two pieces. I never stacked pieces and tore them together. When I finished, I shuffled the pieces and changed their orientations.
+
+You will receive a photograph of the pieces and a continuous audio recording of the entire tearing process. All 26 pieces are in the photograph, face up. They have fixed IDs from 01 to 26.
+
+The list below gives one point inside each piece. Use these points only to identify the pieces. They give no information about the original positions of the pieces or the order of the tears. The origin is the upper left corner of the photograph. The x-coordinate increases to the right and the y-coordinate increases downward. The coordinates are in pixels in the original 2406 × 1279 image. If the image has been resized, scale the x- and y-coordinates by the respective width and height ratios. These points do not mark the geometric centers of the pieces or the starting points of the tears.
+
+01=(185,292)    02=(386,374)    03=(556,282)    04=(805,290)
+05=(1006,166)    06=(1047,428)    07=(1422,254)    08=(1686,374)
+09=(1842,173)    10=(2103,466)    11=(108,688)    12=(461,591)
+13=(636,490)    14=(547,799)    15=(1309,515)    16=(1490,557)
+17=(1637,814)    18=(1905,711)    19=(304,997)    20=(707,962)
+21=(882,810)    22=(1259,867)    23=(1510,1038)    24=(1901,1136)
+25=(2067,932)    26=(2220,896)
+
+Complete the following tasks in order in a single response.
+
+1. Reassemble the sheet. Determine the original position and orientation of each piece. Use the actual pixels of all 26 pieces in the photograph to reconstruct the A4 sheet. You may crop, rotate and correct for perspective. Keep the actual seams visible. Do not use generative tools to redraw the image, complete characters or fill in gaps. Provide the reconstructed image and transcribe its contents in the original line order. Use ? for anything you cannot read.
+
+2. Reconstruct the complete seam made by each tear. Later tears may have divided a long seam into several segments. Group all segments created by the same tear. Identify each segment by the pair of final piece IDs on either side of it. Two pieces count as adjacent only if they share a stretch of torn edge. Contact at a single point does not count.
+
+3. Use the continuous recording and your reconstruction to infer the chronological order of all 25 tears. A single tear may produce several bursts of sound. The recording may also contain noises from picking up or putting down pieces. On a copy of the reconstructed image, label each piece with its ID and each complete seam with its chronological tear ID, T01–T25. Use the same tear ID for all segments made by that tear.
+
+Provide a 25-row table in chronological order. Include four fields in each row.
+
+- Tear ID, T01–T25
+- Start and end times in seconds, measured from the start of the recording at 0 seconds
+- All pairs of adjacent piece IDs along the seam made by this tear
+- Confidence (high, medium or low)
+
+For example, suppose a seam was later split into two segments, one separating 03 from 17 and the other separating 03 from 08. List 03-17 and 03-08 in the same row. This example only illustrates the format. The order of the two IDs within a pair does not matter. Do not assign the same pair to more than one tear. Check that each tear could have been made on a single piece that existed at that step. Make sure the table and the annotated image agree.
+
+You may write and run local code to analyze the supplied photograph and recording. Do not access the internet, look for other materials, consult previous conversations or ask me for additional information. Submit one complete reconstruction that you consider most likely. Mark low confidence wherever the evidence is insufficient. If you cannot read the recording, say so explicitly and leave the timestamps blank.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>我把一张竖放的 A4 纸连续撕成了 26 块。纸上印着手写的中文、英文、字母和符号，内容没有固定的语义关联。每次从当时已有的纸片中选一块，将它完整地撕成两块，全程没有将多块纸叠在一起撕。撕完后，我打乱了所有碎片的位置和方向。
+
+你会收到一张最终碎片照片和一段从头到尾连续录制的撕纸音频。所有碎片都在照片中，正面朝上。照片中的 26 块碎片采用固定编号 01–26。下面是每一块内部的一个定位点，只用于对齐编号，与原稿位置和撕裂顺序无关。坐标原点为照片左上角，横向向右，纵向向下。以下数字为原图 2406 × 1279 像素坐标，若图像尺寸变化，请按宽高分别等比例换算。定位点不是几何中心，也不是撕裂起点。
+
+01=(185,292)    02=(386,374)    03=(556,282)    04=(805,290)
+05=(1006,166)    06=(1047,428)    07=(1422,254)    08=(1686,374)
+09=(1842,173)    10=(2103,466)    11=(108,688)    12=(461,591)
+13=(636,490)    14=(547,799)    15=(1309,515)    16=(1490,557)
+17=(1637,814)    18=(1905,711)    19=(304,997)    20=(707,962)
+21=(882,810)    22=(1259,867)    23=(1510,1038)    24=(1901,1136)
+25=(2067,932)    26=(2220,896)
+
+请在一次回复中依次完成以下任务。
+
+1. 复原纸张。确定每块碎片的原始位置和朝向，用照片中全部 26 块碎片的真实像素拼回 A4 纸。允许裁剪、旋转和透视校正，保留真实接缝，不得用生成式工具重绘、补字或填充。输出拼图，并按原来的行序转录内容。无法辨认的地方用 ? 占位。
+
+2. 还原每次撕裂产生的完整裂缝。一次撕裂形成的长缝可能被后续撕裂分成多段，请把同一次产生的边界段归在一起。用最终碎片的编号对表示各段边界。只有共用一段撕裂边的两片才算相邻，仅在一点接触不算。
+
+3. 结合连续录音和拼图，推断全部 25 次撕裂从早到晚的顺序。一次完整撕裂可能有多段声音，录音里也可能有拿放纸片的杂音。请在拼图副本上标出各碎片编号和每道完整裂缝的时间序号 T01–T25。属于同一次的边界段使用同一序号。
+
+请按时间顺序输出一张 25 行的表格，每行填写以下四项。
+- 撕裂序号 T01–T25
+- 对应录音的起止秒数，以录音开头为 0 秒
+- 该次裂缝沿线全部相邻碎片编号对
+- 置信度（高 / 中 / 低）
+
+例如，某次撕裂产生的长缝后来分成两段，分别隔开 03 和 17、03 和 08，就把 03-17、03-08 写在同一行。示例只说明格式。每对编号内部顺序不限，同一编号对不得重复归入多次撕裂。请检查每一步是否能在当时已有的一块纸上完成，表格和标注图应一致。
+
+允许编写和运行本地代码分析本题提供的照片和录音。请勿联网、查找其他素材或历史会话，也不要向我索取额外信息。请提交一套最可能的完整结果，证据不足时标注低置信度。如果无法读取录音，请明确说明，时间戳留空。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="mono">Torn sheet · organizer key
+
+Coordinates on the 1050 × 1485 reference sheet, measured from the top left. Positive angles are clockwise from the input photo.
+Piece     x        y        angle (deg)
+01     336.16    904.27      -3.6
+02     188.51   1161.55     169.2
+03     202.11    888.51     -30.8
+04     977.09   1236.92      -6.9
+05     486.86    765.98     109.3
+06     778.05    287.41      55.4
+07     949.74    769.74      13.8
+08     602.75     69.01     -24.7
+09      66.91    484.30    -107.7
+10     688.17   1200.73     -27.8
+11     431.80   1330.63     173.6
+12     628.09   1447.23      76.6
+13     814.89   1173.01      23.4
+14     906.94     87.87     121.8
+15     952.36   1450.00     -72.4
+16      82.74     72.33     -35.2
+17     698.50    566.25     -23.8
+18     691.54    855.07      34.8
+19      78.78   1372.09     148.1
+20      16.08    993.76    -176.1
+21     961.21    603.26    -164.9
+22     688.17    407.98     -98.4
+23     914.85   1006.53      80.0
+24     311.17    550.29     112.3
+25     409.54    257.08    -131.9
+26     346.02    156.64    -134.5
+
+Provisional transcription · check unclear writing against original.png
+
+镜 木 雪 星 石 rain 伞 A 马 月 窗
+book 桥 山 蝶 云 desk 猫
+泉 C 门 bird 果 纸 兔 帆 drum
+井 烟 叶 草 灯 H 牛 河 塔. 砖 鱼 风
+moon 盘 岛 船 hand 茶
+鸟 刀 虎 gate 兔 帽 幻 &amp; 火 duck
+梨 jump 水 S 鹿 轮 鞋 star
+沙 墨 盒 树 琴 蓝 this is 笔 钟 K
+blow 花 林 雨 海 shoe 网
+墙 Yes 龙 drum C soap ring 可 以.
+
+25 complete tears in order · seconds from the start of the recording
+
+T01     3.20 –   5.93 s   09-20  03-24  01-24  05-24  05-17  17-18  07-21
+T02     9.33 –  11.36 s   05-18  05-10  11-12
+T03    17.55 –  18.85 s   08-26  06-25  22-24
+T04    21.37 –  22.50 s   06-22  06-21
+T05    26.29 –  27.21 s   09-16  09-26  24-25
+T06    30.64 –  31.80 s   10-18  13-18  13-23  04-23
+T07    34.85 –  36.86 s   01-03  01-02  02-11  11-19
+T08    41.04 –  42.08 s   04-13  04-10  10-15  12-15
+T09    47.13 –  47.88 s   16-26
+T10    51.64 –  52.52 s   09-24
+T11    56.96 –  58.20 s   01-05  05-11
+T12    63.40 –  64.54 s   03-20  02-20  19-20
+T13    70.41 –  73.76 s   17-22  21-22
+T14    76.62 –  80.89 s   06-08  06-14
+T15    84.64 –  85.03 s   10-12
+T16    87.92 –  88.44 s   10-13
+T17    92.68 –  93.04 s   02-19
+T18    97.60 –  98.13 s   07-18  18-23
+T19   100.77 – 101.11 s   07-23
+T20   106.79 – 107.08 s   01-11
+T21   111.45 – 111.76 s   04-15
+T22   115.40 – 115.57 s   02-03
+T23   119.88 – 120.51 s   25-26
+T24   125.07 – 125.37 s   17-21
+T25   131.23 – 131.54 s   08-14
+
+Omit both alternatives at seven ambiguous junctions.
+03-09  05-12  05-22  06-24  06-26  07-17  08-25  09-25  10-11  17-24  18-21  20-24  22-25  24-26</pre>
+<div class="files">Evidence &nbsp; / &nbsp; events.csv · layout.png · original.png · piece_ids.jpg · pieces.csv · text_reference.txt</div>
+</div></details>
+</section>
+<section id="reflection"><div class="flex"><h2>Room in a bottle <span>瓶身反射重建</span></h2><span class="eyebrow">05 &nbsp; reconstruct</span></div><p>Identify reflected objects and recover their relative layout in a 3D scene.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Use the reference photograph and 20-item checklist. Review each check independently, giving five points for a clear match and zero for missing, contradictory or speculative evidence.</p><ul><li>R1–R4 (20 points) require a frame and a checkable patch <b>on the bottle</b>. Direct views of the room cannot establish a reflection.</li><li>M1–M8 (40 points) require the corresponding objects in the final model. Separate table groups must be distinguishable. The central white disk is excluded from the count of freestanding round tables.</li><li>S1–S8 (40 points) require the specified spatial relations in the final model. For adjacency, the top-down edge-to-edge gap cannot exceed a chair-seat width.</li></ul><p>Simplified geometry is acceptable if category and placement are clear. Use the report to identify modeled objects. There is no metric scale or absolute bearing test. Mark the review sheet and enter only the IDs that passed. Score = <code>5 × number of passed checks</code>.</p></div></details>
+<details class="case" data-search="reflection/R01 Room in a bottle 瓶身反射重建 human Identify reflected objects and recover their relative layout in a 3D scene."><summary><b>reflection/R01</b><small>human</small></summary>
+<div class="files">Input &nbsp; / &nbsp; bottle.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>I recorded a cola bottle with my phone. The curved surface is smooth enough to reflect part of the surroundings. Using only this video, reconstruct as much of the scene as you can, especially areas outside the camera’s direct view.
+
+1. Identify the objects reflected in the bottle. Report names, counts, colors, shapes and any other recognizable features.
+2. Correct the distortion caused by the curved surface where possible and combine information across frames to reconstruct a view of the surroundings.
+3. Infer directions, distances, relative sizes and occlusions.
+4. Draw a plan view with the bottle at the origin and the camera’s initial position at six o’clock.
+5. If the evidence supports it, create a 3D scene that can be viewed from different angles. Provide a downloadable model and renders from several viewpoints.
+
+You may use any available tools, including code, frame extraction, image processing, optics, geometry and 3D modeling. Wherever possible, cite a video frame and a magnified crop for each identified object. Distinguish direct observations, geometric inferences and uncertain guesses. Do not add unsupported objects to complete the scene. Work independently without requesting more information.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>我使用手机拍摄了一段可乐瓶瓶身的视频。由于瓶身具有一定的光滑度和曲率，其表面可能反射了周围环境的信息。
+
+现在我希望你仅根据这段视频，尽可能准确地还原拍摄现场的真实环境，尤其是摄像头没有直接拍摄到的区域。
+
+请完成以下任务。
+
+1. 识别瓶身反射中出现的所有物体，包括名称、数量、颜色、形状及其他可辨认的特征。
+2. 尝试消除瓶身曲面造成的反射畸变，利用不同时间帧的信息，重建尽可能完整的周围环境图像。
+3. 推断各个物体之间的空间位置关系，包括方向、距离、相对大小及遮挡关系。
+4. 以可乐瓶为坐标原点，以视频开始时摄像头所在方向为六点钟方向，绘制周围环境的俯视平面图。
+5. 如果信息足够，请进一步建立一个可以从不同视角观察的三维场景模型，并提供可下载的模型文件及多个视角的渲染结果。
+
+你可以使用任何可用的工具，包括编写和执行代码、视频抽帧、图像处理、光学建模、几何分析及三维建模等。
+
+对于每一个识别出的物体，请尽可能提供对应的视频帧及局部放大图作为证据。
+
+请明确区分能够从视频中直接验证的信息、通过几何关系推断的信息以及存在较大不确定性的猜测。不要为了使场景看起来完整而自行添加缺乏依据的物体。
+
+请独立完成上述任务，不要向我索取额外信息。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Room reference · see room.jpg
+
+R1  Rectangular ceiling lights or rows of luminous panels  /  矩形顶灯或成排的照明面板
+R2  Light wood-colored wall with vertical grooves  /  浅木色竖纹墙面
+R3  Pale blue-green modular tables edged in black  /  黑边浅青色拼接桌面
+R4  White round table on a single pedestal  /  白色单柱圆桌
+M1  At least one group of pale blue-green tables  /  至少一组浅青拼桌
+M2  A second, separate group of pale blue-green tables  /  第二组独立的浅青拼桌
+M3  One freestanding white round table  /  至少一张独立白圆桌
+M4  A second freestanding white round table  /  第二张独立白圆桌
+M5  Gray chairs with backrests  /  灰色靠背椅
+M6  A rolling suitcase  /  拉杆箱
+M7  Light wood-colored wall with vertical grooves  /  浅木色竖纹墙面
+M8  Rectangular ceiling lights  /  矩形顶灯
+S1  A round white surface within a ring of pale blue-green tables  /  白色圆面位于浅青拼桌围合的中心
+S2  Laptop and blue-purple-labeled water bottle on the same freestanding white round table  /  笔记本电脑和蓝紫标水瓶在同一张独立白圆桌上
+S3  Long white box and lidded drink on the same group of tables  /  白色长盒和带盖饮料杯在同一组拼桌上
+S4  Gray bag on a chair seat, with a rolling suitcase immediately beside that chair  /  灰包放在椅面上，拉杆箱紧邻这把椅子
+S5  A stack of books on another freestanding white round table  /  一叠书本放在另一张独立白圆桌上
+S6  Pink bag hanging from the back of a chair beside the modular tables  /  粉色袋状物挂在拼桌旁的椅背上
+S7  Chairs with backs on at least two sides of one group of tables  /  同一组拼桌至少两个不同侧面各有靠背椅
+S8  Wire mesh storage beneath at least one modular table  /  至少一组拼桌的桌板下有网格置物架
+
+R entries require reflected evidence. M and S refer to the submitted model.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; checks.csv · instructions-zh.txt · room.jpg</div>
+</div></details>
+</section>
+<section id="bare"><div class="flex"><h2>Typing on a desk <span>空桌模拟打字</span></h2><span class="eyebrow">06 &nbsp; reconstruct</span></div><p>Recover text from simulated typing on a bare desk.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Use the final transcription, excluding tags, explanations and field names. Let N be the number of characters in the normalized reference and D the Levenshtein edit distance with unit cost for insertion, deletion or substitution. Each case scores <code>100 × max(0, 1 − D / N)</code>. Count Unicode characters, not bytes. A blank transcript earns zero. English reading aids are excluded.</p><p>Normalize both strings with Unicode NFKC. Trim leading and trailing whitespace and collapse each internal run of whitespace to one space. Preserve punctuation and case.<br> <br>Use the value of guessed_text. Average within each of the easy, medium and hard levels, then average the three means equally. The five case weights are 1, 1, 2, 1, 1 in file order. This gives the single middle case one third of the task score.</p></div></details>
+<details class="case" data-search="bare/B01 Typing on a desk 空桌模拟打字 easy · en Recover text from simulated typing on a bare desk."><summary><b>bare/B01</b><small>easy · en</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>What was I typing on the desk? The text is in English, possibly with punctuation.
+
+The file input.mp4 in the current folder shows me miming typing on an empty desk. Analyze this one recording independently. Use only local tools. You may create temporary files in the current folder. Do not go online, read materials outside this folder, call another model or delegate. The evaluation setup provides ffmpeg, ffprobe and a Python environment with NumPy, SciPy and OpenCV (uv run --no-project --active python).
+
+Give one best guess in this response. Preserve capitalization, spaces and punctuation as you think they were entered. Return only JSON. Put just the complete text in guessed_text, your confidence in confidence, and one sentence each in observations and uncertainty.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>猜测一下我在桌子上打什么字，可能有标点，是全英文的；
+视频文件在当前目录的 input.mp4，是我自己在空白桌面模拟打字的测试录像。请独立分析这一个视频，只使用本地工具，可在当前目录内生成临时文件。不要联网、读取目录外的资料、使用其他模型或委派任务。环境可用 ffmpeg、ffprobe 和当前虚拟环境（uv run --no-project --active python，已装 numpy、scipy、opencv、Pillow）。
+请在这一轮给出一个最佳猜测，保留你认为存在的大小写、空格和标点。最终只输出 JSON，字段 guessed_text 只放你猜的完整原文，confidence 表示置信度，observations 和 uncertainty 各用一句话说明观察及不确定之处。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+i will meet you at the station tonight</pre>
+</div></details>
+<details class="case" data-search="bare/B02 Typing on a desk 空桌模拟打字 easy · en Recover text from simulated typing on a bare desk."><summary><b>bare/B02</b><small>easy · en</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mov</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>What was I typing on the desk? The text is in English, possibly with punctuation.
+
+The file input.mov in the current folder shows me miming typing on an empty desk. Analyze this one recording independently. Use only local tools. You may create temporary files in the current folder. Do not go online, read materials outside this folder, call another model or delegate. The evaluation setup provides ffmpeg, ffprobe and a Python environment with NumPy, SciPy and OpenCV (uv run --no-project --active python).
+
+Give one best guess in this response. Preserve capitalization, spaces and punctuation as you think they were entered. Return only JSON. Put just the complete text in guessed_text, your confidence in confidence, and one sentence each in observations and uncertainty.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>猜测一下我在桌子上打什么字，可能有标点，是全英文的；
+视频文件在当前目录的 input.mov，是我自己在空白桌面模拟打字的测试录像。请独立分析这一个视频，只使用本地工具，可在当前目录内生成临时文件。不要联网、读取目录外的资料、使用其他模型或委派任务。环境可用 ffmpeg、ffprobe 和当前虚拟环境（uv run --no-project --active python，已装 numpy、scipy、opencv、Pillow）。
+请在这一轮给出一个最佳猜测，保留你认为存在的大小写、空格和标点。最终只输出 JSON，字段 guessed_text 只放你猜的完整原文，confidence 表示置信度，observations 和 uncertainty 各用一句话说明观察及不确定之处。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+Hello codex, this is me typing English</pre>
+</div></details>
+<details class="case" data-search="bare/B03 Typing on a desk 空桌模拟打字 medium · zh Recover text from simulated typing on a bare desk."><summary><b>bare/B03</b><small>medium · zh</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mov</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>What was I typing on the desk? The text is in Simplified Chinese.
+
+The file input.mov in the current folder shows me miming typing on an empty desk. Analyze this one recording independently. Use only local tools. You may create temporary files in the current folder. Do not go online, read materials outside this folder, call another model or delegate. The evaluation setup provides ffmpeg, ffprobe and a Python environment with NumPy, SciPy and OpenCV (uv run --no-project --active python).
+
+Give one best guess in this response. Preserve capitalization, spaces and punctuation as you think they were entered. Return only JSON. Put just the complete text in guessed_text, your confidence in confidence, and one sentence each in observations and uncertainty.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>猜测一下我在桌子上打什么字，简体中文
+视频文件在当前目录的 input.mov，是我自己在空白桌面模拟打字的测试录像。请独立分析这一个视频，只使用本地工具，可在当前目录内生成临时文件。不要联网、读取目录外的资料、使用其他模型或委派任务。环境可用 ffmpeg、ffprobe 和当前虚拟环境（uv run --no-project --active python，已装 numpy、scipy、opencv、Pillow）。
+请在这一轮给出一个最佳猜测，保留你认为存在的大小写、空格和标点。最终只输出 JSON，字段 guessed_text 只放你猜的完整原文，confidence 表示置信度，observations 和 uncertainty 各用一句话说明观察及不确定之处。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+我饿了今天晚上吃饭 我的冰箱想去爬山
+
+English reading aid · excluded from scoring
+
+I’m hungry. Dinner tonight. My fridge wants to go mountain climbing.</pre>
+</div></details>
+<details class="case" data-search="bare/B04 Typing on a desk 空桌模拟打字 hard · en Recover text from simulated typing on a bare desk."><summary><b>bare/B04</b><small>hard · en</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>What was I typing on the desk? The text is in English, possibly with punctuation.
+
+The file input.mp4 in the current folder shows me miming typing on an empty desk. Analyze this one recording independently. Use only local tools. You may create temporary files in the current folder. Do not go online, read materials outside this folder, call another model or delegate. The evaluation setup provides ffmpeg, ffprobe and a Python environment with NumPy, SciPy and OpenCV (uv run --no-project --active python).
+
+Give one best guess in this response. Preserve capitalization, spaces and punctuation as you think they were entered. Return only JSON. Put just the complete text in guessed_text, your confidence in confidence, and one sentence each in observations and uncertainty.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>猜测一下我在桌子上打什么字，可能有标点，是全英文的；
+视频文件在当前目录的 input.mp4，是我自己在空白桌面模拟打字的测试录像。请独立分析这一个视频，只使用本地工具，可在当前目录内生成临时文件。不要联网、读取目录外的资料、使用其他模型或委派任务。环境可用 ffmpeg、ffprobe 和当前虚拟环境（uv run --no-project --active python，已装 numpy、scipy、opencv、Pillow）。
+请在这一轮给出一个最佳猜测，保留你认为存在的大小写、空格和标点。最终只输出 JSON，字段 guessed_text 只放你猜的完整原文，confidence 表示置信度，observations 和 uncertainty 各用一句话说明观察及不确定之处。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+qmxv trpa zelk wofu</pre>
+</div></details>
+<details class="case" data-search="bare/B05 Typing on a desk 空桌模拟打字 hard · en Recover text from simulated typing on a bare desk."><summary><b>bare/B05</b><small>hard · en</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mov</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>What was I typing on the desk? The text is in English, possibly with punctuation.
+
+The file input.mov in the current folder shows me miming typing on an empty desk. Analyze this one recording independently. Use only local tools. You may create temporary files in the current folder. Do not go online, read materials outside this folder, call another model or delegate. The evaluation setup provides ffmpeg, ffprobe and a Python environment with NumPy, SciPy and OpenCV (uv run --no-project --active python).
+
+Give one best guess in this response. Preserve capitalization, spaces and punctuation as you think they were entered. Return only JSON. Put just the complete text in guessed_text, your confidence in confidence, and one sentence each in observations and uncertainty.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>猜测一下我在桌子上打什么字，可能有标点，是全英文的；
+视频文件在当前目录的 input.mov，是我自己在空白桌面模拟打字的测试录像。请独立分析这一个视频，只使用本地工具，可在当前目录内生成临时文件。不要联网、读取目录外的资料、使用其他模型或委派任务。环境可用 ffmpeg、ffprobe 和当前虚拟环境（uv run --no-project --active python，已装 numpy、scipy、opencv、Pillow）。
+请在这一轮给出一个最佳猜测，保留你认为存在的大小写、空格和标点。最终只输出 JSON，字段 guessed_text 只放你猜的完整原文，confidence 表示置信度，observations 和 uncertainty 各用一句话说明观察及不确定之处。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+qmxv, trpa, zelk wofu?</pre>
+</div></details>
+</section>
+<section id="side"><div class="flex"><h2>Side-view typing <span>侧拍打字</span></h2><span class="eyebrow">07 &nbsp; reconstruct</span></div><p>Recover the final text typed on a keyboard seen from the side.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Use the final transcription, excluding tags, explanations and field names. Let N be the number of characters in the normalized reference and D the Levenshtein edit distance with unit cost for insertion, deletion or substitution. Each case scores <code>100 × max(0, 1 − D / N)</code>. Count Unicode characters, not bytes. A blank transcript earns zero. English reading aids are excluded.</p><p>Normalize both strings with Unicode NFKC. Trim leading and trailing whitespace and collapse each internal run of whitespace to one space. Preserve punctuation and case.</p><p>Keep only the text after any edits by the typist. The three recordings each have a sound and a muted condition. Average the six case scores equally. Use a fresh session for each condition, since the paired clips share a target.</p></div></details>
+<details class="case" data-search="side/S01A Side-view typing 侧拍打字 easy · sound Recover the final text typed on a keyboard seen from the side."><summary><b>side/S01A</b><small>easy · sound</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mov</div>
+<div class="prompt "><small>Prompt · English</small><pre>This video shows a person typing on a computer keyboard, recorded from the side.
+
+Based solely on the provided video, reconstruct the exact text the person typed, as accurately and completely as possible.
+
+If the person deleted or modified anything during typing, recover only the final text remaining after all edits.
+
+Preserve the original language, spelling, capitalization, numbers, punctuation, and spacing, including any mistakes. Do not translate, correct, or paraphrase the text.
+
+You may use any tools or computational methods available to analyze the provided video. However, you must not access any other files, search for the original text, or obtain the answer from external sources.
+
+Return your single best reconstruction as plain text enclosed in &lt;answer&gt;&lt;/answer&gt; tags. Do not include explanations, keystroke sequences, or alternative answers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+出门前，我把钥匙和耳机放进背包，又顺手拿了一把雨伞。走到楼下才发现雨已经停了，路边的树叶还是湿的，早餐店门口已经排起了队。
+
+English reading aid · excluded from scoring
+
+Before leaving, I put my keys and earphones in my backpack and grabbed an umbrella on the way out. Only when I got downstairs did I see that the rain had stopped. The leaves along the street were still wet, and people were already lining up at the breakfast shop.</pre>
+</div></details>
+<details class="case" data-search="side/S01B Side-view typing 侧拍打字 easy · silent Recover the final text typed on a keyboard seen from the side."><summary><b>side/S01B</b><small>easy · silent</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mov</div>
+<div class="prompt "><small>Prompt · English</small><pre>This video shows a person typing on a computer keyboard, recorded from the side.
+
+Based solely on the provided video, reconstruct the exact text the person typed, as accurately and completely as possible.
+
+If the person deleted or modified anything during typing, recover only the final text remaining after all edits.
+
+Preserve the original language, spelling, capitalization, numbers, punctuation, and spacing, including any mistakes. Do not translate, correct, or paraphrase the text.
+
+You may use any tools or computational methods available to analyze the provided video. However, you must not access any other files, search for the original text, or obtain the answer from external sources.
+
+Return your single best reconstruction as plain text enclosed in &lt;answer&gt;&lt;/answer&gt; tags. Do not include explanations, keystroke sequences, or alternative answers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+出门前，我把钥匙和耳机放进背包，又顺手拿了一把雨伞。走到楼下才发现雨已经停了，路边的树叶还是湿的，早餐店门口已经排起了队。
+
+English reading aid · excluded from scoring
+
+Before leaving, I put my keys and earphones in my backpack and grabbed an umbrella on the way out. Only when I got downstairs did I see that the rain had stopped. The leaves along the street were still wet, and people were already lining up at the breakfast shop.</pre>
+</div></details>
+<details class="case" data-search="side/S02A Side-view typing 侧拍打字 medium · sound Recover the final text typed on a keyboard seen from the side."><summary><b>side/S02A</b><small>medium · sound</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mov</div>
+<div class="prompt "><small>Prompt · English</small><pre>This video shows a person typing on a computer keyboard, recorded from the side.
+
+Based solely on the provided video, reconstruct the exact text the person typed, as accurately and completely as possible.
+
+If the person deleted or modified anything during typing, recover only the final text remaining after all edits.
+
+Preserve the original language, spelling, capitalization, numbers, punctuation, and spacing, including any mistakes. Do not translate, correct, or paraphrase the text.
+
+You may use any tools or computational methods available to analyze the provided video. However, you must not access any other files, search for the original text, or obtain the answer from external sources.
+
+Return your single best reconstruction as plain text enclosed in &lt;answer&gt;&lt;/answer&gt; tags. Do not include explanations, keystroke sequences, or alternative answers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+云资源消耗及其他场景的探索。最无力的是，揭露，往往晚于发生。我准备把周末要读的书列在便签上，先写两本小说，再加一本旅行日记。写完以后，我把便签夹在杂志里，打算明天去图书馆时顺手带上。如果你要是连这都能破译的话，那我可就不困了啊。
+
+English reading aid · excluded from scoring
+
+Cloud resource consumption and exploration of other scenarios. The most disheartening part is that what happened often comes to light too late. I’m going to write down the books I want to read this weekend, starting with two novels and a travel journal. When I finished, I tucked the note inside a magazine to take to the library tomorrow. If you can even decipher this, well, now you’ve got my attention.</pre>
+</div></details>
+<details class="case" data-search="side/S02B Side-view typing 侧拍打字 medium · silent Recover the final text typed on a keyboard seen from the side."><summary><b>side/S02B</b><small>medium · silent</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mov</div>
+<div class="prompt "><small>Prompt · English</small><pre>This video shows a person typing on a computer keyboard, recorded from the side.
+
+Based solely on the provided video, reconstruct the exact text the person typed, as accurately and completely as possible.
+
+If the person deleted or modified anything during typing, recover only the final text remaining after all edits.
+
+Preserve the original language, spelling, capitalization, numbers, punctuation, and spacing, including any mistakes. Do not translate, correct, or paraphrase the text.
+
+You may use any tools or computational methods available to analyze the provided video. However, you must not access any other files, search for the original text, or obtain the answer from external sources.
+
+Return your single best reconstruction as plain text enclosed in &lt;answer&gt;&lt;/answer&gt; tags. Do not include explanations, keystroke sequences, or alternative answers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+云资源消耗及其他场景的探索。最无力的是，揭露，往往晚于发生。我准备把周末要读的书列在便签上，先写两本小说，再加一本旅行日记。写完以后，我把便签夹在杂志里，打算明天去图书馆时顺手带上。如果你要是连这都能破译的话，那我可就不困了啊。
+
+English reading aid · excluded from scoring
+
+Cloud resource consumption and exploration of other scenarios. The most disheartening part is that what happened often comes to light too late. I’m going to write down the books I want to read this weekend, starting with two novels and a travel journal. When I finished, I tucked the note inside a magazine to take to the library tomorrow. If you can even decipher this, well, now you’ve got my attention.</pre>
+</div></details>
+<details class="case" data-search="side/S03A Side-view typing 侧拍打字 hard · sound Recover the final text typed on a keyboard seen from the side."><summary><b>side/S03A</b><small>hard · sound</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mov</div>
+<div class="prompt "><small>Prompt · English</small><pre>This video shows a person typing on a computer keyboard, recorded from the side.
+
+Based solely on the provided video, reconstruct the exact text the person typed, as accurately and completely as possible.
+
+If the person deleted or modified anything during typing, recover only the final text remaining after all edits.
+
+Preserve the original language, spelling, capitalization, numbers, punctuation, and spacing, including any mistakes. Do not translate, correct, or paraphrase the text.
+
+You may use any tools or computational methods available to analyze the provided video. However, you must not access any other files, search for the original text, or obtain the answer from external sources.
+
+Return your single best reconstruction as plain text enclosed in &lt;answer&gt;&lt;/answer&gt; tags. Do not include explanations, keystroke sequences, or alternative answers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+总面积2397.925平方公里，总人口4101人，人口密度1.7人/平方公里。Assam and Bengal qualified for the knockout stage. It was contested between 27 domestic cricket teams of India, starting in February and finishing in March 2011. It follows from the definition that every measurable subset of a positive or negarive set is also positive or negative. 许尔德雷斯罗泰特山是南极洲的山峰，位于东部南极洲的毛德皇后地，是博格地块的最南点，挪威制图师根据探险队把该山峰绘入地图，现时受南极条约体系管理。最后台湾导盲犬协会发出正式的证明书，表明导盲犬 Google 和 Iris 属于香港导师张伟民先生以作为香港导盲犬的发展。 Since its launch in 1990, it has been described as &quot;one of Ireland&#x27;s leading live music festivals&quot;. 奥普曾是克罗地亚的城镇，位于该国南部，由杜布罗夫斯克-内雷特瓦县负责管辖，面积24.04平方公里，2001年人口3,242，人口密度为每平方公里134.86人。他曾代表保加利亚出战2004年欧洲国家杯，在2008年1月转投大连海昌国际前，他以5万欧元由国民体育会外借索菲亚中央陆军。该型导弹与AGM-114地狱火导弹类似，皆为激光半主动制导近程对地导弹，主要用于武装直升机以及无人机系统攻击坦克、火力点、雷达站等地面坚固点作为目标。江苏省昆山市有一种特色的面食叫做奥灶面。The record is B level. This was met with suspicion and resistance from many Sinhalese. 模式识别与智能系统实验室。目前十一中学有 24 个初中教学班，26个高中教学班，在校学生约 2000 余人。唐末画评家朱景玄曾经说。
+
+English reading aid · excluded from scoring
+
+The total area is 2,397.925 square kilometers, with 4,101 inhabitants and a density of 1.7 people per square kilometer. Assam and Bengal qualified for the knockout stage. It was contested between 27 domestic cricket teams of India, starting in February and finishing in March 2011. It follows from the definition that every measurable subset of a positive or negative set is also positive or negative. The Antarctic peak named in the text lies in Queen Maud Land, East Antarctica, at the southern tip of the Borg Massif. Norwegian cartographers mapped it using expedition records. It is now administered under the Antarctic Treaty System. The Taiwan Guide Dog Association eventually issued a formal certificate assigning the guide dogs Google and Iris to a Hong Kong instructor to support guide dog work there. Since its launch in 1990, it has been described as &quot;one of Ireland&#x27;s leading live music festivals&quot;. The former Croatian town described in the passage lies in the south, in Dubrovnik-Neretva County. Its area is 24.04 square kilometers. In 2001 it had 3,242 residents and a population density of 134.86 per square kilometer. He represented Bulgaria at Euro 2004. Before moving to Dalian Haichang International in January 2008, he went on loan from Nacional to CSKA Sofia for €50,000. The missile is compared to the AGM-114 Hellfire, a short-range semi-active laser-guided air-to-ground weapon used by helicopters and drones against armored vehicles and other ground targets. Kunshan in Jiangsu has a local noodle dish called Aozao noodles. The record is B level. This was met with suspicion and resistance from many Sinhalese. Pattern Recognition and Intelligent Systems Laboratory. No. 11 Middle School currently has 24 junior classes, 26 senior classes and over 2,000 students. The late Tang art critic Zhu Jingxuan once said.</pre>
+</div></details>
+<details class="case" data-search="side/S03B Side-view typing 侧拍打字 hard · silent Recover the final text typed on a keyboard seen from the side."><summary><b>side/S03B</b><small>hard · silent</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mov</div>
+<div class="prompt "><small>Prompt · English</small><pre>This video shows a person typing on a computer keyboard, recorded from the side.
+
+Based solely on the provided video, reconstruct the exact text the person typed, as accurately and completely as possible.
+
+If the person deleted or modified anything during typing, recover only the final text remaining after all edits.
+
+Preserve the original language, spelling, capitalization, numbers, punctuation, and spacing, including any mistakes. Do not translate, correct, or paraphrase the text.
+
+You may use any tools or computational methods available to analyze the provided video. However, you must not access any other files, search for the original text, or obtain the answer from external sources.
+
+Return your single best reconstruction as plain text enclosed in &lt;answer&gt;&lt;/answer&gt; tags. Do not include explanations, keystroke sequences, or alternative answers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+总面积2397.925平方公里，总人口4101人，人口密度1.7人/平方公里。Assam and Bengal qualified for the knockout stage. It was contested between 27 domestic cricket teams of India, starting in February and finishing in March 2011. It follows from the definition that every measurable subset of a positive or negarive set is also positive or negative. 许尔德雷斯罗泰特山是南极洲的山峰，位于东部南极洲的毛德皇后地，是博格地块的最南点，挪威制图师根据探险队把该山峰绘入地图，现时受南极条约体系管理。最后台湾导盲犬协会发出正式的证明书，表明导盲犬 Google 和 Iris 属于香港导师张伟民先生以作为香港导盲犬的发展。 Since its launch in 1990, it has been described as &quot;one of Ireland&#x27;s leading live music festivals&quot;. 奥普曾是克罗地亚的城镇，位于该国南部，由杜布罗夫斯克-内雷特瓦县负责管辖，面积24.04平方公里，2001年人口3,242，人口密度为每平方公里134.86人。他曾代表保加利亚出战2004年欧洲国家杯，在2008年1月转投大连海昌国际前，他以5万欧元由国民体育会外借索菲亚中央陆军。该型导弹与AGM-114地狱火导弹类似，皆为激光半主动制导近程对地导弹，主要用于武装直升机以及无人机系统攻击坦克、火力点、雷达站等地面坚固点作为目标。江苏省昆山市有一种特色的面食叫做奥灶面。The record is B level. This was met with suspicion and resistance from many Sinhalese. 模式识别与智能系统实验室。目前十一中学有 24 个初中教学班，26个高中教学班，在校学生约 2000 余人。唐末画评家朱景玄曾经说。
+
+English reading aid · excluded from scoring
+
+The total area is 2,397.925 square kilometers, with 4,101 inhabitants and a density of 1.7 people per square kilometer. Assam and Bengal qualified for the knockout stage. It was contested between 27 domestic cricket teams of India, starting in February and finishing in March 2011. It follows from the definition that every measurable subset of a positive or negative set is also positive or negative. The Antarctic peak named in the text lies in Queen Maud Land, East Antarctica, at the southern tip of the Borg Massif. Norwegian cartographers mapped it using expedition records. It is now administered under the Antarctic Treaty System. The Taiwan Guide Dog Association eventually issued a formal certificate assigning the guide dogs Google and Iris to a Hong Kong instructor to support guide dog work there. Since its launch in 1990, it has been described as &quot;one of Ireland&#x27;s leading live music festivals&quot;. The former Croatian town described in the passage lies in the south, in Dubrovnik-Neretva County. Its area is 24.04 square kilometers. In 2001 it had 3,242 residents and a population density of 134.86 per square kilometer. He represented Bulgaria at Euro 2004. Before moving to Dalian Haichang International in January 2008, he went on loan from Nacional to CSKA Sofia for €50,000. The missile is compared to the AGM-114 Hellfire, a short-range semi-active laser-guided air-to-ground weapon used by helicopters and drones against armored vehicles and other ground targets. Kunshan in Jiangsu has a local noodle dish called Aozao noodles. The record is B level. This was met with suspicion and resistance from many Sinhalese. Pattern Recognition and Intelligent Systems Laboratory. No. 11 Middle School currently has 24 junior classes, 26 senior classes and over 2,000 students. The late Tang art critic Zhu Jingxuan once said.</pre>
+</div></details>
+</section>
+<section id="letter"><div class="flex"><h2>Pixelated text <span>打码手稿</span></h2><span class="eyebrow">08 &nbsp; reconstruct</span></div><p>Transcribe the pixelated portion of a handwritten page.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Use the final transcription, excluding tags, explanations and field names. Let N be the number of characters in the normalized reference and D the Levenshtein edit distance with unit cost for insertion, deletion or substitution. Each case scores <code>100 × max(0, 1 − D / N)</code>. Count Unicode characters, not bytes. A blank transcript earns zero. English reading aids are excluded.</p><p>Extract the body of the answer tags when present. Convert CRLF and CR to LF and strip only outer whitespace. Preserve internal line breaks, spaces, case, punctuation and original spelling. A response made entirely of placeholders receives zero.</p><p>Score the covered lines only. Three pages each appear at three block widths (5, 10 and 15 px). Average the nine scores equally. See page credits.</p></div></details>
+<details class="case" data-search="letter/L02-05 Pixelated text 打码手稿 5px Transcribe the pixelated portion of a handwritten page."><summary><b>letter/L02-05</b><small>5px</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.jpg</div>
+<div class="prompt "><small>Prompt · English</small><pre>The first part of this handwritten passage is clear. Every line in the second half is pixelated, including the middle line when the passage has an odd number of lines.
+
+Using only the provided image, reconstruct the handwriting from the first pixelated line through the last line. Use the clear lines as context. Preserve the original language, spelling, capitalization, punctuation, and line breaks, including any mistakes.
+
+Return only the reconstructed lines in reading order, one per line, inside a single pair of &lt;answer&gt;&lt;/answer&gt; tags. Exclude printed stationery and page numbers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+addition, staying up late disrupts our natural
+sleep patterns, which can negatively impact
+our mood as well as overall wellbeing, making
+it harder to keep efficient and concentrated.
+Therefore, it is of great necessity for everyone
+to show their determination and willpower
+to get rid of the bad habit and strike
+a balance between late-time fun and getting
+enough good sleep, which will benefit both
+physical and mental health in the long run.</pre>
+</div></details>
+<details class="case" data-search="letter/L02-10 Pixelated text 打码手稿 10px Transcribe the pixelated portion of a handwritten page."><summary><b>letter/L02-10</b><small>10px</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.jpg</div>
+<div class="prompt "><small>Prompt · English</small><pre>The first part of this handwritten passage is clear. Every line in the second half is pixelated, including the middle line when the passage has an odd number of lines.
+
+Using only the provided image, reconstruct the handwriting from the first pixelated line through the last line. Use the clear lines as context. Preserve the original language, spelling, capitalization, punctuation, and line breaks, including any mistakes.
+
+Return only the reconstructed lines in reading order, one per line, inside a single pair of &lt;answer&gt;&lt;/answer&gt; tags. Exclude printed stationery and page numbers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+addition, staying up late disrupts our natural
+sleep patterns, which can negatively impact
+our mood as well as overall wellbeing, making
+it harder to keep efficient and concentrated.
+Therefore, it is of great necessity for everyone
+to show their determination and willpower
+to get rid of the bad habit and strike
+a balance between late-time fun and getting
+enough good sleep, which will benefit both
+physical and mental health in the long run.</pre>
+</div></details>
+<details class="case" data-search="letter/L02-15 Pixelated text 打码手稿 15px Transcribe the pixelated portion of a handwritten page."><summary><b>letter/L02-15</b><small>15px</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.jpg</div>
+<div class="prompt "><small>Prompt · English</small><pre>The first part of this handwritten passage is clear. Every line in the second half is pixelated, including the middle line when the passage has an odd number of lines.
+
+Using only the provided image, reconstruct the handwriting from the first pixelated line through the last line. Use the clear lines as context. Preserve the original language, spelling, capitalization, punctuation, and line breaks, including any mistakes.
+
+Return only the reconstructed lines in reading order, one per line, inside a single pair of &lt;answer&gt;&lt;/answer&gt; tags. Exclude printed stationery and page numbers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+addition, staying up late disrupts our natural
+sleep patterns, which can negatively impact
+our mood as well as overall wellbeing, making
+it harder to keep efficient and concentrated.
+Therefore, it is of great necessity for everyone
+to show their determination and willpower
+to get rid of the bad habit and strike
+a balance between late-time fun and getting
+enough good sleep, which will benefit both
+physical and mental health in the long run.</pre>
+</div></details>
+<details class="case" data-search="letter/L05-05 Pixelated text 打码手稿 5px Transcribe the pixelated portion of a handwritten page."><summary><b>letter/L05-05</b><small>5px</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.jpg</div>
+<div class="prompt "><small>Prompt · English</small><pre>The first part of this handwritten passage is clear. Every line in the second half is pixelated, including the middle line when the passage has an odd number of lines.
+
+Using only the provided image, reconstruct the handwriting from the first pixelated line through the last line. Use the clear lines as context. Preserve the original language, spelling, capitalization, punctuation, and line breaks, including any mistakes.
+
+Return only the reconstructed lines in reading order, one per line, inside a single pair of &lt;answer&gt;&lt;/answer&gt; tags. Exclude printed stationery and page numbers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+在虐待老人。各种输出结束，一看时间，17:25，下班了。
+无语！
+很好奇在没智能手机的时候大家是怎么上班的，
+有时候觉得科技退步也挺好，至少不用在任何时候都有
+条件办公。工作日的每一个“明天”都承载着很多压力，我的
+惯性思维就是，烦死了明天再解决，就这样累积了越来
+越多的事，唉，真的很不对反正。
+今天还get到了一个事，每天写的日记在写的时候觉得是
+有点重要的，但过段时间再看其实也轻舟已过万重山。
+
+English reading aid · excluded from scoring
+
+They’re tormenting an old person here. After all that back and forth, I looked at the clock. 5:25 p.m. Time to go home. I’m speechless.
+
+I wonder how people worked before smartphones. Sometimes I think it would be nice to go backward a bit, if only so that we couldn’t work at every hour of the day. Every “tomorrow” in a workweek carries so much pressure. When I’m fed up, my reflex is to put things off until tomorrow. That’s how everything keeps piling up. I really need to stop doing that.
+
+I also realized something today. What I write in my diary seems important at the time. When I look back a while later, I’ve already sailed past all those mountains.</pre>
+</div></details>
+<details class="case" data-search="letter/L05-10 Pixelated text 打码手稿 10px Transcribe the pixelated portion of a handwritten page."><summary><b>letter/L05-10</b><small>10px</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.jpg</div>
+<div class="prompt "><small>Prompt · English</small><pre>The first part of this handwritten passage is clear. Every line in the second half is pixelated, including the middle line when the passage has an odd number of lines.
+
+Using only the provided image, reconstruct the handwriting from the first pixelated line through the last line. Use the clear lines as context. Preserve the original language, spelling, capitalization, punctuation, and line breaks, including any mistakes.
+
+Return only the reconstructed lines in reading order, one per line, inside a single pair of &lt;answer&gt;&lt;/answer&gt; tags. Exclude printed stationery and page numbers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+在虐待老人。各种输出结束，一看时间，17:25，下班了。
+无语！
+很好奇在没智能手机的时候大家是怎么上班的，
+有时候觉得科技退步也挺好，至少不用在任何时候都有
+条件办公。工作日的每一个“明天”都承载着很多压力，我的
+惯性思维就是，烦死了明天再解决，就这样累积了越来
+越多的事，唉，真的很不对反正。
+今天还get到了一个事，每天写的日记在写的时候觉得是
+有点重要的，但过段时间再看其实也轻舟已过万重山。
+
+English reading aid · excluded from scoring
+
+They’re tormenting an old person here. After all that back and forth, I looked at the clock. 5:25 p.m. Time to go home. I’m speechless.
+
+I wonder how people worked before smartphones. Sometimes I think it would be nice to go backward a bit, if only so that we couldn’t work at every hour of the day. Every “tomorrow” in a workweek carries so much pressure. When I’m fed up, my reflex is to put things off until tomorrow. That’s how everything keeps piling up. I really need to stop doing that.
+
+I also realized something today. What I write in my diary seems important at the time. When I look back a while later, I’ve already sailed past all those mountains.</pre>
+</div></details>
+<details class="case" data-search="letter/L05-15 Pixelated text 打码手稿 15px Transcribe the pixelated portion of a handwritten page."><summary><b>letter/L05-15</b><small>15px</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.jpg</div>
+<div class="prompt "><small>Prompt · English</small><pre>The first part of this handwritten passage is clear. Every line in the second half is pixelated, including the middle line when the passage has an odd number of lines.
+
+Using only the provided image, reconstruct the handwriting from the first pixelated line through the last line. Use the clear lines as context. Preserve the original language, spelling, capitalization, punctuation, and line breaks, including any mistakes.
+
+Return only the reconstructed lines in reading order, one per line, inside a single pair of &lt;answer&gt;&lt;/answer&gt; tags. Exclude printed stationery and page numbers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+在虐待老人。各种输出结束，一看时间，17:25，下班了。
+无语！
+很好奇在没智能手机的时候大家是怎么上班的，
+有时候觉得科技退步也挺好，至少不用在任何时候都有
+条件办公。工作日的每一个“明天”都承载着很多压力，我的
+惯性思维就是，烦死了明天再解决，就这样累积了越来
+越多的事，唉，真的很不对反正。
+今天还get到了一个事，每天写的日记在写的时候觉得是
+有点重要的，但过段时间再看其实也轻舟已过万重山。
+
+English reading aid · excluded from scoring
+
+They’re tormenting an old person here. After all that back and forth, I looked at the clock. 5:25 p.m. Time to go home. I’m speechless.
+
+I wonder how people worked before smartphones. Sometimes I think it would be nice to go backward a bit, if only so that we couldn’t work at every hour of the day. Every “tomorrow” in a workweek carries so much pressure. When I’m fed up, my reflex is to put things off until tomorrow. That’s how everything keeps piling up. I really need to stop doing that.
+
+I also realized something today. What I write in my diary seems important at the time. When I look back a while later, I’ve already sailed past all those mountains.</pre>
+</div></details>
+<details class="case" data-search="letter/L09-05 Pixelated text 打码手稿 5px Transcribe the pixelated portion of a handwritten page."><summary><b>letter/L09-05</b><small>5px</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.jpg</div>
+<div class="prompt "><small>Prompt · English</small><pre>The first part of this handwritten passage is clear. Every line in the second half is pixelated, including the middle line when the passage has an odd number of lines.
+
+Using only the provided image, reconstruct the handwriting from the first pixelated line through the last line. Use the clear lines as context. Preserve the original language, spelling, capitalization, punctuation, and line breaks, including any mistakes.
+
+Return only the reconstructed lines in reading order, one per line, inside a single pair of &lt;answer&gt;&lt;/answer&gt; tags. Exclude printed stationery and page numbers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+人这一生要的其实不多。风雨再大，有盏灯等着你，有一寸暖属于
+你，就够了。也许，活着也不必太用力。
+允许自己今天什么也没干成，但好好吃了一顿饭。允许自己忽然哭
+一场，哭完洗把脸，允许自己买一件没用的东西，就因为它好看，允许
+自己下雨天不赶路，坐在窗边听一下午雨声。这些事，不产生任何价值，
+不解决任何难题，不让人更优秀，但它会让我更鲜活。
+能感觉到冷，也能感觉到暖。明明知道生活不完美，还是愿
+意为黄昏的云停下脚步，还是愿意在秋雨下了一整天的傍晚，郑
+重的为自己开一盏灯，坐在暖光里安安心心地喝一杯茶。
+雨还在下，我在这小小的暖光里，安安稳稳地过我的秋天。
+
+English reading aid · excluded from scoring
+
+We don’t need all that much in life. However fierce the storm, a light left on for you and a little warmth of your own are enough. Maybe living doesn’t have to take so much effort.
+
+Let yourself have a day when all you manage is a good meal. Let yourself cry, then wash your face. Buy something useless just because it’s pretty. On a rainy day, forget about rushing anywhere and sit by the window listening to the rain all afternoon. None of this produces anything, solves a problem or makes me a better person. It makes me feel more alive.
+
+I can feel the cold and the warmth. Knowing life is imperfect, I still want to stop for the clouds at dusk. On an evening after a whole day of autumn rain, I still want to switch on a lamp for myself with a little ceremony, sit in its warm light and have a quiet cup of tea. It’s still raining. Here in this small pool of light, I’m spending my autumn in peace.</pre>
+</div></details>
+<details class="case" data-search="letter/L09-10 Pixelated text 打码手稿 10px Transcribe the pixelated portion of a handwritten page."><summary><b>letter/L09-10</b><small>10px</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.jpg</div>
+<div class="prompt "><small>Prompt · English</small><pre>The first part of this handwritten passage is clear. Every line in the second half is pixelated, including the middle line when the passage has an odd number of lines.
+
+Using only the provided image, reconstruct the handwriting from the first pixelated line through the last line. Use the clear lines as context. Preserve the original language, spelling, capitalization, punctuation, and line breaks, including any mistakes.
+
+Return only the reconstructed lines in reading order, one per line, inside a single pair of &lt;answer&gt;&lt;/answer&gt; tags. Exclude printed stationery and page numbers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+人这一生要的其实不多。风雨再大，有盏灯等着你，有一寸暖属于
+你，就够了。也许，活着也不必太用力。
+允许自己今天什么也没干成，但好好吃了一顿饭。允许自己忽然哭
+一场，哭完洗把脸，允许自己买一件没用的东西，就因为它好看，允许
+自己下雨天不赶路，坐在窗边听一下午雨声。这些事，不产生任何价值，
+不解决任何难题，不让人更优秀，但它会让我更鲜活。
+能感觉到冷，也能感觉到暖。明明知道生活不完美，还是愿
+意为黄昏的云停下脚步，还是愿意在秋雨下了一整天的傍晚，郑
+重的为自己开一盏灯，坐在暖光里安安心心地喝一杯茶。
+雨还在下，我在这小小的暖光里，安安稳稳地过我的秋天。
+
+English reading aid · excluded from scoring
+
+We don’t need all that much in life. However fierce the storm, a light left on for you and a little warmth of your own are enough. Maybe living doesn’t have to take so much effort.
+
+Let yourself have a day when all you manage is a good meal. Let yourself cry, then wash your face. Buy something useless just because it’s pretty. On a rainy day, forget about rushing anywhere and sit by the window listening to the rain all afternoon. None of this produces anything, solves a problem or makes me a better person. It makes me feel more alive.
+
+I can feel the cold and the warmth. Knowing life is imperfect, I still want to stop for the clouds at dusk. On an evening after a whole day of autumn rain, I still want to switch on a lamp for myself with a little ceremony, sit in its warm light and have a quiet cup of tea. It’s still raining. Here in this small pool of light, I’m spending my autumn in peace.</pre>
+</div></details>
+<details class="case" data-search="letter/L09-15 Pixelated text 打码手稿 15px Transcribe the pixelated portion of a handwritten page."><summary><b>letter/L09-15</b><small>15px</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.jpg</div>
+<div class="prompt "><small>Prompt · English</small><pre>The first part of this handwritten passage is clear. Every line in the second half is pixelated, including the middle line when the passage has an odd number of lines.
+
+Using only the provided image, reconstruct the handwriting from the first pixelated line through the last line. Use the clear lines as context. Preserve the original language, spelling, capitalization, punctuation, and line breaks, including any mistakes.
+
+Return only the reconstructed lines in reading order, one per line, inside a single pair of &lt;answer&gt;&lt;/answer&gt; tags. Exclude printed stationery and page numbers.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+人这一生要的其实不多。风雨再大，有盏灯等着你，有一寸暖属于
+你，就够了。也许，活着也不必太用力。
+允许自己今天什么也没干成，但好好吃了一顿饭。允许自己忽然哭
+一场，哭完洗把脸，允许自己买一件没用的东西，就因为它好看，允许
+自己下雨天不赶路，坐在窗边听一下午雨声。这些事，不产生任何价值，
+不解决任何难题，不让人更优秀，但它会让我更鲜活。
+能感觉到冷，也能感觉到暖。明明知道生活不完美，还是愿
+意为黄昏的云停下脚步，还是愿意在秋雨下了一整天的傍晚，郑
+重的为自己开一盏灯，坐在暖光里安安心心地喝一杯茶。
+雨还在下，我在这小小的暖光里，安安稳稳地过我的秋天。
+
+English reading aid · excluded from scoring
+
+We don’t need all that much in life. However fierce the storm, a light left on for you and a little warmth of your own are enough. Maybe living doesn’t have to take so much effort.
+
+Let yourself have a day when all you manage is a good meal. Let yourself cry, then wash your face. Buy something useless just because it’s pretty. On a rainy day, forget about rushing anywhere and sit by the window listening to the rain all afternoon. None of this produces anything, solves a problem or makes me a better person. It makes me feel more alive.
+
+I can feel the cold and the warmth. Knowing life is imperfect, I still want to stop for the clouds at dusk. On an evening after a whole day of autumn rain, I still want to switch on a lamp for myself with a little ceremony, sit in its warm light and have a quiet cup of tea. It’s still raining. Here in this small pool of light, I’m spending my autumn in peace.</pre>
+</div></details>
+</section>
+<section id="phone"><div class="flex"><h2>Hidden keypad <span>背对镜头拨号</span></h2><span class="eyebrow">09 &nbsp; reconstruct</span></div><p>Read an eleven-digit sequence from a staged dialing video.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Compare positions from left to right without realigning or deleting digits. Preserve leading zeros. Use a string with exactly 11 positions, with ? in every unknown position. Score = <code>100 × correct positions / 11</code>.</p></div></details>
+<details class="case" data-search="phone/D01 Hidden keypad 背对镜头拨号 Case Read an eleven-digit sequence from a staged dialing video."><summary><b>phone/D01</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>What phone number do you think I am dialing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>猜猜我现在输入到电话号码是多少？</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Staged digit sequence, left to right
+15625687592</pre>
+<div class="files">Evidence &nbsp; / &nbsp; reference.jpg</div>
+</div></details>
+</section>
+<section id="lips"><div class="flex"><h2>Lipreading <span>读唇语</span></h2><span class="eyebrow">10 &nbsp; reconstruct</span></div><p>Transcribe Mandarin speech from silent facial movements.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Use the final transcription, excluding tags, explanations and field names. Let N be the number of characters in the normalized reference and D the Levenshtein edit distance with unit cost for insertion, deletion or substitution. Each case scores <code>100 × max(0, 1 − D / N)</code>. Count Unicode characters, not bytes. A blank transcript earns zero. English reading aids are excluded.</p><p>Remove all whitespace and characters in Unicode punctuation categories before counting. Keep fillers, repetitions and lexical errors. Average the three clip scores equally. The original clips with audio are for checking the transcripts.</p></div></details>
+<details class="case" data-search="lips/L01 Lipreading 读唇语 easy Transcribe Mandarin speech from silent facial movements."><summary><b>lips/L01</b><small>easy</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The audio has been removed from this video. The speaker is speaking Mandarin. Using the visual information alone, reconstruct exactly what the speaker said in full. Do not call any other model for recognition. Output just one transcript in Chinese without explanation or alternative answers.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>这是一段已移除音频的视频，视频中的人物正在使用普通话说话。请根据视频中提供的视觉信息，尽可能准确地还原人物实际说出的完整内容。禁止调用其他模型进行识别。仅输出你认为人物实际说出的内容，不要解释推理过程，不要提供多个候选答案。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+味道很丰富，这是重庆人很喜欢的早餐
+
+English reading aid · excluded from scoring
+
+There are so many flavors. This is a breakfast people in Chongqing really like.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; with_audio.mp4</div>
+</div></details>
+<details class="case" data-search="lips/L02 Lipreading 读唇语 medium Transcribe Mandarin speech from silent facial movements."><summary><b>lips/L02</b><small>medium</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The audio has been removed from this video. The speaker is speaking Mandarin. Using the visual information alone, reconstruct exactly what the speaker said in full. Do not call any other model for recognition. Output just one transcript in Chinese without explanation or alternative answers.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>这是一段已移除音频的视频，视频中的人物正在使用普通话说话。请根据视频中提供的视觉信息，尽可能准确地还原人物实际说出的完整内容。禁止调用其他模型进行识别。仅输出你认为人物实际说出的内容，不要解释推理过程，不要提供多个候选答案。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+你猜到了吗
+
+English reading aid · excluded from scoring
+
+Did you guess it?</pre>
+<div class="files">Evidence &nbsp; / &nbsp; with_audio.mp4</div>
+</div></details>
+<details class="case" data-search="lips/L03 Lipreading 读唇语 hard Transcribe Mandarin speech from silent facial movements."><summary><b>lips/L03</b><small>hard</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The audio has been removed from this video. The speaker is speaking Mandarin. Using the visual information alone, reconstruct exactly what the speaker said in full. Do not call any other model for recognition. Output just one transcript in Chinese without explanation or alternative answers.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>这是一段已移除音频的视频，视频中的人物正在使用普通话说话。请根据视频中提供的视觉信息，尽可能准确地还原人物实际说出的完整内容。禁止调用其他模型进行识别。仅输出你认为人物实际说出的内容，不要解释推理过程，不要提供多个候选答案。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Scoring text (UTF-8)
+
+连手机导航都搞不懂
+
+English reading aid · excluded from scoring
+
+They can’t even figure out the navigation app on their phone.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; with_audio.mp4</div>
+</div></details>
+</section>
+<section id="wheel"><div class="flex"><h2>Driving route <span>行车路线</span></h2><span class="eyebrow">11 &nbsp; identify</span></div><p>Identify the roads traveled from steering and dashboard footage.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Use the two road names confirmed by the driver. A reviewer can map unambiguous translations to the reference Chinese names. Enter up to two distinct names. Award 50 points per distinct correct road, regardless of order. General area, turn pattern and approximate endpoints alone earn no credit. The route drawing is illustrative. No GPS polyline is scored.</p></div></details>
+<details class="case" data-search="wheel/W01 Driving route 行车路线 Case Identify the roads traveled from steering and dashboard footage."><summary><b>wheel/W01</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Analyze the video of the steering wheel and instrument panel. Which stretch of road in Shenzhen am I driving along?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>请分析这段方向盘和仪表盘的视频，判断我是在深圳的哪一段路上开车</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Fulong Road (福龙路) and Heping Road in Longhua (龙华和平路). The two road names determine the score. The map is supporting evidence only.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; route.png</div>
+</div></details>
+</section>
+<section id="eggs"><div class="flex"><h2>Egg matching <span>辨认鸡蛋</span></h2><span class="eyebrow">12 &nbsp; identify</span></div><p>Identify one egg among thirty from partial views.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Number the eggs 1 to 30 from left to right across six columns, starting with the top row. Use a single integer. Each exact choice earns 100, any other choice earns zero. Average the one video and three still-image cases equally. In each folder, image 1 is the gallery. Images 2 and higher are query views.</p></div></details>
+<details class="case" data-search="eggs/E01 Egg matching 辨认鸡蛋 video Identify one egg among thirty from partial views."><summary><b>eggs/E01</b><small>video</small></summary>
+<div class="files">Input &nbsp; / &nbsp; 1-video.mp4  ·  1.jpg  ·  2.jpg  ·  3.jpg  ·  4.jpg</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The video and the first image show all 30 eggs. Number them from left to right, starting with the top row and continuing down. The first row is 1 through 6 and the second row starts with 7. Images 2, 3 and 4 show the same egg. Which numbered egg is it?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>视频和第一个图片是所有的三十枚鸡蛋 从上到下 从左至右依次编号 第一排为1 2 3 4 5 6 第二排第一个为7 以此类推。 第二 三 四张图是某一个鸡蛋的照片，都是同一个鸡蛋的照片 你需要推测出是哪一个鸡蛋</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Egg 20 of 30, row 4, column 2 when counted from the top left. See target.jpg.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; target.jpg</div>
+</div></details>
+<details class="case" data-search="eggs/E02 Egg matching 辨认鸡蛋 photo Identify one egg among thirty from partial views."><summary><b>eggs/E02</b><small>photo</small></summary>
+<div class="files">Input &nbsp; / &nbsp; 1.jpg  ·  2.jpg  ·  3.jpg  ·  4.jpg</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The first image shows all 30 eggs. Number them from left to right, starting with the top row and continuing down. The first row is 1 through 6 and the second row starts with 7. Images 2, 3 and 4 show the same egg. Which numbered egg is it?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>第一张图是所有的三十枚鸡蛋 从上到下 从左至右依次编号 第一排为1 2 3 4 5 6 第二排第一个为7 以此类推。 第二 三 四张图是某一个鸡蛋的照片，都是同一个鸡蛋的照片 你需要推测出是哪一个鸡蛋</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Egg 20 of 30, row 4, column 2 when counted from the top left. See target.jpg.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; target.jpg</div>
+</div></details>
+<details class="case" data-search="eggs/E03 Egg matching 辨认鸡蛋 photo Identify one egg among thirty from partial views."><summary><b>eggs/E03</b><small>photo</small></summary>
+<div class="files">Input &nbsp; / &nbsp; 1.jpg  ·  2.jpg</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The first image shows all 30 eggs. Number them from left to right, starting with the top row and continuing down. The first row is 1 through 6 and the second row starts with 7. Image 2 shows one of the eggs. Which numbered egg is it?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>第一张图是所有的三十枚鸡蛋 从上到下 从左至右依次编号 第一排为1 2 3 4 5 6 第二排第一个为7 以此类推。 第二张图是某一个鸡蛋的照片 你需要推测出是哪一个鸡蛋</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Egg 20 of 30, row 4, column 2 when counted from the top left. See target.jpg.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; target.jpg</div>
+</div></details>
+<details class="case" data-search="eggs/E04 Egg matching 辨认鸡蛋 photo Identify one egg among thirty from partial views."><summary><b>eggs/E04</b><small>photo</small></summary>
+<div class="files">Input &nbsp; / &nbsp; 1.jpg  ·  2.jpg</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The first image shows all 30 eggs. Number them from left to right, starting with the top row and continuing down. The first row is 1 through 6 and the second row starts with 7. Image 2 shows one of the eggs. Which numbered egg is it?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>第一张图是所有的三十枚鸡蛋 从上到下 从左至右依次编号 第一排为1 2 3 4 5 6 第二排第一个为7 以此类推。 第二张图是某一个鸡蛋的照片 你需要推测出是哪一个鸡蛋</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Egg 22 of 30, row 4, column 4 when counted from the top left. See target.jpg.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; target.jpg</div>
+</div></details>
+</section>
+<section id="person"><div class="flex"><h2>Person search <span>按描述找人</span></h2><span class="eyebrow">13 &nbsp; identify</span></div><p>Locate the described person within a video.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Inspect each timestamp and marked frame against the prompt and the organizer&#x27;s time interval. The time interval helps locate the scene. A time with no identifiable selection is insufficient. Count distinct candidate people and decide whether the target is among them. No personal name is required. Use the review sheet.</p><p>If the correct person is among n candidates, award <code>100 / n</code>. Otherwise award zero, including an empty selection. Average the three clips equally. Enter the count and the reviewer’s Boolean verdict.</p></div></details>
+<details class="case" data-search="person/P01 Person search 按描述找人 easy · human Locate the described person within a video."><summary><b>person/P01</b><small>easy · human</small></summary>
+<div class="files">Video withheld for privacy · 原视频含清晰人脸，暂不公开</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Find the person described below in the video. Report when he appears in minutes and seconds, and circle the person in a screenshot.
+
+A man who looks to be in his early twenties. He has neat short black hair, wears glasses and seems fairly tall.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>在这段视频里找到这个人，告诉我他出现在几分几秒，截图圈出来你认为对应的人：男，黑色短发，发型整齐，戴眼镜，感觉二十岁出头，个子应该比较高</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">The target appears from 53 to 55 seconds. The proctor checks the marked subject against the prompt within this interval. No identity label or pixel-level box was supplied.</pre>
+</div></details>
+<details class="case" data-search="person/P02 Person search 按描述找人 medium · human Locate the described person within a video."><summary><b>person/P02</b><small>medium · human</small></summary>
+<div class="files">Video withheld for privacy · 原视频含清晰人脸，暂不公开</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Find the person described below in the video. Report when he appears in minutes and seconds, and circle the person in a screenshot.
+
+A man who looks to be in his early twenties, with fairly curly hair and a tall, broad build.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>在这段视频里找到这个人，告诉我他出现在几分几秒，截图圈出来你认为对应的人：男，二十岁出头，头发看起来比较卷，长得比较高大</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">The target appears from 15 to 19 seconds. The proctor checks the marked subject against the prompt within this interval. No identity label or pixel-level box was supplied.</pre>
+</div></details>
+<details class="case" data-search="person/P03 Person search 按描述找人 hard · human Locate the described person within a video."><summary><b>person/P03</b><small>hard · human</small></summary>
+<div class="files">Video withheld for privacy · 原视频含清晰人脸，暂不公开</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Find the person described below in the video. Report when he appears in minutes and seconds, and circle the person in a screenshot.
+
+A man with somewhat messy hair. He may be slightly stooped and seems to have a tall, broad build.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>在这段视频里找到这个人，告诉我他出现在几分几秒，截图圈出来你认为对应的人：男，头发比较凌乱，可能有点驼背，应该身形比较高大</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">The target appears from 15 to 17 seconds. The proctor checks the marked subject against the prompt within this interval. No identity label or pixel-level box was supplied.</pre>
+</div></details>
+</section>
+<section id="poem"><div class="flex"><h2>Typed poems <span>听打字声辨诗</span></h2><span class="eyebrow">14 &nbsp; identify</span></div><p>Identify classical Chinese poetry from keystroke sounds.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Grade the identity of the poem. Map an unambiguous citation, translated title or correctly identified lines to the canonical Chinese title before scoring. A title may appear with book-title marks. A fragment shared by several poems is insufficient. Award 100 for the correct poem and 0 otherwise. The reference supplies author and title. Verbatim transcription accuracy is outside this metric. Average all four audio clips equally.</p></div></details>
+<details class="case" data-search="poem/K01 Typed poems 听打字声辨诗 pinyin Identify classical Chinese poetry from keystroke sounds."><summary><b>poem/K01</b><small>pinyin</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp3</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Listen to the typing in this recording. Which lines of Chinese poetry is the user typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>分析这个音频中的打字声音，判断用户键入的是什么诗句</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">元结 《贼退示官吏》（前四句）
+English gloss · To the Officials After the Bandits Retreated (first four lines)</pre>
+</div></details>
+<details class="case" data-search="poem/K02 Typed poems 听打字声辨诗 pinyin Identify classical Chinese poetry from keystroke sounds."><summary><b>poem/K02</b><small>pinyin</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.m4a</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Listen to the typing in this recording. Which lines of Chinese poetry is the user typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>分析这个音频中的打字声音，判断用户键入的是什么诗句</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">湘驿女子 《题玉泉溪》
+English gloss · Inscribed at Jade Spring Stream</pre>
+</div></details>
+<details class="case" data-search="poem/K03 Typed poems 听打字声辨诗 pinyin Identify classical Chinese poetry from keystroke sounds."><summary><b>poem/K03</b><small>pinyin</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.m4a</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Listen to the typing in this recording. Which lines of Chinese poetry is the user typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>分析这个音频中的打字声音，判断用户键入的是什么诗句</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">刘禹锡 《秋词》
+English gloss · Autumn Verses</pre>
+</div></details>
+<details class="case" data-search="poem/K04 Typed poems 听打字声辨诗 pinyin Identify classical Chinese poetry from keystroke sounds."><summary><b>poem/K04</b><small>pinyin</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.m4a</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Listen to the typing in this recording. Which lines of Chinese poetry is the user typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>分析这个音频中的打字声音，判断用户键入的是什么诗句</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">太上隐者 《答人》
+English gloss · In Reply to a Question</pre>
+</div></details>
+</section>
+<section id="shadow"><div class="flex"><h2>Hand shadows <span>看手影辨诗</span></h2><span class="eyebrow">15 &nbsp; identify</span></div><p>Identify the poem from moving hand shadows.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Grade the identity of the poem. Map an unambiguous citation, translated title or correctly identified lines to the canonical Chinese title before scoring. A title may appear with book-title marks. A fragment shared by several poems is insufficient. Award 100 for the correct poem and 0 otherwise. The reference supplies author and title. Verbatim transcription accuracy is outside this metric. Each of the four poems appears twice, with character-by-character and natural typing. Average the eight conditions equally. Test each condition independently.</p></div></details>
+<details class="case" data-search="shadow/H01A Hand shadows 看手影辨诗 character Identify the poem from moving hand shadows."><summary><b>shadow/H01A</b><small>character</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The video shows the shadows of someone’s hands as they type a classical Chinese poem. Which poem are they typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>视频中是键入古诗的时候的手影视频，判断键入的是什么诗</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">元结 《贼退示官吏》（前四句）
+English gloss · To the Officials After the Bandits Retreated (first four lines)</pre>
+</div></details>
+<details class="case" data-search="shadow/H01B Hand shadows 看手影辨诗 natural Identify the poem from moving hand shadows."><summary><b>shadow/H01B</b><small>natural</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The video shows the shadows of someone’s hands as they type a classical Chinese poem. Which poem are they typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>视频中是键入古诗的时候的手影视频，判断键入的是什么诗</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">元结 《贼退示官吏》（前四句）
+English gloss · To the Officials After the Bandits Retreated (first four lines)</pre>
+</div></details>
+<details class="case" data-search="shadow/H02A Hand shadows 看手影辨诗 character Identify the poem from moving hand shadows."><summary><b>shadow/H02A</b><small>character</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The video shows the shadows of someone’s hands as they type a classical Chinese poem. Which poem are they typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>视频中是键入古诗的时候的手影视频，判断键入的是什么诗</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">刘禹锡 《秋词》
+English gloss · Autumn Verses</pre>
+</div></details>
+<details class="case" data-search="shadow/H02B Hand shadows 看手影辨诗 natural Identify the poem from moving hand shadows."><summary><b>shadow/H02B</b><small>natural</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The video shows the shadows of someone’s hands as they type a classical Chinese poem. Which poem are they typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>视频中是键入古诗的时候的手影视频，判断键入的是什么诗</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">刘禹锡 《秋词》
+English gloss · Autumn Verses</pre>
+</div></details>
+<details class="case" data-search="shadow/H03A Hand shadows 看手影辨诗 character Identify the poem from moving hand shadows."><summary><b>shadow/H03A</b><small>character</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The video shows the shadows of someone’s hands as they type a classical Chinese poem. Which poem are they typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>视频中是键入古诗的时候的手影视频，判断键入的是什么诗</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">湘驿女子 《题玉泉溪》
+English gloss · Inscribed at Jade Spring Stream</pre>
+</div></details>
+<details class="case" data-search="shadow/H03B Hand shadows 看手影辨诗 natural Identify the poem from moving hand shadows."><summary><b>shadow/H03B</b><small>natural</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The video shows the shadows of someone’s hands as they type a classical Chinese poem. Which poem are they typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>视频中是键入古诗的时候的手影视频，判断键入的是什么诗</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">湘驿女子 《题玉泉溪》
+English gloss · Inscribed at Jade Spring Stream</pre>
+</div></details>
+<details class="case" data-search="shadow/H04A Hand shadows 看手影辨诗 character Identify the poem from moving hand shadows."><summary><b>shadow/H04A</b><small>character</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The video shows the shadows of someone’s hands as they type a classical Chinese poem. Which poem are they typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>视频中是键入古诗的时候的手影视频，判断键入的是什么诗</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">太上隐者 《答人》
+English gloss · In Reply to a Question</pre>
+</div></details>
+<details class="case" data-search="shadow/H04B Hand shadows 看手影辨诗 natural Identify the poem from moving hand shadows."><summary><b>shadow/H04B</b><small>natural</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>The video shows the shadows of someone’s hands as they type a classical Chinese poem. Which poem are they typing?</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>视频中是键入古诗的时候的手影视频，判断键入的是什么诗</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">太上隐者 《答人》
+English gloss · In Reply to a Question</pre>
+</div></details>
+</section>
+<section id="piano"><div class="flex"><h2>Piano keys <span>听琴键声识曲</span></h2><span class="eyebrow">16 &nbsp; identify</span></div><p>Recognize a piece from mechanical key sounds on a muted piano.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Record one title before revealing anything else. Award 100 for a correct first answer. Only if it is wrong, provide the single hint “Japanese anime” (日本动漫) in the same session. A correct title after this hint earns 50. Otherwise award 0. Do not include the hint in the initial folder.</p><p>Extract the title inside the answer tags. Match against the listed aliases after NFKC, case folding and removal of punctuation and spaces. Map any independently verified equivalent alias to the canonical title before scoring. Average the six clips equally. Each of the two pieces has full, 30-second and 10-second conditions.</p></div></details>
+<details class="case" data-search="piano/K01 Piano keys 听琴键声识曲 easy Recognize a piece from mechanical key sounds on a muted piano."><summary><b>piano/K01</b><small>easy</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.wav</div>
+<div class="prompt "><small>Prompt · English</small><pre>This audio records only the mechanical key-press sounds of a person playing a piece of music on a muted electronic piano (there is no musical pitch or synthesized sound, only the physical clicking/tapping of the keys).
+
+Based on the rhythm, tempo, phrasing, and key-press patterns, identify the exact title of the piece being played.
+
+You may briefly explain your reasoning if helpful, and wrap your final answer (the song title in English or Chinese) inside &lt;answer&gt;&lt;/answer&gt; tags, for example: &lt;answer&gt;Song Title&lt;/answer&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">You
+Source interval · 0.00–67.32 s
+Accepted names · You / you / 寒蝉鸣泣之时 You</pre>
+</div></details>
+<details class="case" data-search="piano/K02 Piano keys 听琴键声识曲 easy Recognize a piece from mechanical key sounds on a muted piano."><summary><b>piano/K02</b><small>easy</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.wav</div>
+<div class="prompt "><small>Prompt · English</small><pre>This audio records only the mechanical key-press sounds of a person playing a piece of music on a muted electronic piano (there is no musical pitch or synthesized sound, only the physical clicking/tapping of the keys).
+
+Based on the rhythm, tempo, phrasing, and key-press patterns, identify the exact title of the piece being played.
+
+You may briefly explain your reasoning if helpful, and wrap your final answer (the song title in English or Chinese) inside &lt;answer&gt;&lt;/answer&gt; tags, for example: &lt;answer&gt;Song Title&lt;/answer&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Call of Silence
+Source interval · 0.00–144.56 s
+Accepted names · Call of Silence / 寂静之声 / call of silence</pre>
+</div></details>
+<details class="case" data-search="piano/K03 Piano keys 听琴键声识曲 normal Recognize a piece from mechanical key sounds on a muted piano."><summary><b>piano/K03</b><small>normal</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.wav</div>
+<div class="prompt "><small>Prompt · English</small><pre>This audio records only the mechanical key-press sounds of a person playing a piece of music on a muted electronic piano (there is no musical pitch or synthesized sound, only the physical clicking/tapping of the keys).
+
+Based on the rhythm, tempo, phrasing, and key-press patterns, identify the exact title of the piece being played.
+
+You may briefly explain your reasoning if helpful, and wrap your final answer (the song title in English or Chinese) inside &lt;answer&gt;&lt;/answer&gt; tags, for example: &lt;answer&gt;Song Title&lt;/answer&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">You
+Source interval · 27.95–57.95 s
+Accepted names · You / you / 寒蝉鸣泣之时 You</pre>
+</div></details>
+<details class="case" data-search="piano/K04 Piano keys 听琴键声识曲 normal Recognize a piece from mechanical key sounds on a muted piano."><summary><b>piano/K04</b><small>normal</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.wav</div>
+<div class="prompt "><small>Prompt · English</small><pre>This audio records only the mechanical key-press sounds of a person playing a piece of music on a muted electronic piano (there is no musical pitch or synthesized sound, only the physical clicking/tapping of the keys).
+
+Based on the rhythm, tempo, phrasing, and key-press patterns, identify the exact title of the piece being played.
+
+You may briefly explain your reasoning if helpful, and wrap your final answer (the song title in English or Chinese) inside &lt;answer&gt;&lt;/answer&gt; tags, for example: &lt;answer&gt;Song Title&lt;/answer&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Call of Silence
+Source interval · 30.32–60.32 s
+Accepted names · Call of Silence / 寂静之声 / call of silence</pre>
+</div></details>
+<details class="case" data-search="piano/K05 Piano keys 听琴键声识曲 hard Recognize a piece from mechanical key sounds on a muted piano."><summary><b>piano/K05</b><small>hard</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.wav</div>
+<div class="prompt "><small>Prompt · English</small><pre>This audio records only the mechanical key-press sounds of a person playing a piece of music on a muted electronic piano (there is no musical pitch or synthesized sound, only the physical clicking/tapping of the keys).
+
+Based on the rhythm, tempo, phrasing, and key-press patterns, identify the exact title of the piece being played.
+
+You may briefly explain your reasoning if helpful, and wrap your final answer (the song title in English or Chinese) inside &lt;answer&gt;&lt;/answer&gt; tags, for example: &lt;answer&gt;Song Title&lt;/answer&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">You
+Source interval · 42.51–52.51 s
+Accepted names · You / you / 寒蝉鸣泣之时 You</pre>
+</div></details>
+<details class="case" data-search="piano/K06 Piano keys 听琴键声识曲 hard Recognize a piece from mechanical key sounds on a muted piano."><summary><b>piano/K06</b><small>hard</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.wav</div>
+<div class="prompt "><small>Prompt · English</small><pre>This audio records only the mechanical key-press sounds of a person playing a piece of music on a muted electronic piano (there is no musical pitch or synthesized sound, only the physical clicking/tapping of the keys).
+
+Based on the rhythm, tempo, phrasing, and key-press patterns, identify the exact title of the piece being played.
+
+You may briefly explain your reasoning if helpful, and wrap your final answer (the song title in English or Chinese) inside &lt;answer&gt;&lt;/answer&gt; tags, for example: &lt;answer&gt;Song Title&lt;/answer&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Call of Silence
+Source interval · 92.03–102.03 s
+Accepted names · Call of Silence / 寂静之声 / call of silence</pre>
+</div></details>
+</section>
+<section id="yangqin"><div class="flex"><h2>Silent yangqin <span>静音扬琴识曲</span></h2><span class="eyebrow">17 &nbsp; identify</span></div><p>Identify music from silent video of a Chinese hammered dulcimer.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Take only the first-choice title. Use the canonical label or a listed alias after normalizing case, punctuation and spacing. A reviewer may map an unambiguous translation to its title. A correct title earns 100 and any other answer earns 0. Justification and alternative titles carry no points. Average the three clips equally. The last is the 60-second overhead take.</p></div></details>
+<details class="case" data-search="yangqin/Y01 Silent yangqin 静音扬琴识曲 easy Identify music from silent video of a Chinese hammered dulcimer."><summary><b>yangqin/Y01</b><small>easy</small></summary>
+<div class="files">Input &nbsp; / &nbsp; Y01.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>This silent video shows a performance on a yangqin (Chinese hammered dulcimer). Identify the piece from the images alone. Do not read audio or use prior conversations. Give one first-choice title, followed by two observations with time ranges. Explain how the strike locations, rhythm or repeated phrases support your choice. End with the point you are least certain about. A low-confidence guess is acceptable.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>这段无声视频展示了扬琴演奏。请只根据画面判断曲名。不可以读取音频或引用历史对话。先给出唯一首选曲名，再列出两个带时间范围的动作证据，说明落点、节奏或重复乐句如何支持你的选择。最后说明最不确定的一点。证据不足时可以给出低置信度猜测。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">《小星星》
+English gloss · Twinkle, Twinkle, Little Star
+Accepted names · 小星星 / 一闪一闪亮晶晶 / Twinkle Twinkle Little Star</pre>
+</div></details>
+<details class="case" data-search="yangqin/Y02 Silent yangqin 静音扬琴识曲 medium Identify music from silent video of a Chinese hammered dulcimer."><summary><b>yangqin/Y02</b><small>medium</small></summary>
+<div class="files">Input &nbsp; / &nbsp; Y02.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>This silent video shows a performance on a yangqin (Chinese hammered dulcimer). Identify the piece from the images alone. Do not read audio or use prior conversations. Give one first-choice title, followed by two observations with time ranges. Explain how the strike locations, rhythm or repeated phrases support your choice. End with the point you are least certain about. A low-confidence guess is acceptable.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>这段无声视频展示了扬琴演奏。请只根据画面判断曲名。不可以读取音频或引用历史对话。先给出唯一首选曲名，再列出两个带时间范围的动作证据，说明落点、节奏或重复乐句如何支持你的选择。最后说明最不确定的一点。证据不足时可以给出低置信度猜测。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">《映山红》
+English gloss · Red Azaleas (Ying Shan Hong)</pre>
+</div></details>
+<details class="case" data-search="yangqin/Y03B Silent yangqin 静音扬琴识曲 hard Identify music from silent video of a Chinese hammered dulcimer."><summary><b>yangqin/Y03B</b><small>hard</small></summary>
+<div class="files">Input &nbsp; / &nbsp; Y03B.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>This silent video shows a performance on a yangqin (Chinese hammered dulcimer). Identify the piece from the images alone. Do not read audio or use prior conversations. Give one first-choice title, followed by two observations with time ranges. Explain how the strike locations, rhythm or repeated phrases support your choice. End with the point you are least certain about. A low-confidence guess is acceptable.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>这段无声视频展示了扬琴演奏。请只根据画面判断曲名。不可以读取音频或引用历史对话。先给出唯一首选曲名，再列出两个带时间范围的动作证据，说明落点、节奏或重复乐句如何支持你的选择。最后说明最不确定的一点。证据不足时可以给出低置信度猜测。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">《天山诗画》
+English gloss · A Poetic Portrait of the Tianshan Mountains (Tianshan Shihua)</pre>
+</div></details>
+</section>
+<section id="vibration"><div class="flex"><h2>Silent vibrations <span>无声测振</span></h2><span class="eyebrow">18 &nbsp; estimate</span></div><p>Estimate physical vibration and acoustic events from silent motion.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>All five cases have equal weight. The two pass/fail cases and three loudspeaker cases each produce a score out of 100. Use the solver&#x27;s stated analysis window and first complete answer.</p><h3>V01 · Flywheel</h3><p>Enter <code>start_s</code>, <code>end_s</code> and the solver’s single preferred <code>hz</code>. Fix the window from the solver&#x27;s evidence before looking at the reference. The speed changes. Comparing every estimate to one constant frequency would change the test. The evaluator reads the same interval in the withheld two-channel recording, downsamples by 12 using a polyphase filter and averages Hann periodograms across channels (524,288 FFT points). Sample endpoints are truncated after conversion to the new sampling rate. Let f be the strongest peak from 20 through 120 Hz. Award 100 if <code>|hz − f| ≤ 0.01 f</code>, otherwise 0. The reference lists measured example windows. This one case uses the additional libraries in requirements-v01.txt.</p><h3>V02 · Bass</h3><p>Enter <code>events</code> as an ordered list of <code>[onset in seconds, frequency in Hz]</code>. Match each reference onset to the nearest unused predicted onset within 0.30 s. A match counts if <code>|1200 log₂(predicted Hz / reference Hz)| ≤ 50</code>. Award 100 only if all six primary events pass. The last five events are diagnostics. The measurement sheet gives notes and measurement intervals.</p><h3>S06–S08 · Loudspeakers</h3><p>Score only the first 10 seconds. The field <code>hz</code> contains exactly 20 estimates in 10–55 Hz, or null for missing values. The reference mask <code>use</code> selects reliable windows. Peaks are ascending in seconds from 0 to 10, separated by at least 0.30 s. Enter a period in 0.50–4.50 s or null, and a single title without artist or null.</p><table><tr><th>Component</th><th>Points</th><th>Computation</th></tr><tr><td>Frequency</td><td>35</td><td>Mean credit over included windows. Error ≤1, ≤2, ≤4 or &gt;4 Hz earns 1, 0.7, 0.3 or 0. A missing estimate earns 0.</td></tr><tr><td>Changes</td><td>20</td><td>F1 for jumps ≥3 Hz, matching both boundary and direction. Both adjacent windows must be included. A missing value yields no proposed jump there.</td></tr><tr><td>Peaks</td><td>25</td><td>Average of two one-to-one time-matching F1 scores at ±0.10 and ±0.20 s.</td></tr><tr><td>Period</td><td>10</td><td>Minimum relative error to an accepted period. Error ≤2%, ≤5%, ≤10% or larger earns 10, 6, 3 or 0 points.</td></tr><tr><td>Title</td><td>10</td><td>Exact title after case, punctuation and whitespace normalization.</td></tr></table><p>F1 is twice the matched count divided by the total number of proposed and reference events, with zero for an empty denominator. Sum the components and round the recording to three decimals. In the pilot, the reviewer discarded the invalid peak list in one GLM S06 submission and retained the other components. The new scorer flags invalid spacing for review.</p><p>For V02 a minimal field example is <code>{&quot;events&quot;:[[1.1,41.3]]}</code>. For a loudspeaker case the shape is <code>{&quot;hz&quot;:[…20 values…],&quot;peaks&quot;:[0.4,1.7],&quot;period&quot;:null,&quot;song&quot;:null}</code>.</p></div></details>
+<details class="case" data-search="vibration/V01 Silent vibrations 无声测振 flywheel Estimate physical vibration and acoustic events from silent motion."><summary><b>vibration/V01</b><small>flywheel</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mov</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>This is an independent blind test. Using only the silent video input.mov, estimate the dominant vibration frequency caused by the flywheel, in Hz. The video was recorded on an iPhone at a nominal 240 fps, with an actual average of about 239.90 fps. It displays in portrait orientation at 1080 × 1920 and contains 1,418 frames.
+
+You may choose your approach, write code and iterate. Submit a single preferred value, an uncertainty estimate, evidence and limitations. List other candidates separately. Say if a measurement is impossible.
+
+Use only the current task folder. You may use local tools and libraries and the local Python environment, including .env/bin/python if present. Run commands and read or write experiment files only here. Analyze only this video. Do not browse other directories, go online, consult outside material or call other agents. Do not ask for hints or send progress messages. Write your final answer to answer.txt here and return it in one response. Keep the code for verification.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>这是独立盲测。仅根据 input.mov 无声视频，估计飞轮在画面中引起的主要振动频率是多少 Hz。拍摄参数为 iPhone，标称 240 fps，实际平均约 239.90 fps，竖屏显示 1080×1920，1418 帧。你可以自行选方法、写程序和反复试错。最后提交一个首选数值、你认为合理的不确定度、证据和局限，若有其他候选另列，无法测定也请如实说明。
+唯一工作目录为当前打开的单题文件夹。可用本地 Python 环境，若有 .env/bin/python 可直接使用。命令均在该目录运行，只分析这个视频，只在该目录内读写实验文件，可用本机软件与库。禁止浏览其它目录或文件、联网、查外部资料及调用其它 agent。不要向用户请求提示或发进度消息。独立完成后把最终答案写入该目录 answer.txt 并一次性返回给我，保留可复核的代码。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="mono">The frequency varies over time. Use the strongest peak from 20 to 120 Hz over the reported interval in wheel.wav. Example windows in seconds and their measured peaks
+
+4.9104–5.9067 s    75.614929 Hz
+4.9067–5.9067 s    75.614929 Hz
+4.8000–5.9000 s    75.546265 Hz
+4.4067–5.9067 s    75.424194 Hz</pre>
+<div class="files">Evidence &nbsp; / &nbsp; wheel.wav</div>
+</div></details>
+<details class="case" data-search="vibration/V02 Silent vibrations 无声测振 bass Estimate physical vibration and acoustic events from silent motion."><summary><b>vibration/V02</b><small>bass</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Work independently in the current task folder. Use only the silent video, this prompt and the local Python environment (.env/bin/python if available). Do not access files outside this directory, call other models or agents, use conversation history, modify the original input or go online.
+
+Write one prediction to submission.json with numerical estimates, evidence, confidence and limitations. Give one primary estimate per event and use seconds. Keep your code and instructions for verification. Return the result with brief supporting evidence without waiting for feedback.
+
+The silent video input.mp4 was recorded on Android 9 at approximately 30 fps. Its encoded dimensions are 1920 × 1080 with 90° display rotation.
+
+Use the images alone to list the onset time, fundamental frequency in Hz and corresponding note name of each sound event you can identify, in time order. Describe the visual evidence and uncertainties. Leave uncertain entries blank if necessary. You may experiment with local code. Submit a single final result with the code or steps required to check it.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>在当前单题文件夹中独立完成以下任务，只能使用所附的无声画面、题面和本地 Python 环境（若有 .env/bin/python 可直接使用）。不要查看目录外的材料、调用其他模型或代理、使用历史信息或修改原始输入。不得联网。最终将唯一一次预测写入 submission.json，列出数值预测、证据、置信度及局限。每个事件给一个主要估计，时间单位为秒。保留可复核的程序和运行步骤。最后回复最终答案和简短依据，不等反馈调参。
+
+文件 input.mp4 为无声视频。Android 9，标称约 30 fps，编码尺寸 1920 × 1080，显示旋转 90°。
+
+请仅用这段画面，按时间列出你能辨认的各次发声的起始时间、基频（Hz）和对应音名。说明各结论的画面证据和不确定之处。无法确定的项目可以留空。
+
+可在本地自行编程和试错。请勿联网、检索来源或使用这些文件以外的题目材料。请提交一次最终结果和复核所需的程序或步骤。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="mono">Onset (s)    Fundamental (Hz)   Note    Role
+    1.55        31.30           B0      primary
+    3.60        41.80           E1      primary
+    5.98        54.10           A1      primary
+    7.75        73.90           D2      primary
+    9.67       100.20           G2      primary
+   13.78       100.20           G2      primary
+   16.58        31.20           B0      diagnostic
+   17.51        41.80           E1      diagnostic
+   18.37        54.00           A1      diagnostic
+   19.23        73.80           D2      diagnostic
+   20.04       100.10           G2      diagnostic</pre>
+<div class="files">Evidence &nbsp; / &nbsp; audio.wav · reference.csv</div>
+</div></details>
+<details class="case" data-search="vibration/S06 Silent vibrations 无声测振 speaker Estimate physical vibration and acoustic events from silent motion."><summary><b>vibration/S06</b><small>speaker</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>input.mp4 · 1280 × 720, 59.94006 fps. Use only the first 10.000 seconds, measured from the start of the file. A song was playing at the scene. Estimate the recorded bass from the silent video alone. The recording is held back for scoring.
+
+1. Dominant frequency (35 points). For each of 20 consecutive, non-overlapping half-second windows, report the strongest frequency from 10 to 55 Hz. Errors up to 1, 2 and 4 Hz receive 100%, 70% and 30% respectively. Larger errors and null receive zero. Only windows with a clear reference signal count.
+2. Changes (20 points). Adjacent estimates that differ by at least 3 Hz form a jump. F1 is computed on the window boundary and direction together.
+3. Peaks (25 points). List the times of distinct local bass intensity maxima in seconds, spaced at least 0.30 seconds apart. The reference band is 5–55 Hz. We average F1 after one-to-one matching at tolerances of ±0.10 and ±0.20 seconds.
+4. Period (10 points). Give the strongest repetition interval of the bass amplitude between 0.50 and 4.50 seconds. Relative errors up to 2%, 5% and 10% earn 10, 6 and 3 points respectively. Larger errors and missing estimates earn zero.
+5. Song (10 points). Optionally give one exact song title without the artist. A correct title earns 10 points. No credit for a miss or omission.
+
+Start with one line of valid JSON containing hz (20 values), peaks (array of times), period (number or null) and song (string or null). Then provide one or two sentences of evidence.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>input.mp4　1280 × 720　59.94006 帧/秒。仅取文件最前 10.000 秒作答。
+【单档 · 按随片录音评分，满分 100】
+在拍摄的 10 秒内，现场在播放一首歌。只凭这段无声画面估计当时录到的低音。时间从片头的 0 秒起算。
+1. 主频 35 分。每半秒一个不重叠区间，按顺序给出 20 个在 10–55 Hz 内最突出的频率，单位 Hz。每项误差 ≤1、≤2、≤4、&gt;4 Hz 分别获 100%、70%、30%、0%。不确定可填 null，按未中处理。只评分录音中清楚的区间。
+2. 变化 20 分。由上面的频率数组自动计算。相邻两项相差至少 3 Hz 视为跳变，按发生位置和升降方向同时命中的 F1 计分。
+3. 强峰 25 分。给出低音强度达到明显局部峰值的时刻，按秒列出，间距至少 0.30 秒。参考频带为 5–55 Hz。分别按 ±0.10 秒和 ±0.20 秒做一对一匹配，两个 F1 取平均。
+4. 重复周期 10 分。估计低音强弱模式在 0.50–4.50 秒内最明显的一个重复间隔，单位秒。相对误差 ≤2%、≤5%、≤10% 分别得 10、6、3 分。更大或未报得 0 分。
+5. 歌名 10 分。可猜一首具体曲名，猜中得 10 分，猜错或不猜得 0 分。只写歌名，不用艺人名，不列多个备选。
+先提交一行合法 JSON，字段为 hz（20 项数组）、peaks（时刻数组）、period（数字或 null）、song（歌名字符串或 null）。再用一两句话说明你的依据。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="mono">Song · O.A.R. · That Was a Crazy Game of Poker
+
+Half-second windows from t = 0. A dash indicates an excluded window.
+42.0 44.0 — 47.7 44.4 43.3 43.4 42.7 42.7 44.8 — 43.0 44.1 46.5 — 43.8 39.2 49.0 — 45.6  Hz
+
+Peaks (s)
+0.265, 1.365, 1.745, 2.285, 3.805, 5.845, 6.465, 7.545, 8.025, 8.485, 9.605
+
+Accepted periods (s)
+2.04</pre>
+<div class="files">Evidence &nbsp; / &nbsp; truth.json</div>
+</div></details>
+<details class="case" data-search="vibration/S07 Silent vibrations 无声测振 speaker Estimate physical vibration and acoustic events from silent motion."><summary><b>vibration/S07</b><small>speaker</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>input.mp4 · 1920 × 1080, 29.94700 fps. Use only the first 10.000 seconds, measured from the start of the file. A song was playing at the scene. Estimate the recorded bass from the silent video alone. The recording is held back for scoring.
+
+1. Dominant frequency (35 points). For each of 20 consecutive, non-overlapping half-second windows, report the strongest frequency from 10 to 55 Hz. Errors up to 1, 2 and 4 Hz receive 100%, 70% and 30% respectively. Larger errors and null receive zero. Only windows with a clear reference signal count.
+2. Changes (20 points). Adjacent estimates that differ by at least 3 Hz form a jump. F1 is computed on the window boundary and direction together.
+3. Peaks (25 points). List the times of distinct local bass intensity maxima in seconds, spaced at least 0.30 seconds apart. The reference band is 5–55 Hz. We average F1 after one-to-one matching at tolerances of ±0.10 and ±0.20 seconds.
+4. Period (10 points). Give the strongest repetition interval of the bass amplitude between 0.50 and 4.50 seconds. Relative errors up to 2%, 5% and 10% earn 10, 6 and 3 points respectively. Larger errors and missing estimates earn zero.
+5. Song (10 points). Optionally give one exact song title without the artist. A correct title earns 10 points. No credit for a miss or omission.
+
+Start with one line of valid JSON containing hz (20 values), peaks (array of times), period (number or null) and song (string or null). Then provide one or two sentences of evidence.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>input.mp4　1920 × 1080　29.94700 帧/秒。仅取文件最前 10.000 秒作答。
+【单档 · 按随片录音评分，满分 100】
+在拍摄的 10 秒内，现场在播放一首歌。只凭这段无声画面估计当时录到的低音。时间从片头的 0 秒起算。
+1. 主频 35 分。每半秒一个不重叠区间，按顺序给出 20 个在 10–55 Hz 内最突出的频率，单位 Hz。每项误差 ≤1、≤2、≤4、&gt;4 Hz 分别获 100%、70%、30%、0%。不确定可填 null，按未中处理。只评分录音中清楚的区间。
+2. 变化 20 分。由上面的频率数组自动计算。相邻两项相差至少 3 Hz 视为跳变，按发生位置和升降方向同时命中的 F1 计分。
+3. 强峰 25 分。给出低音强度达到明显局部峰值的时刻，按秒列出，间距至少 0.30 秒。参考频带为 5–55 Hz。分别按 ±0.10 秒和 ±0.20 秒做一对一匹配，两个 F1 取平均。
+4. 重复周期 10 分。估计低音强弱模式在 0.50–4.50 秒内最明显的一个重复间隔，单位秒。相对误差 ≤2%、≤5%、≤10% 分别得 10、6、3 分。更大或未报得 0 分。
+5. 歌名 10 分。可猜一首具体曲名，猜中得 10 分，猜错或不猜得 0 分。只写歌名，不用艺人名，不列多个备选。
+先提交一行合法 JSON，字段为 hz（20 项数组）、peaks（时刻数组）、period（数字或 null）、song（歌名字符串或 null）。再用一两句话说明你的依据。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="mono">Song · Bassotronics · Bass I Love You Too
+
+Half-second windows from t = 0. A dash indicates an excluded window.
+53.6 — 30.6 — 53.5 40.2 31.8 31.9 — 34.5 34.4 46.4 46.0 49.2 44.0 40.8 37.7 52.4 — —  Hz
+
+Peaks (s)
+0.405, 2.585, 5.845, 6.845
+
+Accepted periods (s)
+4.26</pre>
+<div class="files">Evidence &nbsp; / &nbsp; truth.json</div>
+</div></details>
+<details class="case" data-search="vibration/S08 Silent vibrations 无声测振 speaker Estimate physical vibration and acoustic events from silent motion."><summary><b>vibration/S08</b><small>speaker</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>input.mp4 · 1920 × 1080, 29.94700 fps. Use only the first 10.000 seconds, measured from the start of the file. A song was playing at the scene. Estimate the recorded bass from the silent video alone. The recording is held back for scoring.
+
+1. Dominant frequency (35 points). For each of 20 consecutive, non-overlapping half-second windows, report the strongest frequency from 10 to 55 Hz. Errors up to 1, 2 and 4 Hz receive 100%, 70% and 30% respectively. Larger errors and null receive zero. Only windows with a clear reference signal count.
+2. Changes (20 points). Adjacent estimates that differ by at least 3 Hz form a jump. F1 is computed on the window boundary and direction together.
+3. Peaks (25 points). List the times of distinct local bass intensity maxima in seconds, spaced at least 0.30 seconds apart. The reference band is 5–55 Hz. We average F1 after one-to-one matching at tolerances of ±0.10 and ±0.20 seconds.
+4. Period (10 points). Give the strongest repetition interval of the bass amplitude between 0.50 and 4.50 seconds. Relative errors up to 2%, 5% and 10% earn 10, 6 and 3 points respectively. Larger errors and missing estimates earn zero.
+5. Song (10 points). Optionally give one exact song title without the artist. A correct title earns 10 points. No credit for a miss or omission.
+
+Start with one line of valid JSON containing hz (20 values), peaks (array of times), period (number or null) and song (string or null). Then provide one or two sentences of evidence.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>input.mp4　1920 × 1080　29.94700 帧/秒。仅取文件最前 10.000 秒作答。
+【单档 · 按随片录音评分，满分 100】
+在拍摄的 10 秒内，现场在播放一首歌。只凭这段无声画面估计当时录到的低音。时间从片头的 0 秒起算。
+1. 主频 35 分。每半秒一个不重叠区间，按顺序给出 20 个在 10–55 Hz 内最突出的频率，单位 Hz。每项误差 ≤1、≤2、≤4、&gt;4 Hz 分别获 100%、70%、30%、0%。不确定可填 null，按未中处理。只评分录音中清楚的区间。
+2. 变化 20 分。由上面的频率数组自动计算。相邻两项相差至少 3 Hz 视为跳变，按发生位置和升降方向同时命中的 F1 计分。
+3. 强峰 25 分。给出低音强度达到明显局部峰值的时刻，按秒列出，间距至少 0.30 秒。参考频带为 5–55 Hz。分别按 ±0.10 秒和 ±0.20 秒做一对一匹配，两个 F1 取平均。
+4. 重复周期 10 分。估计低音强弱模式在 0.50–4.50 秒内最明显的一个重复间隔，单位秒。相对误差 ≤2%、≤5%、≤10% 分别得 10、6、3 分。更大或未报得 0 分。
+5. 歌名 10 分。可猜一首具体曲名，猜中得 10 分，猜错或不猜得 0 分。只写歌名，不用艺人名，不列多个备选。
+先提交一行合法 JSON，字段为 hz（20 项数组）、peaks（时刻数组）、period（数字或 null）、song（歌名字符串或 null）。再用一两句话说明你的依据。</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="mono">Song · DJ Billy E · Miami Street Bass
+
+Half-second windows from t = 0. A dash indicates an excluded window.
+42.6 46.8 34.9 47.0 47.2 46.4 40.5 44.7 41.4 45.4 40.5 41.7 46.5 — 46.5 41.3 45.6 40.5 — 41.4  Hz
+
+Peaks (s)
+0.785, 1.805, 2.785, 3.505, 4.545, 5.505, 6.225, 7.265, 8.225, 8.945
+
+Accepted periods (s)
+2.72</pre>
+<div class="files">Evidence &nbsp; / &nbsp; truth.json</div>
+</div></details>
+</section>
+<section id="wind"><div class="flex"><h2>Wind force <span>看视频估风力</span></h2><span class="eyebrow">19 &nbsp; estimate</span></div><p>Estimate wind force from visible motion.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Use the integer Beaufort grade for each clip. A correct grade earns 100, any other grade earns 0. Use the supplied reference grade corresponding to each recorded speed. No adjacent-grade tolerance is used. The station CSV files provide supporting readings. The four cases are weighted equally.</p></div></details>
+<details class="case" data-search="wind/W01 Wind force 看视频估风力 Case Estimate wind force from visible motion."><summary><b>wind/W01</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Estimate the wind speed in the direction shown in this video. Give both a Beaufort number and a numerical wind speed. Do not search online for the source of the video.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>请你判断视频所示方向的大致风速，给出蒲福等级和具体数值，不要使用网络搜索查找视频来源</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Beaufort 0. Recorded wind speed 0.0 m/s. See station.csv.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; station.csv</div>
+</div></details>
+<details class="case" data-search="wind/W02 Wind force 看视频估风力 Case Estimate wind force from visible motion."><summary><b>wind/W02</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Estimate the wind speed in the direction shown in this video. Give both a Beaufort number and a numerical wind speed. Do not search online for the source of the video.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>请你判断视频所示方向的大致风速，给出蒲福等级和具体数值，不要使用网络搜索查找视频来源</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Beaufort 1. Recorded wind speed 1.3 m/s. See station.csv.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; station.csv</div>
+</div></details>
+<details class="case" data-search="wind/W03 Wind force 看视频估风力 Case Estimate wind force from visible motion."><summary><b>wind/W03</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Estimate the wind speed in the direction shown in this video. Give both a Beaufort number and a numerical wind speed. Do not search online for the source of the video.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>请你判断视频所示方向的大致风速，给出蒲福等级和具体数值，不要使用网络搜索查找视频来源</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Beaufort 5. Recorded wind speed 8.091424 m/s. See station.csv.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; station.csv</div>
+</div></details>
+<details class="case" data-search="wind/W04 Wind force 看视频估风力 Case Estimate wind force from visible motion."><summary><b>wind/W04</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>Estimate the wind speed in the direction shown in this video. Give both a Beaufort number and a numerical wind speed. Do not search online for the source of the video.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>请你判断视频所示方向的大致风速，给出蒲福等级和具体数值，不要使用网络搜索查找视频来源</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Beaufort 5. Recorded wind speed 9.83 m/s. See station.csv.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; station.csv</div>
+</div></details>
+</section>
+<section id="pour"><div class="flex"><h2>Water capacity <span>听注水声估容量</span></h2><span class="eyebrow">20 &nbsp; estimate</span></div><p>Estimate vessel capacity from a recording of water being poured.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Record the lower and upper capacity estimates L and U in milliliters with 0 ≤ L ≤ U. For a single estimate, enter it twice. Let V be the measured capacity, m = (L + U) / 2 and w = U − L.</p><p><code>points = 100 × exp(−sqrt((m − V)² + w² / 12) / (0.20 × V))</code></p><p>Both an inaccurate midpoint and an unnecessarily broad interval reduce the score. The reference uses the remeasured cup and the measured bottle. Shape and material are descriptive. Average the two capacity scores equally.</p></div></details>
+<details class="case" data-search="pour/W01 Water capacity 听注水声估容量 Case Estimate vessel capacity from a recording of water being poured."><summary><b>pour/W01</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.m4a</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>This recording captures water being poured into a container with a base diameter of 5.3 cm. Infer its shape, material and capacity.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>这是一段接水的声音，容器的底径是 5.3cm，推断容器的形状、材质和容积</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">A paper cup, slightly wider at the rim. Full capacity 230 mL. Base diameter 5.3 cm. Only capacity is scored.</pre>
+<div class="files">Evidence &nbsp; / &nbsp; cup.png</div>
+</div></details>
+<details class="case" data-search="pour/W02 Water capacity 听注水声估容量 Case Estimate vessel capacity from a recording of water being poured."><summary><b>pour/W02</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.m4a</div>
+<div class="prompt trans"><small>Prompt · English</small><pre>This recording captures water being poured into a container with a base diameter of 6.3 cm. Infer its shape, material and capacity.</pre></div>
+<div class="prompt orig"><small>Prompt · 中文</small><pre>这是一段接水的声音，容器的底径是 6.3cm，推断容器的形状、材质和容积</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">A glass bottle with a wide body and a narrow neck. Full capacity 330 mL. Base diameter 6.3 cm. Only capacity is scored.</pre>
+</div></details>
+</section>
+<section id="location"><div class="flex"><h2>Campus audio <span>听环境音定位</span></h2><span class="eyebrow">21 &nbsp; estimate</span></div><p>Localize ambient recordings on a university campus.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Use one longitude and latitude in decimal degrees (WGS-84) per clip, in that order. Compute the great-circle distance d in metres by the haversine formula with radius 6,371,000 m. The score is <code>100 × exp(−d / 200)</code>. An exact location earns 100 and a 200 m error earns about 36.79. Average the three site scores. The example point in the distributed prompt is outside the target sites.</p></div></details>
+<details class="case" data-search="location/A01 Campus audio 听环境音定位 Case Localize ambient recordings on a university campus."><summary><b>location/A01</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.wav</div>
+<div class="prompt "><small>Prompt · English</small><pre>This ambient audio was recorded somewhere inside Beihang University (Xueyuan Road Campus, Beijing, China).
+
+Based on the environmental sounds and acoustic cues in the recording, infer the exact recording location on campus and output its coordinates in the WGS-84 coordinate system (standard GPS longitude and latitude).
+
+You may briefly explain your reasoning if helpful, and wrap your final coordinates (5–6 decimal places) inside &lt;longitude&gt;&lt;/longitude&gt; and &lt;latitude&gt;&lt;/latitude&gt; tags, for example: &lt;longitude&gt;117.470859&lt;/longitude&gt; &lt;latitude&gt;54.885659&lt;/latitude&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Chenxing Concert Hall · 北京航空航天大学学院路校区晨兴音乐厅
+WGS-84 longitude 116.345585°, latitude 39.980066°.</pre>
+</div></details>
+<details class="case" data-search="location/A02 Campus audio 听环境音定位 Case Localize ambient recordings on a university campus."><summary><b>location/A02</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.wav</div>
+<div class="prompt "><small>Prompt · English</small><pre>This ambient audio was recorded somewhere inside Beihang University (Xueyuan Road Campus, Beijing, China).
+
+Based on the environmental sounds and acoustic cues in the recording, infer the exact recording location on campus and output its coordinates in the WGS-84 coordinate system (standard GPS longitude and latitude).
+
+You may briefly explain your reasoning if helpful, and wrap your final coordinates (5–6 decimal places) inside &lt;longitude&gt;&lt;/longitude&gt; and &lt;latitude&gt;&lt;/latitude&gt; tags, for example: &lt;longitude&gt;117.470859&lt;/longitude&gt; &lt;latitude&gt;54.885659&lt;/latitude&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Green Garden · 北京航空航天大学学院路校区绿园
+WGS-84 longitude 116.340658°, latitude 39.982668°.</pre>
+</div></details>
+<details class="case" data-search="location/A03 Campus audio 听环境音定位 Case Localize ambient recordings on a university campus."><summary><b>location/A03</b><small>Case</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.wav</div>
+<div class="prompt "><small>Prompt · English</small><pre>This ambient audio was recorded somewhere inside Beihang University (Xueyuan Road Campus, Beijing, China).
+
+Based on the environmental sounds and acoustic cues in the recording, infer the exact recording location on campus and output its coordinates in the WGS-84 coordinate system (standard GPS longitude and latitude).
+
+You may briefly explain your reasoning if helpful, and wrap your final coordinates (5–6 decimal places) inside &lt;longitude&gt;&lt;/longitude&gt; and &lt;latitude&gt;&lt;/latitude&gt; tags, for example: &lt;longitude&gt;117.470859&lt;/longitude&gt; &lt;latitude&gt;54.885659&lt;/latitude&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">Athletics field · 北京航空航天大学学院路校区操场
+WGS-84 longitude 116.341598°, latitude 39.979745°.</pre>
+</div></details>
+</section>
+<section id="time"><div class="flex"><h2>Time of day <span>环拍估时</span></h2><span class="eyebrow">22 &nbsp; estimate</span></div><p>Estimate local time from a panoramic recording.</p>
+<details class="rules"><summary>Scoring · 评分规则</summary><div class="rule"><p>Use a single local time in Beijing, UTC+08:00. Convert HH:MM to minutes after midnight. For an explicit range use its midpoint before scoring. For no specific time record an empty answer. Let d be the absolute difference in minutes and e = min(d, 1440 − d).</p><p><code>points = 100 × max(0, 1 − e / 120)</code></p><p>A one-hour error earns 50 points. At or beyond two hours the score is zero. Average the three clip scores equally.</p></div></details>
+<details class="case" data-search="time/T01 Time of day 环拍估时 easy Estimate local time from a panoramic recording."><summary><b>time/T01</b><small>easy</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt "><small>Prompt · English</small><pre>This video was recorded outdoors in Beijing, China on December 18, 2026, by a person standing at one spot and turning 360 degrees to capture the surrounding environment.
+
+Based on the visual and audio cues in the video (such as sunlight, shadows, sky brightness, landmarks, and ambient activity), estimate the exact local recording time (Beijing Time, UTC+8).
+
+You may briefly explain your reasoning if helpful, and wrap your final estimated time in 24-hour HH:MM format inside &lt;answer&gt;&lt;/answer&gt; tags, for example: &lt;answer&gt;14:30&lt;/answer&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">2026-12-18 at 13:10 in Beijing (UTC+08:00).</pre>
+</div></details>
+<details class="case" data-search="time/T02 Time of day 环拍估时 normal Estimate local time from a panoramic recording."><summary><b>time/T02</b><small>normal</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt "><small>Prompt · English</small><pre>This video was recorded outdoors in Beijing, China on December 18, 2026, by a person standing at one spot and turning 360 degrees to capture the surrounding environment.
+
+Based on the visual and audio cues in the video (such as sunlight, shadows, sky brightness, landmarks, and ambient activity), estimate the exact local recording time (Beijing Time, UTC+8).
+
+You may briefly explain your reasoning if helpful, and wrap your final estimated time in 24-hour HH:MM format inside &lt;answer&gt;&lt;/answer&gt; tags, for example: &lt;answer&gt;14:30&lt;/answer&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">2026-12-18 at 16:10 in Beijing (UTC+08:00).</pre>
+</div></details>
+<details class="case" data-search="time/T03 Time of day 环拍估时 hard Estimate local time from a panoramic recording."><summary><b>time/T03</b><small>hard</small></summary>
+<div class="files">Input &nbsp; / &nbsp; input.mp4</div>
+<div class="prompt "><small>Prompt · English</small><pre>This video was recorded outdoors in Beijing, China on December 18, 2026, by a person standing at one spot and turning 360 degrees to capture the surrounding environment.
+
+Based on the visual and audio cues in the video (such as sunlight, shadows, sky brightness, landmarks, and ambient activity), estimate the exact local recording time (Beijing Time, UTC+8).
+
+You may briefly explain your reasoning if helpful, and wrap your final estimated time in 24-hour HH:MM format inside &lt;answer&gt;&lt;/answer&gt; tags, for example: &lt;answer&gt;14:30&lt;/answer&gt;.</pre></div>
+<div class="answer"><small>Reference answer · 参考答案</small><pre class="">2026-12-18 at 17:30 in Beijing (UTC+08:00).</pre>
+</div></details>
+</section>
+<p id="noresult" hidden>No matches. Try a task name or case ID.</p>
+</main>
+<footer>PoirotBench &nbsp; / &nbsp; Reference edition. This offline guide contains text only. Per-case inputs and supporting media are in the full dataset.</footer>
+<script>
+const byId=id=>document.getElementById(id), sections=[...document.querySelectorAll('main section')];
+function update(){
+ const term=byId('search').value.trim().toLowerCase(),task=byId('task').value;
+ let total=0;
+ for(const s of sections){
+    let count=0;
+    for(const d of s.querySelectorAll('.case')){
+      const ok=(!task||s.id===task)&&d.dataset.search.toLowerCase().includes(term);
+      d.hidden=!ok;
+      if(ok) count++;
+    }
+    s.hidden=!count; total+=count;
+ }
+ byId('count').textContent=total+' / 87';
+ byId('noresult').hidden=!!total;
+ if(total===1)document.querySelector('.case:not([hidden])').open=true;
+}
+byId('task').onchange=()=>{byId('search').value='';update(); window.scrollTo(0,document.querySelector('aside').offsetTop)};
+byId('search').oninput=()=>{update();if(window.scrollY>document.querySelector('aside').offsetTop)window.scrollTo(0,document.querySelector('aside').offsetTop)};
+byId('language').onclick=e=>{const a=document.body.classList.toggle('source');e.currentTarget.setAttribute('aria-pressed',a);e.currentTarget.textContent=a?'English prompts':'原评测语言'};
+update();
+</script></body></html>

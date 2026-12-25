@@ -1,0 +1,12 @@
+Onset (s)    Fundamental (Hz)   Note    Role
+    1.55        31.30           B0      primary
+    3.60        41.80           E1      primary
+    5.98        54.10           A1      primary
+    7.75        73.90           D2      primary
+    9.67       100.20           G2      primary
+   13.78       100.20           G2      primary
+   16.58        31.20           B0      diagnostic
+   17.51        41.80           E1      diagnostic
+   18.37        54.00           A1      diagnostic
+   19.23        73.80           D2      diagnostic
+   20.04       100.10           G2      diagnostic

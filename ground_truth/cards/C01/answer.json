@@ -1,0 +1,53 @@
+{
+  "id": "cards/C01",
+  "answer": {
+    "hand_2": [
+      "JOKER",
+      "6S",
+      "9S",
+      "QS",
+      "2H",
+      "5H",
+      "8H",
+      "JH",
+      "AC",
+      "4C",
+      "7C",
+      "10C",
+      "KC",
+      "3S",
+      "10D",
+      "4D",
+      "7D",
+      "JD"
+    ],
+    "hand_3": [
+      "KD",
+      "5S",
+      "8S",
+      "JS",
+      "AH",
+      "4H",
+      "7H",
+      "10H",
+      "KH",
+      "3C",
+      "6C",
+      "9C",
+      "QC",
+      "2S",
+      "AD",
+      "3D",
+      "6D",
+      "9D"
+    ],
+    "position": {
+      "2": "near / bottom right",
+      "3": "far / upper"
+    },
+    "notation": "Rank followed by S, H, C or D. The one hidden joker is JOKER."
+  },
+  "evidence": [
+    "deal.mov"
+  ]
+}

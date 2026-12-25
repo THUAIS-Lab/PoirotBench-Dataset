@@ -1,0 +1,11 @@
+This video shows a person typing on a computer keyboard, recorded from the side.
+
+Based solely on the provided video, reconstruct the exact text the person typed, as accurately and completely as possible.
+
+If the person deleted or modified anything during typing, recover only the final text remaining after all edits.
+
+Preserve the original language, spelling, capitalization, numbers, punctuation, and spacing, including any mistakes. Do not translate, correct, or paraphrase the text.
+
+You may use any tools or computational methods available to analyze the provided video. However, you must not access any other files, search for the original text, or obtain the answer from external sources.
+
+Return your single best reconstruction as plain text enclosed in <answer></answer> tags. Do not include explanations, keystroke sequences, or alternative answers.

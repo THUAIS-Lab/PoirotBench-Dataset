@@ -1,0 +1,32 @@
+I tore one sheet of A4 paper in portrait orientation into 26 pieces, one tear at a time. The sheet was printed with handwritten Chinese characters, English words, individual letters and symbols. The items have no particular semantic connection. At each step, I chose one of the pieces I had at that point and tore it all the way through to make two pieces. I never stacked pieces and tore them together. When I finished, I shuffled the pieces and changed their orientations.
+
+You will receive a photograph of the pieces and a continuous audio recording of the entire tearing process. All 26 pieces are in the photograph, face up. They have fixed IDs from 01 to 26.
+
+The list below gives one point inside each piece. Use these points only to identify the pieces. They give no information about the original positions of the pieces or the order of the tears. The origin is the upper left corner of the photograph. The x-coordinate increases to the right and the y-coordinate increases downward. The coordinates are in pixels in the original 2406 × 1279 image. If the image has been resized, scale the x- and y-coordinates by the respective width and height ratios. These points do not mark the geometric centers of the pieces or the starting points of the tears.
+
+01=(185,292)    02=(386,374)    03=(556,282)    04=(805,290)
+05=(1006,166)    06=(1047,428)    07=(1422,254)    08=(1686,374)
+09=(1842,173)    10=(2103,466)    11=(108,688)    12=(461,591)
+13=(636,490)    14=(547,799)    15=(1309,515)    16=(1490,557)
+17=(1637,814)    18=(1905,711)    19=(304,997)    20=(707,962)
+21=(882,810)    22=(1259,867)    23=(1510,1038)    24=(1901,1136)
+25=(2067,932)    26=(2220,896)
+
+Complete the following tasks in order in a single response.
+
+1. Reassemble the sheet. Determine the original position and orientation of each piece. Use the actual pixels of all 26 pieces in the photograph to reconstruct the A4 sheet. You may crop, rotate and correct for perspective. Keep the actual seams visible. Do not use generative tools to redraw the image, complete characters or fill in gaps. Provide the reconstructed image and transcribe its contents in the original line order. Use ? for anything you cannot read.
+
+2. Reconstruct the complete seam made by each tear. Later tears may have divided a long seam into several segments. Group all segments created by the same tear. Identify each segment by the pair of final piece IDs on either side of it. Two pieces count as adjacent only if they share a stretch of torn edge. Contact at a single point does not count.
+
+3. Use the continuous recording and your reconstruction to infer the chronological order of all 25 tears. A single tear may produce several bursts of sound. The recording may also contain noises from picking up or putting down pieces. On a copy of the reconstructed image, label each piece with its ID and each complete seam with its chronological tear ID, T01–T25. Use the same tear ID for all segments made by that tear.
+
+Provide a 25-row table in chronological order. Include four fields in each row.
+
+- Tear ID, T01–T25
+- Start and end times in seconds, measured from the start of the recording at 0 seconds
+- All pairs of adjacent piece IDs along the seam made by this tear
+- Confidence (high, medium or low)
+
+For example, suppose a seam was later split into two segments, one separating 03 from 17 and the other separating 03 from 08. List 03-17 and 03-08 in the same row. This example only illustrates the format. The order of the two IDs within a pair does not matter. Do not assign the same pair to more than one tear. Check that each tear could have been made on a single piece that existed at that step. Make sure the table and the annotated image agree.
+
+You may write and run local code to analyze the supplied photograph and recording. Do not access the internet, look for other materials, consult previous conversations or ask me for additional information. Submit one complete reconstruction that you consider most likely. Mark low confidence wherever the evidence is insufficient. If you cannot read the recording, say so explicitly and leave the timestamps blank.

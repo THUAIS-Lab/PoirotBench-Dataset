@@ -1,0 +1,14 @@
+{
+  "id": "location/A03",
+  "answer": {
+    "lon": 116.341598,
+    "lat": 39.979745,
+    "datum": "WGS-84",
+    "location": "北京航空航天大学学院路校区操场",
+    "excerpt_s": [
+      5.58,
+      25.58
+    ]
+  },
+  "evidence": []
+}

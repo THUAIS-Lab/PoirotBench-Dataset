@@ -1,0 +1,7 @@
+Scoring text (UTF-8)
+
+我饿了今天晚上吃饭 我的冰箱想去爬山
+
+English reading aid · excluded from scoring
+
+I’m hungry. Dinner tonight. My fridge wants to go mountain climbing.

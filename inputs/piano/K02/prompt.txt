@@ -1,0 +1,5 @@
+This audio records only the mechanical key-press sounds of a person playing a piece of music on a muted electronic piano (there is no musical pitch or synthesized sound, only the physical clicking/tapping of the keys).
+
+Based on the rhythm, tempo, phrasing, and key-press patterns, identify the exact title of the piece being played.
+
+You may briefly explain your reasoning if helpful, and wrap your final answer (the song title in English or Chinese) inside <answer></answer> tags, for example: <answer>Song Title</answer>.

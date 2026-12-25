@@ -1,0 +1,33 @@
+{
+  "id": "cube/P06",
+  "answer": {
+    "pll": "Ra",
+    "moves": "R U' R' U' R U R D R' U' R D' R' U2 R'",
+    "source": {
+      "author": "SpeedCubeDB",
+      "title": "PLL Algorithms - Ra Perm",
+      "url": "https://www.youtube.com/watch?v=IGHfp6CgfaA&t=5s",
+      "start_ms": 5520,
+      "end_ms": 26050,
+      "audio_windows": [
+        [
+          1.07,
+          13.78
+        ],
+        [
+          14.89,
+          17.08
+        ],
+        [
+          17.64,
+          19.97
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    "proof.mp4",
+    "turns.jpg",
+    "repetitions.jpg"
+  ]
+}

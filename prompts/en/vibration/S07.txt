@@ -1,0 +1,9 @@
+input.mp4 · 1920 × 1080, 29.94700 fps. Use only the first 10.000 seconds, measured from the start of the file. A song was playing at the scene. Estimate the recorded bass from the silent video alone. The recording is held back for scoring.
+
+1. Dominant frequency (35 points). For each of 20 consecutive, non-overlapping half-second windows, report the strongest frequency from 10 to 55 Hz. Errors up to 1, 2 and 4 Hz receive 100%, 70% and 30% respectively. Larger errors and null receive zero. Only windows with a clear reference signal count.
+2. Changes (20 points). Adjacent estimates that differ by at least 3 Hz form a jump. F1 is computed on the window boundary and direction together.
+3. Peaks (25 points). List the times of distinct local bass intensity maxima in seconds, spaced at least 0.30 seconds apart. The reference band is 5–55 Hz. We average F1 after one-to-one matching at tolerances of ±0.10 and ±0.20 seconds.
+4. Period (10 points). Give the strongest repetition interval of the bass amplitude between 0.50 and 4.50 seconds. Relative errors up to 2%, 5% and 10% earn 10, 6 and 3 points respectively. Larger errors and missing estimates earn zero.
+5. Song (10 points). Optionally give one exact song title without the artist. A correct title earns 10 points. No credit for a miss or omission.
+
+Start with one line of valid JSON containing hz (20 values), peaks (array of times), period (number or null) and song (string or null). Then provide one or two sentences of evidence.

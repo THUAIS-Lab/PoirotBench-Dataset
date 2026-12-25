@@ -1,0 +1,23 @@
+﻿id,category,in_mean,multiplier,Astra Max,Astra Ultra,Gemini Neon,GLM 5.4
+traffic,reconstruct,1,100,28/60,24/60,23/60,11/60
+cards,reconstruct,1,100,34/36,34/36,34/36,32/36
+cube,reconstruct,1,100,5/10,4/10,1/10,0/10
+paper,reconstruct,1,1,53.93,39.47,0.00,0.00
+reflection,reconstruct,1,1,70,65,75,20
+bare,reconstruct,1,100,0.8954,0.7909,0.3934,0.0076
+side,reconstruct,1,100,13978/68381,12314851/19693728,33/2318,0
+letter,reconstruct,1,100,3459316/5521995,11320007/18406650,6694853/12271100,47777/265800
+phone,reconstruct,1,100,11/11,10/11,6/11,1/11
+lips,reconstruct,1,100,1/24,13/120,17/216,0
+wheel,identify,1,100,2/2,2/2,2/2,0/2
+eggs,identify,1,100,1/4,0/4,1/4,1/4
+person,identify,1,100,2/3,2/3,2/3,0/3
+poem,identify,1,100,4/4,3/4,0/4,0/4
+shadow,identify,1,100,4/8,1/8,1/8,0/8
+piano,identify,1,100,7/12,1/3,0,0
+yangqin,identify,1,100,1/3,1/3,0/3,0/3
+vibration,estimate,1,100,80893/125000,306427/500000,12799/20000,214491/500000
+wind,estimate,1,100,0/4,0/4,2/4,1/4
+pour,estimate,1,100,0.631,0.781,0.586,0.140
+location,estimate,1,100,0.8658,0.8461,0.5169,0.3684
+time,estimate,1,100,0.4000,0.4167,0.6611,0.3056

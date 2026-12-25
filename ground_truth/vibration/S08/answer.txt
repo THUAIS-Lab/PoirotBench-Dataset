@@ -1,0 +1,10 @@
+Song · DJ Billy E · Miami Street Bass
+
+Half-second windows from t = 0. A dash indicates an excluded window.
+42.6 46.8 34.9 47.0 47.2 46.4 40.5 44.7 41.4 45.4 40.5 41.7 46.5 — 46.5 41.3 45.6 40.5 — 41.4  Hz
+
+Peaks (s)
+0.785, 1.805, 2.785, 3.505, 4.545, 5.505, 6.225, 7.265, 8.225, 8.945
+
+Accepted periods (s)
+2.72

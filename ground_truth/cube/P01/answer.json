@@ -1,0 +1,33 @@
+{
+  "id": "cube/P01",
+  "answer": {
+    "pll": "Gc",
+    "moves": "R2 U' R U' R U R' U R2 D' U R U' R' D",
+    "source": {
+      "author": "SpeedCubeDB",
+      "title": "PLL Algorithms - Gc Perm [RUD]",
+      "url": "https://www.youtube.com/watch?v=L8C6nY-Qy3E&t=4s",
+      "start_ms": 4700,
+      "end_ms": 23580,
+      "audio_windows": [
+        [
+          0.98,
+          12.14
+        ],
+        [
+          12.95,
+          15.87
+        ],
+        [
+          16.12,
+          18.72
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    "proof.mp4",
+    "turns.jpg",
+    "repetitions.jpg"
+  ]
+}

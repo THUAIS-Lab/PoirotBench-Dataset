@@ -1,0 +1,55 @@
+{
+  "id": "reflection/R01",
+  "answer": {
+    "checklist": {
+      "R1": "矩形顶灯或成排的照明面板",
+      "R2": "浅木色竖纹墙面",
+      "R3": "黑边浅青色拼接桌面",
+      "R4": "白色单柱圆桌",
+      "M1": "至少一组浅青拼桌",
+      "M2": "第二组独立的浅青拼桌",
+      "M3": "至少一张独立白圆桌",
+      "M4": "第二张独立白圆桌",
+      "M5": "灰色靠背椅",
+      "M6": "拉杆箱",
+      "M7": "浅木色竖纹墙面",
+      "M8": "矩形顶灯",
+      "S1": "白色圆面位于浅青拼桌围合的中心",
+      "S2": "笔记本电脑和蓝紫标水瓶在同一张独立白圆桌上",
+      "S3": "白色长盒和带盖饮料杯在同一组拼桌上",
+      "S4": "灰包放在椅面上，拉杆箱紧邻这把椅子",
+      "S5": "一叠书本放在另一张独立白圆桌上",
+      "S6": "粉色袋状物挂在拼桌旁的椅背上",
+      "S7": "同一组拼桌至少两个不同侧面各有靠背椅",
+      "S8": "至少一组拼桌的桌板下有网格置物架"
+    },
+    "points_each": 5,
+    "checklist_en": {
+      "R1": "Rectangular ceiling lights or rows of luminous panels",
+      "R2": "Light wood-colored wall with vertical grooves",
+      "R3": "Pale blue-green modular tables edged in black",
+      "R4": "White round table on a single pedestal",
+      "M1": "At least one group of pale blue-green tables",
+      "M2": "A second, separate group of pale blue-green tables",
+      "M3": "One freestanding white round table",
+      "M4": "A second freestanding white round table",
+      "M5": "Gray chairs with backrests",
+      "M6": "A rolling suitcase",
+      "M7": "Light wood-colored wall with vertical grooves",
+      "M8": "Rectangular ceiling lights",
+      "S1": "A round white surface within a ring of pale blue-green tables",
+      "S2": "Laptop and blue-purple-labeled water bottle on the same freestanding white round table",
+      "S3": "Long white box and lidded drink on the same group of tables",
+      "S4": "Gray bag on a chair seat, with a rolling suitcase immediately beside that chair",
+      "S5": "A stack of books on another freestanding white round table",
+      "S6": "Pink bag hanging from the back of a chair beside the modular tables",
+      "S7": "Chairs with backs on at least two sides of one group of tables",
+      "S8": "Wire mesh storage beneath at least one modular table"
+    }
+  },
+  "evidence": [
+    "room.jpg",
+    "checks.csv",
+    "instructions-zh.txt"
+  ]
+}

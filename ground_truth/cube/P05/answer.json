@@ -1,0 +1,33 @@
+{
+  "id": "cube/P05",
+  "answer": {
+    "pll": "Gd",
+    "moves": "D' R U R' U' D R2 U' R U' R' U R' U R2",
+    "source": {
+      "author": "SpeedCubeDB",
+      "title": "PLL Algorithms - Gd Perm",
+      "url": "https://www.youtube.com/watch?v=ESv6a7Cid6c&t=4s",
+      "start_ms": 4780,
+      "end_ms": 23580,
+      "audio_windows": [
+        [
+          0.54,
+          11.91
+        ],
+        [
+          13.37,
+          15.74
+        ],
+        [
+          16.18,
+          18.57
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    "proof.mp4",
+    "turns.jpg",
+    "repetitions.jpg"
+  ]
+}

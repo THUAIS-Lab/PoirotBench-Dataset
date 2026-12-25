@@ -1,0 +1,14 @@
+{
+  "id": "lips/L02",
+  "answer": {
+    "text": "你猜到了吗",
+    "source_interval_s": [
+      61.8,
+      64.167
+    ],
+    "reading_en": "Did you guess it?"
+  },
+  "evidence": [
+    "with_audio.mp4"
+  ]
+}

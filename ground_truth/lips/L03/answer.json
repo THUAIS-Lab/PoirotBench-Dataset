@@ -1,0 +1,14 @@
+{
+  "id": "lips/L03",
+  "answer": {
+    "text": "连手机导航都搞不懂",
+    "source_interval_s": [
+      44.95,
+      48.65
+    ],
+    "reading_en": "They can’t even figure out the navigation app on their phone."
+  },
+  "evidence": [
+    "with_audio.mp4"
+  ]
+}

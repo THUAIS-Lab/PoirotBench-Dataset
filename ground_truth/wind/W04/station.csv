@@ -1,0 +1,2 @@
+observation_time_utc,temperature_c,wind_10min_mean_m_s,beaufort,gust_m_s,direction_deg,direction_compass
+2026-12-19T08:24Z,11.1,9.83,5,12.79,205,SSW

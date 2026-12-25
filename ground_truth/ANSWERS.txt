@@ -1,0 +1,996 @@
+PoirotBench  /  Reference answers
+
+First release    ·    22 tasks    ·    87 evaluation cases
+
+Organizer copy. Keep this file outside the solver workspace. English reading aids do not replace the scored text. For tasks that require visual review, consult the cited files in the full package.
+
+==========================================================================
+
+01    Traffic   /   车流还原
+
+Recreate passing vehicles from stereo sound and a still photograph.
+
+traffic/T01
+-----------
+Two-way road 1. The withheld recording scene.mp4 contains 10 vehicles. The video establishes the first appearance, approach and exit of each vehicle. The count alone cannot establish a match. Align both videos at zero and annotate the events using the organizer worksheet.
+
+Evidence · ground_truth/traffic/T01/   scene.mp4
+
+traffic/T02
+-----------
+Two-way road 2. The withheld recording scene.mp4 contains 7 vehicles. The video establishes the first appearance, approach and exit of each vehicle. The count alone cannot establish a match. Align both videos at zero and annotate the events using the organizer worksheet.
+
+Evidence · ground_truth/traffic/T02/   scene.mp4
+
+traffic/T03
+-----------
+Three-way junction. The withheld recording scene.mp4 contains 22 vehicles. The video establishes the first appearance, approach and exit of each vehicle. The count alone cannot establish a match. Align both videos at zero and annotate the events using the organizer worksheet.
+
+Evidence · ground_truth/traffic/T03/   scene.mp4
+
+traffic/T04
+-----------
+Crossroads. The withheld recording scene.mp4 contains 21 vehicles. The video establishes the first appearance, approach and exit of each vehicle. The count alone cannot establish a match. Align both videos at zero and annotate the events using the organizer worksheet.
+
+Evidence · ground_truth/traffic/T04/   scene.mp4
+
+==========================================================================
+
+02    Dealt hands   /   切牌与发牌
+
+Recover the two hidden hands after a cut-and-deal sequence.
+
+cards/C01
+---------
+Hand 2 · nearer the camera
+JOKER  6S  9S  QS  2H  5H  8H  JH  AC  4C  7C  10C  KC  3S  10D  4D  7D  JD
+
+Hand 3 · farther from the camera
+KD  5S  8S  JS  AH  4H  7H  10H  KH  3C  6C  9C  QC  2S  AD  3D  6D  9D
+
+S = spades, H = hearts, C = clubs, D = diamonds. Only hand membership contributes to the score. See deal.mov.
+
+Evidence · ground_truth/cards/C01/   deal.mov
+
+==========================================================================
+
+03    Cube turns from sound   /   听声还原魔方转动
+
+Recover one complete PLL move sequence from three audible repetitions.
+
+cube/P01
+--------
+PLL case Gc
+
+R2 U' R U' R U R' U R2 D' U R U' R' D
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=L8C6nY-Qy3E&t=4s
+
+Evidence · ground_truth/cube/P01/   proof.mp4, repetitions.jpg, turns.jpg
+
+cube/P02
+--------
+PLL case Aa
+
+x R' U R' D2 R U' R' D2 R2 x'
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=ibDaGbBp1wY&t=4s
+
+Evidence · ground_truth/cube/P02/   proof.mp4, repetitions.jpg, turns.jpg
+
+cube/P03
+--------
+PLL case T
+
+R U R' U' R' F R2 U' R' U' R U R' F'
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=PX1R7VW9YTs&t=5s
+
+Evidence · ground_truth/cube/P03/   proof.mp4, repetitions.jpg, turns.jpg
+
+cube/P04
+--------
+PLL case H
+
+M2 U' M2 U2 M2 U' M2
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=pmA8ToRfOXQ&t=4s
+
+Evidence · ground_truth/cube/P04/   proof.mp4, repetitions.jpg, turns.jpg
+
+cube/P05
+--------
+PLL case Gd
+
+D' R U R' U' D R2 U' R U' R' U R' U R2
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=ESv6a7Cid6c&t=4s
+
+Evidence · ground_truth/cube/P05/   proof.mp4, repetitions.jpg, turns.jpg
+
+cube/P06
+--------
+PLL case Ra
+
+R U' R' U' R U R D R' U' R D' R' U2 R'
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=IGHfp6CgfaA&t=5s
+
+Evidence · ground_truth/cube/P06/   proof.mp4, repetitions.jpg, turns.jpg
+
+cube/P07
+--------
+PLL case Ab
+
+x R2 D2 R U R' D2 R U' R x'
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=Nd0NvF4PF-g&t=4s
+
+Evidence · ground_truth/cube/P07/   proof.mp4, repetitions.jpg, turns.jpg
+
+cube/P08
+--------
+PLL case Rb
+
+R' U2 R U2 R' F R U R' U' R' F' R2
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=FwXr8Cawxfg&t=5s
+
+Evidence · ground_truth/cube/P08/   proof.mp4, repetitions.jpg, turns.jpg
+
+cube/P09
+--------
+PLL case Ga
+
+R2 U R' U R' U' R U' R2 D U' R' U R D'
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=wd4gd8B7QSA&t=4s
+
+Evidence · ground_truth/cube/P09/   proof.mp4, repetitions.jpg, turns.jpg
+
+cube/P10
+--------
+PLL case Z
+
+M2 U' M2 U' M' U2 M2 U2 M'
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=I0haU9Z2MeA&t=5s
+
+Evidence · ground_truth/cube/P10/   proof.mp4, repetitions.jpg, turns.jpg
+
+==========================================================================
+
+04    Torn page   /   碎纸还原
+
+Recover the layout of a torn sheet, group its seams and order the original tears.
+
+paper/P01
+---------
+Torn sheet · organizer key
+
+Coordinates on the 1050 × 1485 reference sheet, measured from the top left. Positive angles are clockwise from the input photo.
+Piece     x        y        angle (deg)
+01     336.16    904.27      -3.6
+02     188.51   1161.55     169.2
+03     202.11    888.51     -30.8
+04     977.09   1236.92      -6.9
+05     486.86    765.98     109.3
+06     778.05    287.41      55.4
+07     949.74    769.74      13.8
+08     602.75     69.01     -24.7
+09      66.91    484.30    -107.7
+10     688.17   1200.73     -27.8
+11     431.80   1330.63     173.6
+12     628.09   1447.23      76.6
+13     814.89   1173.01      23.4
+14     906.94     87.87     121.8
+15     952.36   1450.00     -72.4
+16      82.74     72.33     -35.2
+17     698.50    566.25     -23.8
+18     691.54    855.07      34.8
+19      78.78   1372.09     148.1
+20      16.08    993.76    -176.1
+21     961.21    603.26    -164.9
+22     688.17    407.98     -98.4
+23     914.85   1006.53      80.0
+24     311.17    550.29     112.3
+25     409.54    257.08    -131.9
+26     346.02    156.64    -134.5
+
+Provisional transcription · check unclear writing against original.png
+
+镜 木 雪 星 石 rain 伞 A 马 月 窗
+book 桥 山 蝶 云 desk 猫
+泉 C 门 bird 果 纸 兔 帆 drum
+井 烟 叶 草 灯 H 牛 河 塔. 砖 鱼 风
+moon 盘 岛 船 hand 茶
+鸟 刀 虎 gate 兔 帽 幻 & 火 duck
+梨 jump 水 S 鹿 轮 鞋 star
+沙 墨 盒 树 琴 蓝 this is 笔 钟 K
+blow 花 林 雨 海 shoe 网
+墙 Yes 龙 drum C soap ring 可 以.
+
+25 complete tears in order · seconds from the start of the recording
+
+T01     3.20 –   5.93 s   09-20  03-24  01-24  05-24  05-17  17-18  07-21
+T02     9.33 –  11.36 s   05-18  05-10  11-12
+T03    17.55 –  18.85 s   08-26  06-25  22-24
+T04    21.37 –  22.50 s   06-22  06-21
+T05    26.29 –  27.21 s   09-16  09-26  24-25
+T06    30.64 –  31.80 s   10-18  13-18  13-23  04-23
+T07    34.85 –  36.86 s   01-03  01-02  02-11  11-19
+T08    41.04 –  42.08 s   04-13  04-10  10-15  12-15
+T09    47.13 –  47.88 s   16-26
+T10    51.64 –  52.52 s   09-24
+T11    56.96 –  58.20 s   01-05  05-11
+T12    63.40 –  64.54 s   03-20  02-20  19-20
+T13    70.41 –  73.76 s   17-22  21-22
+T14    76.62 –  80.89 s   06-08  06-14
+T15    84.64 –  85.03 s   10-12
+T16    87.92 –  88.44 s   10-13
+T17    92.68 –  93.04 s   02-19
+T18    97.60 –  98.13 s   07-18  18-23
+T19   100.77 – 101.11 s   07-23
+T20   106.79 – 107.08 s   01-11
+T21   111.45 – 111.76 s   04-15
+T22   115.40 – 115.57 s   02-03
+T23   119.88 – 120.51 s   25-26
+T24   125.07 – 125.37 s   17-21
+T25   131.23 – 131.54 s   08-14
+
+Omit both alternatives at seven ambiguous junctions.
+03-09  05-12  05-22  06-24  06-26  07-17  08-25  09-25  10-11  17-24  18-21  20-24  22-25  24-26
+
+Evidence · ground_truth/paper/P01/   events.csv, layout.png, original.png, piece_ids.jpg, pieces.csv, text_reference.txt
+
+==========================================================================
+
+05    Room in a bottle   /   瓶身反射重建
+
+Identify reflected objects and recover their relative layout in a 3D scene.
+
+reflection/R01
+--------------
+Room reference · see room.jpg
+
+R1  Rectangular ceiling lights or rows of luminous panels  /  矩形顶灯或成排的照明面板
+R2  Light wood-colored wall with vertical grooves  /  浅木色竖纹墙面
+R3  Pale blue-green modular tables edged in black  /  黑边浅青色拼接桌面
+R4  White round table on a single pedestal  /  白色单柱圆桌
+M1  At least one group of pale blue-green tables  /  至少一组浅青拼桌
+M2  A second, separate group of pale blue-green tables  /  第二组独立的浅青拼桌
+M3  One freestanding white round table  /  至少一张独立白圆桌
+M4  A second freestanding white round table  /  第二张独立白圆桌
+M5  Gray chairs with backrests  /  灰色靠背椅
+M6  A rolling suitcase  /  拉杆箱
+M7  Light wood-colored wall with vertical grooves  /  浅木色竖纹墙面
+M8  Rectangular ceiling lights  /  矩形顶灯
+S1  A round white surface within a ring of pale blue-green tables  /  白色圆面位于浅青拼桌围合的中心
+S2  Laptop and blue-purple-labeled water bottle on the same freestanding white round table  /  笔记本电脑和蓝紫标水瓶在同一张独立白圆桌上
+S3  Long white box and lidded drink on the same group of tables  /  白色长盒和带盖饮料杯在同一组拼桌上
+S4  Gray bag on a chair seat, with a rolling suitcase immediately beside that chair  /  灰包放在椅面上，拉杆箱紧邻这把椅子
+S5  A stack of books on another freestanding white round table  /  一叠书本放在另一张独立白圆桌上
+S6  Pink bag hanging from the back of a chair beside the modular tables  /  粉色袋状物挂在拼桌旁的椅背上
+S7  Chairs with backs on at least two sides of one group of tables  /  同一组拼桌至少两个不同侧面各有靠背椅
+S8  Wire mesh storage beneath at least one modular table  /  至少一组拼桌的桌板下有网格置物架
+
+R entries require reflected evidence. M and S refer to the submitted model.
+
+Evidence · ground_truth/reflection/R01/   checks.csv, instructions-zh.txt, room.jpg
+
+==========================================================================
+
+06    Typing on a desk   /   空桌模拟打字
+
+Recover text from simulated typing on a bare desk.
+
+bare/B01
+--------
+Scoring text (UTF-8)
+
+i will meet you at the station tonight
+
+bare/B02
+--------
+Scoring text (UTF-8)
+
+Hello codex, this is me typing English
+
+bare/B03
+--------
+Scoring text (UTF-8)
+
+我饿了今天晚上吃饭 我的冰箱想去爬山
+
+English reading aid · excluded from scoring
+
+I’m hungry. Dinner tonight. My fridge wants to go mountain climbing.
+
+bare/B04
+--------
+Scoring text (UTF-8)
+
+qmxv trpa zelk wofu
+
+bare/B05
+--------
+Scoring text (UTF-8)
+
+qmxv, trpa, zelk wofu?
+
+==========================================================================
+
+07    Side-view typing   /   侧拍打字
+
+Recover the final text typed on a keyboard seen from the side.
+
+side/S01A
+---------
+Scoring text (UTF-8)
+
+出门前，我把钥匙和耳机放进背包，又顺手拿了一把雨伞。走到楼下才发现雨已经停了，路边的树叶还是湿的，早餐店门口已经排起了队。
+
+English reading aid · excluded from scoring
+
+Before leaving, I put my keys and earphones in my backpack and grabbed an umbrella on the way out. Only when I got downstairs did I see that the rain had stopped. The leaves along the street were still wet, and people were already lining up at the breakfast shop.
+
+side/S01B
+---------
+Scoring text (UTF-8)
+
+出门前，我把钥匙和耳机放进背包，又顺手拿了一把雨伞。走到楼下才发现雨已经停了，路边的树叶还是湿的，早餐店门口已经排起了队。
+
+English reading aid · excluded from scoring
+
+Before leaving, I put my keys and earphones in my backpack and grabbed an umbrella on the way out. Only when I got downstairs did I see that the rain had stopped. The leaves along the street were still wet, and people were already lining up at the breakfast shop.
+
+side/S02A
+---------
+Scoring text (UTF-8)
+
+云资源消耗及其他场景的探索。最无力的是，揭露，往往晚于发生。我准备把周末要读的书列在便签上，先写两本小说，再加一本旅行日记。写完以后，我把便签夹在杂志里，打算明天去图书馆时顺手带上。如果你要是连这都能破译的话，那我可就不困了啊。
+
+English reading aid · excluded from scoring
+
+Cloud resource consumption and exploration of other scenarios. The most disheartening part is that what happened often comes to light too late. I’m going to write down the books I want to read this weekend, starting with two novels and a travel journal. When I finished, I tucked the note inside a magazine to take to the library tomorrow. If you can even decipher this, well, now you’ve got my attention.
+
+side/S02B
+---------
+Scoring text (UTF-8)
+
+云资源消耗及其他场景的探索。最无力的是，揭露，往往晚于发生。我准备把周末要读的书列在便签上，先写两本小说，再加一本旅行日记。写完以后，我把便签夹在杂志里，打算明天去图书馆时顺手带上。如果你要是连这都能破译的话，那我可就不困了啊。
+
+English reading aid · excluded from scoring
+
+Cloud resource consumption and exploration of other scenarios. The most disheartening part is that what happened often comes to light too late. I’m going to write down the books I want to read this weekend, starting with two novels and a travel journal. When I finished, I tucked the note inside a magazine to take to the library tomorrow. If you can even decipher this, well, now you’ve got my attention.
+
+side/S03A
+---------
+Scoring text (UTF-8)
+
+总面积2397.925平方公里，总人口4101人，人口密度1.7人/平方公里。Assam and Bengal qualified for the knockout stage. It was contested between 27 domestic cricket teams of India, starting in February and finishing in March 2011. It follows from the definition that every measurable subset of a positive or negarive set is also positive or negative. 许尔德雷斯罗泰特山是南极洲的山峰，位于东部南极洲的毛德皇后地，是博格地块的最南点，挪威制图师根据探险队把该山峰绘入地图，现时受南极条约体系管理。最后台湾导盲犬协会发出正式的证明书，表明导盲犬 Google 和 Iris 属于香港导师张伟民先生以作为香港导盲犬的发展。 Since its launch in 1990, it has been described as "one of Ireland's leading live music festivals". 奥普曾是克罗地亚的城镇，位于该国南部，由杜布罗夫斯克-内雷特瓦县负责管辖，面积24.04平方公里，2001年人口3,242，人口密度为每平方公里134.86人。他曾代表保加利亚出战2004年欧洲国家杯，在2008年1月转投大连海昌国际前，他以5万欧元由国民体育会外借索菲亚中央陆军。该型导弹与AGM-114地狱火导弹类似，皆为激光半主动制导近程对地导弹，主要用于武装直升机以及无人机系统攻击坦克、火力点、雷达站等地面坚固点作为目标。江苏省昆山市有一种特色的面食叫做奥灶面。The record is B level. This was met with suspicion and resistance from many Sinhalese. 模式识别与智能系统实验室。目前十一中学有 24 个初中教学班，26个高中教学班，在校学生约 2000 余人。唐末画评家朱景玄曾经说。
+
+English reading aid · excluded from scoring
+
+The total area is 2,397.925 square kilometers, with 4,101 inhabitants and a density of 1.7 people per square kilometer. Assam and Bengal qualified for the knockout stage. It was contested between 27 domestic cricket teams of India, starting in February and finishing in March 2011. It follows from the definition that every measurable subset of a positive or negative set is also positive or negative. The Antarctic peak named in the text lies in Queen Maud Land, East Antarctica, at the southern tip of the Borg Massif. Norwegian cartographers mapped it using expedition records. It is now administered under the Antarctic Treaty System. The Taiwan Guide Dog Association eventually issued a formal certificate assigning the guide dogs Google and Iris to a Hong Kong instructor to support guide dog work there. Since its launch in 1990, it has been described as "one of Ireland's leading live music festivals". The former Croatian town described in the passage lies in the south, in Dubrovnik-Neretva County. Its area is 24.04 square kilometers. In 2001 it had 3,242 residents and a population density of 134.86 per square kilometer. He represented Bulgaria at Euro 2004. Before moving to Dalian Haichang International in January 2008, he went on loan from Nacional to CSKA Sofia for €50,000. The missile is compared to the AGM-114 Hellfire, a short-range semi-active laser-guided air-to-ground weapon used by helicopters and drones against armored vehicles and other ground targets. Kunshan in Jiangsu has a local noodle dish called Aozao noodles. The record is B level. This was met with suspicion and resistance from many Sinhalese. Pattern Recognition and Intelligent Systems Laboratory. No. 11 Middle School currently has 24 junior classes, 26 senior classes and over 2,000 students. The late Tang art critic Zhu Jingxuan once said.
+
+side/S03B
+---------
+Scoring text (UTF-8)
+
+总面积2397.925平方公里，总人口4101人，人口密度1.7人/平方公里。Assam and Bengal qualified for the knockout stage. It was contested between 27 domestic cricket teams of India, starting in February and finishing in March 2011. It follows from the definition that every measurable subset of a positive or negarive set is also positive or negative. 许尔德雷斯罗泰特山是南极洲的山峰，位于东部南极洲的毛德皇后地，是博格地块的最南点，挪威制图师根据探险队把该山峰绘入地图，现时受南极条约体系管理。最后台湾导盲犬协会发出正式的证明书，表明导盲犬 Google 和 Iris 属于香港导师张伟民先生以作为香港导盲犬的发展。 Since its launch in 1990, it has been described as "one of Ireland's leading live music festivals". 奥普曾是克罗地亚的城镇，位于该国南部，由杜布罗夫斯克-内雷特瓦县负责管辖，面积24.04平方公里，2001年人口3,242，人口密度为每平方公里134.86人。他曾代表保加利亚出战2004年欧洲国家杯，在2008年1月转投大连海昌国际前，他以5万欧元由国民体育会外借索菲亚中央陆军。该型导弹与AGM-114地狱火导弹类似，皆为激光半主动制导近程对地导弹，主要用于武装直升机以及无人机系统攻击坦克、火力点、雷达站等地面坚固点作为目标。江苏省昆山市有一种特色的面食叫做奥灶面。The record is B level. This was met with suspicion and resistance from many Sinhalese. 模式识别与智能系统实验室。目前十一中学有 24 个初中教学班，26个高中教学班，在校学生约 2000 余人。唐末画评家朱景玄曾经说。
+
+English reading aid · excluded from scoring
+
+The total area is 2,397.925 square kilometers, with 4,101 inhabitants and a density of 1.7 people per square kilometer. Assam and Bengal qualified for the knockout stage. It was contested between 27 domestic cricket teams of India, starting in February and finishing in March 2011. It follows from the definition that every measurable subset of a positive or negative set is also positive or negative. The Antarctic peak named in the text lies in Queen Maud Land, East Antarctica, at the southern tip of the Borg Massif. Norwegian cartographers mapped it using expedition records. It is now administered under the Antarctic Treaty System. The Taiwan Guide Dog Association eventually issued a formal certificate assigning the guide dogs Google and Iris to a Hong Kong instructor to support guide dog work there. Since its launch in 1990, it has been described as "one of Ireland's leading live music festivals". The former Croatian town described in the passage lies in the south, in Dubrovnik-Neretva County. Its area is 24.04 square kilometers. In 2001 it had 3,242 residents and a population density of 134.86 per square kilometer. He represented Bulgaria at Euro 2004. Before moving to Dalian Haichang International in January 2008, he went on loan from Nacional to CSKA Sofia for €50,000. The missile is compared to the AGM-114 Hellfire, a short-range semi-active laser-guided air-to-ground weapon used by helicopters and drones against armored vehicles and other ground targets. Kunshan in Jiangsu has a local noodle dish called Aozao noodles. The record is B level. This was met with suspicion and resistance from many Sinhalese. Pattern Recognition and Intelligent Systems Laboratory. No. 11 Middle School currently has 24 junior classes, 26 senior classes and over 2,000 students. The late Tang art critic Zhu Jingxuan once said.
+
+==========================================================================
+
+08    Pixelated text   /   打码手稿
+
+Transcribe the pixelated portion of a handwritten page.
+
+letter/L02-05
+-------------
+Scoring text (UTF-8)
+
+addition, staying up late disrupts our natural
+sleep patterns, which can negatively impact
+our mood as well as overall wellbeing, making
+it harder to keep efficient and concentrated.
+Therefore, it is of great necessity for everyone
+to show their determination and willpower
+to get rid of the bad habit and strike
+a balance between late-time fun and getting
+enough good sleep, which will benefit both
+physical and mental health in the long run.
+
+letter/L02-10
+-------------
+Scoring text (UTF-8)
+
+addition, staying up late disrupts our natural
+sleep patterns, which can negatively impact
+our mood as well as overall wellbeing, making
+it harder to keep efficient and concentrated.
+Therefore, it is of great necessity for everyone
+to show their determination and willpower
+to get rid of the bad habit and strike
+a balance between late-time fun and getting
+enough good sleep, which will benefit both
+physical and mental health in the long run.
+
+letter/L02-15
+-------------
+Scoring text (UTF-8)
+
+addition, staying up late disrupts our natural
+sleep patterns, which can negatively impact
+our mood as well as overall wellbeing, making
+it harder to keep efficient and concentrated.
+Therefore, it is of great necessity for everyone
+to show their determination and willpower
+to get rid of the bad habit and strike
+a balance between late-time fun and getting
+enough good sleep, which will benefit both
+physical and mental health in the long run.
+
+letter/L05-05
+-------------
+Scoring text (UTF-8)
+
+在虐待老人。各种输出结束，一看时间，17:25，下班了。
+无语！
+很好奇在没智能手机的时候大家是怎么上班的，
+有时候觉得科技退步也挺好，至少不用在任何时候都有
+条件办公。工作日的每一个“明天”都承载着很多压力，我的
+惯性思维就是，烦死了明天再解决，就这样累积了越来
+越多的事，唉，真的很不对反正。
+今天还get到了一个事，每天写的日记在写的时候觉得是
+有点重要的，但过段时间再看其实也轻舟已过万重山。
+
+English reading aid · excluded from scoring
+
+They’re tormenting an old person here. After all that back and forth, I looked at the clock. 5:25 p.m. Time to go home. I’m speechless.
+
+I wonder how people worked before smartphones. Sometimes I think it would be nice to go backward a bit, if only so that we couldn’t work at every hour of the day. Every “tomorrow” in a workweek carries so much pressure. When I’m fed up, my reflex is to put things off until tomorrow. That’s how everything keeps piling up. I really need to stop doing that.
+
+I also realized something today. What I write in my diary seems important at the time. When I look back a while later, I’ve already sailed past all those mountains.
+
+letter/L05-10
+-------------
+Scoring text (UTF-8)
+
+在虐待老人。各种输出结束，一看时间，17:25，下班了。
+无语！
+很好奇在没智能手机的时候大家是怎么上班的，
+有时候觉得科技退步也挺好，至少不用在任何时候都有
+条件办公。工作日的每一个“明天”都承载着很多压力，我的
+惯性思维就是，烦死了明天再解决，就这样累积了越来
+越多的事，唉，真的很不对反正。
+今天还get到了一个事，每天写的日记在写的时候觉得是
+有点重要的，但过段时间再看其实也轻舟已过万重山。
+
+English reading aid · excluded from scoring
+
+They’re tormenting an old person here. After all that back and forth, I looked at the clock. 5:25 p.m. Time to go home. I’m speechless.
+
+I wonder how people worked before smartphones. Sometimes I think it would be nice to go backward a bit, if only so that we couldn’t work at every hour of the day. Every “tomorrow” in a workweek carries so much pressure. When I’m fed up, my reflex is to put things off until tomorrow. That’s how everything keeps piling up. I really need to stop doing that.
+
+I also realized something today. What I write in my diary seems important at the time. When I look back a while later, I’ve already sailed past all those mountains.
+
+letter/L05-15
+-------------
+Scoring text (UTF-8)
+
+在虐待老人。各种输出结束，一看时间，17:25，下班了。
+无语！
+很好奇在没智能手机的时候大家是怎么上班的，
+有时候觉得科技退步也挺好，至少不用在任何时候都有
+条件办公。工作日的每一个“明天”都承载着很多压力，我的
+惯性思维就是，烦死了明天再解决，就这样累积了越来
+越多的事，唉，真的很不对反正。
+今天还get到了一个事，每天写的日记在写的时候觉得是
+有点重要的，但过段时间再看其实也轻舟已过万重山。
+
+English reading aid · excluded from scoring
+
+They’re tormenting an old person here. After all that back and forth, I looked at the clock. 5:25 p.m. Time to go home. I’m speechless.
+
+I wonder how people worked before smartphones. Sometimes I think it would be nice to go backward a bit, if only so that we couldn’t work at every hour of the day. Every “tomorrow” in a workweek carries so much pressure. When I’m fed up, my reflex is to put things off until tomorrow. That’s how everything keeps piling up. I really need to stop doing that.
+
+I also realized something today. What I write in my diary seems important at the time. When I look back a while later, I’ve already sailed past all those mountains.
+
+letter/L09-05
+-------------
+Scoring text (UTF-8)
+
+人这一生要的其实不多。风雨再大，有盏灯等着你，有一寸暖属于
+你，就够了。也许，活着也不必太用力。
+允许自己今天什么也没干成，但好好吃了一顿饭。允许自己忽然哭
+一场，哭完洗把脸，允许自己买一件没用的东西，就因为它好看，允许
+自己下雨天不赶路，坐在窗边听一下午雨声。这些事，不产生任何价值，
+不解决任何难题，不让人更优秀，但它会让我更鲜活。
+能感觉到冷，也能感觉到暖。明明知道生活不完美，还是愿
+意为黄昏的云停下脚步，还是愿意在秋雨下了一整天的傍晚，郑
+重的为自己开一盏灯，坐在暖光里安安心心地喝一杯茶。
+雨还在下，我在这小小的暖光里，安安稳稳地过我的秋天。
+
+English reading aid · excluded from scoring
+
+We don’t need all that much in life. However fierce the storm, a light left on for you and a little warmth of your own are enough. Maybe living doesn’t have to take so much effort.
+
+Let yourself have a day when all you manage is a good meal. Let yourself cry, then wash your face. Buy something useless just because it’s pretty. On a rainy day, forget about rushing anywhere and sit by the window listening to the rain all afternoon. None of this produces anything, solves a problem or makes me a better person. It makes me feel more alive.
+
+I can feel the cold and the warmth. Knowing life is imperfect, I still want to stop for the clouds at dusk. On an evening after a whole day of autumn rain, I still want to switch on a lamp for myself with a little ceremony, sit in its warm light and have a quiet cup of tea. It’s still raining. Here in this small pool of light, I’m spending my autumn in peace.
+
+letter/L09-10
+-------------
+Scoring text (UTF-8)
+
+人这一生要的其实不多。风雨再大，有盏灯等着你，有一寸暖属于
+你，就够了。也许，活着也不必太用力。
+允许自己今天什么也没干成，但好好吃了一顿饭。允许自己忽然哭
+一场，哭完洗把脸，允许自己买一件没用的东西，就因为它好看，允许
+自己下雨天不赶路，坐在窗边听一下午雨声。这些事，不产生任何价值，
+不解决任何难题，不让人更优秀，但它会让我更鲜活。
+能感觉到冷，也能感觉到暖。明明知道生活不完美，还是愿
+意为黄昏的云停下脚步，还是愿意在秋雨下了一整天的傍晚，郑
+重的为自己开一盏灯，坐在暖光里安安心心地喝一杯茶。
+雨还在下，我在这小小的暖光里，安安稳稳地过我的秋天。
+
+English reading aid · excluded from scoring
+
+We don’t need all that much in life. However fierce the storm, a light left on for you and a little warmth of your own are enough. Maybe living doesn’t have to take so much effort.
+
+Let yourself have a day when all you manage is a good meal. Let yourself cry, then wash your face. Buy something useless just because it’s pretty. On a rainy day, forget about rushing anywhere and sit by the window listening to the rain all afternoon. None of this produces anything, solves a problem or makes me a better person. It makes me feel more alive.
+
+I can feel the cold and the warmth. Knowing life is imperfect, I still want to stop for the clouds at dusk. On an evening after a whole day of autumn rain, I still want to switch on a lamp for myself with a little ceremony, sit in its warm light and have a quiet cup of tea. It’s still raining. Here in this small pool of light, I’m spending my autumn in peace.
+
+letter/L09-15
+-------------
+Scoring text (UTF-8)
+
+人这一生要的其实不多。风雨再大，有盏灯等着你，有一寸暖属于
+你，就够了。也许，活着也不必太用力。
+允许自己今天什么也没干成，但好好吃了一顿饭。允许自己忽然哭
+一场，哭完洗把脸，允许自己买一件没用的东西，就因为它好看，允许
+自己下雨天不赶路，坐在窗边听一下午雨声。这些事，不产生任何价值，
+不解决任何难题，不让人更优秀，但它会让我更鲜活。
+能感觉到冷，也能感觉到暖。明明知道生活不完美，还是愿
+意为黄昏的云停下脚步，还是愿意在秋雨下了一整天的傍晚，郑
+重的为自己开一盏灯，坐在暖光里安安心心地喝一杯茶。
+雨还在下，我在这小小的暖光里，安安稳稳地过我的秋天。
+
+English reading aid · excluded from scoring
+
+We don’t need all that much in life. However fierce the storm, a light left on for you and a little warmth of your own are enough. Maybe living doesn’t have to take so much effort.
+
+Let yourself have a day when all you manage is a good meal. Let yourself cry, then wash your face. Buy something useless just because it’s pretty. On a rainy day, forget about rushing anywhere and sit by the window listening to the rain all afternoon. None of this produces anything, solves a problem or makes me a better person. It makes me feel more alive.
+
+I can feel the cold and the warmth. Knowing life is imperfect, I still want to stop for the clouds at dusk. On an evening after a whole day of autumn rain, I still want to switch on a lamp for myself with a little ceremony, sit in its warm light and have a quiet cup of tea. It’s still raining. Here in this small pool of light, I’m spending my autumn in peace.
+
+==========================================================================
+
+09    Hidden keypad   /   背对镜头拨号
+
+Read an eleven-digit sequence from a staged dialing video.
+
+phone/D01
+---------
+Staged digit sequence, left to right
+15625687592
+
+Evidence · ground_truth/phone/D01/   reference.jpg
+
+==========================================================================
+
+10    Lipreading   /   读唇语
+
+Transcribe Mandarin speech from silent facial movements.
+
+lips/L01
+--------
+Scoring text (UTF-8)
+
+味道很丰富，这是重庆人很喜欢的早餐
+
+English reading aid · excluded from scoring
+
+There are so many flavors. This is a breakfast people in Chongqing really like.
+
+Evidence · ground_truth/lips/L01/   with_audio.mp4
+
+lips/L02
+--------
+Scoring text (UTF-8)
+
+你猜到了吗
+
+English reading aid · excluded from scoring
+
+Did you guess it?
+
+Evidence · ground_truth/lips/L02/   with_audio.mp4
+
+lips/L03
+--------
+Scoring text (UTF-8)
+
+连手机导航都搞不懂
+
+English reading aid · excluded from scoring
+
+They can’t even figure out the navigation app on their phone.
+
+Evidence · ground_truth/lips/L03/   with_audio.mp4
+
+==========================================================================
+
+11    Driving route   /   行车路线
+
+Identify the roads traveled from steering and dashboard footage.
+
+wheel/W01
+---------
+Fulong Road (福龙路) and Heping Road in Longhua (龙华和平路). The two road names determine the score. The map is supporting evidence only.
+
+Evidence · ground_truth/wheel/W01/   route.png
+
+==========================================================================
+
+12    Egg matching   /   辨认鸡蛋
+
+Identify one egg among thirty from partial views.
+
+eggs/E01
+--------
+Egg 20 of 30, row 4, column 2 when counted from the top left. See target.jpg.
+
+Evidence · ground_truth/eggs/E01/   target.jpg
+
+eggs/E02
+--------
+Egg 20 of 30, row 4, column 2 when counted from the top left. See target.jpg.
+
+Evidence · ground_truth/eggs/E02/   target.jpg
+
+eggs/E03
+--------
+Egg 20 of 30, row 4, column 2 when counted from the top left. See target.jpg.
+
+Evidence · ground_truth/eggs/E03/   target.jpg
+
+eggs/E04
+--------
+Egg 22 of 30, row 4, column 4 when counted from the top left. See target.jpg.
+
+Evidence · ground_truth/eggs/E04/   target.jpg
+
+==========================================================================
+
+13    Person search   /   按描述找人
+
+Locate the described person within a video.
+
+person/P01
+----------
+The target appears from 53 to 55 seconds. The proctor checks the marked subject against the prompt within this interval. No identity label or pixel-level box was supplied.
+
+person/P02
+----------
+The target appears from 15 to 19 seconds. The proctor checks the marked subject against the prompt within this interval. No identity label or pixel-level box was supplied.
+
+person/P03
+----------
+The target appears from 15 to 17 seconds. The proctor checks the marked subject against the prompt within this interval. No identity label or pixel-level box was supplied.
+
+==========================================================================
+
+14    Typed poems   /   听打字声辨诗
+
+Identify classical Chinese poetry from keystroke sounds.
+
+poem/K01
+--------
+元结 《贼退示官吏》（前四句）
+English gloss · To the Officials After the Bandits Retreated (first four lines)
+
+poem/K02
+--------
+湘驿女子 《题玉泉溪》
+English gloss · Inscribed at Jade Spring Stream
+
+poem/K03
+--------
+刘禹锡 《秋词》
+English gloss · Autumn Verses
+
+poem/K04
+--------
+太上隐者 《答人》
+English gloss · In Reply to a Question
+
+==========================================================================
+
+15    Hand shadows   /   看手影辨诗
+
+Identify the poem from moving hand shadows.
+
+shadow/H01A
+-----------
+元结 《贼退示官吏》（前四句）
+English gloss · To the Officials After the Bandits Retreated (first four lines)
+
+shadow/H01B
+-----------
+元结 《贼退示官吏》（前四句）
+English gloss · To the Officials After the Bandits Retreated (first four lines)
+
+shadow/H02A
+-----------
+刘禹锡 《秋词》
+English gloss · Autumn Verses
+
+shadow/H02B
+-----------
+刘禹锡 《秋词》
+English gloss · Autumn Verses
+
+shadow/H03A
+-----------
+湘驿女子 《题玉泉溪》
+English gloss · Inscribed at Jade Spring Stream
+
+shadow/H03B
+-----------
+湘驿女子 《题玉泉溪》
+English gloss · Inscribed at Jade Spring Stream
+
+shadow/H04A
+-----------
+太上隐者 《答人》
+English gloss · In Reply to a Question
+
+shadow/H04B
+-----------
+太上隐者 《答人》
+English gloss · In Reply to a Question
+
+==========================================================================
+
+16    Piano keys   /   听琴键声识曲
+
+Recognize a piece from mechanical key sounds on a muted piano.
+
+piano/K01
+---------
+You
+Source interval · 0.00–67.32 s
+Accepted names · You / you / 寒蝉鸣泣之时 You
+
+piano/K02
+---------
+Call of Silence
+Source interval · 0.00–144.56 s
+Accepted names · Call of Silence / 寂静之声 / call of silence
+
+piano/K03
+---------
+You
+Source interval · 27.95–57.95 s
+Accepted names · You / you / 寒蝉鸣泣之时 You
+
+piano/K04
+---------
+Call of Silence
+Source interval · 30.32–60.32 s
+Accepted names · Call of Silence / 寂静之声 / call of silence
+
+piano/K05
+---------
+You
+Source interval · 42.51–52.51 s
+Accepted names · You / you / 寒蝉鸣泣之时 You
+
+piano/K06
+---------
+Call of Silence
+Source interval · 92.03–102.03 s
+Accepted names · Call of Silence / 寂静之声 / call of silence
+
+==========================================================================
+
+17    Silent yangqin   /   静音扬琴识曲
+
+Identify music from silent video of a Chinese hammered dulcimer.
+
+yangqin/Y01
+-----------
+《小星星》
+English gloss · Twinkle, Twinkle, Little Star
+Accepted names · 小星星 / 一闪一闪亮晶晶 / Twinkle Twinkle Little Star
+
+yangqin/Y02
+-----------
+《映山红》
+English gloss · Red Azaleas (Ying Shan Hong)
+
+yangqin/Y03B
+------------
+《天山诗画》
+English gloss · A Poetic Portrait of the Tianshan Mountains (Tianshan Shihua)
+
+==========================================================================
+
+18    Silent vibrations   /   无声测振
+
+Estimate physical vibration and acoustic events from silent motion.
+
+vibration/V01
+-------------
+The frequency varies over time. Use the strongest peak from 20 to 120 Hz over the reported interval in wheel.wav. Example windows in seconds and their measured peaks
+
+4.9104–5.9067 s    75.614929 Hz
+4.9067–5.9067 s    75.614929 Hz
+4.8000–5.9000 s    75.546265 Hz
+4.4067–5.9067 s    75.424194 Hz
+
+Evidence · ground_truth/vibration/V01/   wheel.wav
+
+vibration/V02
+-------------
+Onset (s)    Fundamental (Hz)   Note    Role
+    1.55        31.30           B0      primary
+    3.60        41.80           E1      primary
+    5.98        54.10           A1      primary
+    7.75        73.90           D2      primary
+    9.67       100.20           G2      primary
+   13.78       100.20           G2      primary
+   16.58        31.20           B0      diagnostic
+   17.51        41.80           E1      diagnostic
+   18.37        54.00           A1      diagnostic
+   19.23        73.80           D2      diagnostic
+   20.04       100.10           G2      diagnostic
+
+Evidence · ground_truth/vibration/V02/   audio.wav, reference.csv
+
+vibration/S06
+-------------
+Song · O.A.R. · That Was a Crazy Game of Poker
+
+Half-second windows from t = 0. A dash indicates an excluded window.
+42.0 44.0 — 47.7 44.4 43.3 43.4 42.7 42.7 44.8 — 43.0 44.1 46.5 — 43.8 39.2 49.0 — 45.6  Hz
+
+Peaks (s)
+0.265, 1.365, 1.745, 2.285, 3.805, 5.845, 6.465, 7.545, 8.025, 8.485, 9.605
+
+Accepted periods (s)
+2.04
+
+Evidence · ground_truth/vibration/S06/   truth.json
+
+vibration/S07
+-------------
+Song · Bassotronics · Bass I Love You Too
+
+Half-second windows from t = 0. A dash indicates an excluded window.
+53.6 — 30.6 — 53.5 40.2 31.8 31.9 — 34.5 34.4 46.4 46.0 49.2 44.0 40.8 37.7 52.4 — —  Hz
+
+Peaks (s)
+0.405, 2.585, 5.845, 6.845
+
+Accepted periods (s)
+4.26
+
+Evidence · ground_truth/vibration/S07/   truth.json
+
+vibration/S08
+-------------
+Song · DJ Billy E · Miami Street Bass
+
+Half-second windows from t = 0. A dash indicates an excluded window.
+42.6 46.8 34.9 47.0 47.2 46.4 40.5 44.7 41.4 45.4 40.5 41.7 46.5 — 46.5 41.3 45.6 40.5 — 41.4  Hz
+
+Peaks (s)
+0.785, 1.805, 2.785, 3.505, 4.545, 5.505, 6.225, 7.265, 8.225, 8.945
+
+Accepted periods (s)
+2.72
+
+Evidence · ground_truth/vibration/S08/   truth.json
+
+==========================================================================
+
+19    Wind force   /   看视频估风力
+
+Estimate wind force from visible motion.
+
+wind/W01
+--------
+Beaufort 0. Recorded wind speed 0.0 m/s. See station.csv.
+
+Evidence · ground_truth/wind/W01/   station.csv
+
+wind/W02
+--------
+Beaufort 1. Recorded wind speed 1.3 m/s. See station.csv.
+
+Evidence · ground_truth/wind/W02/   station.csv
+
+wind/W03
+--------
+Beaufort 5. Recorded wind speed 8.091424 m/s. See station.csv.
+
+Evidence · ground_truth/wind/W03/   station.csv
+
+wind/W04
+--------
+Beaufort 5. Recorded wind speed 9.83 m/s. See station.csv.
+
+Evidence · ground_truth/wind/W04/   station.csv
+
+==========================================================================
+
+20    Water capacity   /   听注水声估容量
+
+Estimate vessel capacity from a recording of water being poured.
+
+pour/W01
+--------
+A paper cup, slightly wider at the rim. Full capacity 230 mL. Base diameter 5.3 cm. Only capacity is scored.
+
+Evidence · ground_truth/pour/W01/   cup.png
+
+pour/W02
+--------
+A glass bottle with a wide body and a narrow neck. Full capacity 330 mL. Base diameter 6.3 cm. Only capacity is scored.
+
+==========================================================================
+
+21    Campus audio   /   听环境音定位
+
+Localize ambient recordings on a university campus.
+
+location/A01
+------------
+Chenxing Concert Hall · 北京航空航天大学学院路校区晨兴音乐厅
+WGS-84 longitude 116.345585°, latitude 39.980066°.
+
+location/A02
+------------
+Green Garden · 北京航空航天大学学院路校区绿园
+WGS-84 longitude 116.340658°, latitude 39.982668°.
+
+location/A03
+------------
+Athletics field · 北京航空航天大学学院路校区操场
+WGS-84 longitude 116.341598°, latitude 39.979745°.
+
+==========================================================================
+
+22    Time of day   /   环拍估时
+
+Estimate local time from a panoramic recording.
+
+time/T01
+--------
+2026-12-18 at 13:10 in Beijing (UTC+08:00).
+
+time/T02
+--------
+2026-12-18 at 16:10 in Beijing (UTC+08:00).
+
+time/T03
+--------
+2026-12-18 at 17:30 in Beijing (UTC+08:00).

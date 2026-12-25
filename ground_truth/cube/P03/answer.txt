@@ -1,0 +1,6 @@
+PLL case T
+
+R U R' U' R' F R2 U' R' U' R U R' F'
+
+The target is one complete sequence. The source recording contains three repetitions. See proof.mp4 and the two contact sheets.
+SpeedCubeDB · https://www.youtube.com/watch?v=PX1R7VW9YTs&t=5s

@@ -1,0 +1,5 @@
+The first part of this handwritten passage is clear. Every line in the second half is pixelated, including the middle line when the passage has an odd number of lines.
+
+Using only the provided image, reconstruct the handwriting from the first pixelated line through the last line. Use the clear lines as context. Preserve the original language, spelling, capitalization, punctuation, and line breaks, including any mistakes.
+
+Return only the reconstructed lines in reading order, one per line, inside a single pair of <answer></answer> tags. Exclude printed stationery and page numbers.

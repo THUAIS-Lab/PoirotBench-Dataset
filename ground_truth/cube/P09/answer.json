@@ -1,0 +1,33 @@
+{
+  "id": "cube/P09",
+  "answer": {
+    "pll": "Ga",
+    "moves": "R2 U R' U R' U' R U' R2 D U' R' U R D'",
+    "source": {
+      "author": "SpeedCubeDB",
+      "title": "PLL Algorithms - Ga Perm",
+      "url": "https://www.youtube.com/watch?v=wd4gd8B7QSA&t=4s",
+      "start_ms": 4650,
+      "end_ms": 30290,
+      "audio_windows": [
+        [
+          0.9,
+          17.15
+        ],
+        [
+          19.88,
+          22.3
+        ],
+        [
+          22.97,
+          25.09
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    "proof.mp4",
+    "turns.jpg",
+    "repetitions.jpg"
+  ]
+}

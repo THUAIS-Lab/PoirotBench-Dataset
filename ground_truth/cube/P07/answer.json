@@ -1,0 +1,33 @@
+{
+  "id": "cube/P07",
+  "answer": {
+    "pll": "Ab",
+    "moves": "x R2 D2 R U R' D2 R U' R x'",
+    "source": {
+      "author": "SpeedCubeDB",
+      "title": "PLL Algorithms - Ab Perm",
+      "url": "https://www.youtube.com/watch?v=Nd0NvF4PF-g&t=4s",
+      "start_ms": 4500,
+      "end_ms": 20550,
+      "audio_windows": [
+        [
+          1.96,
+          10.26
+        ],
+        [
+          12.01,
+          13.54
+        ],
+        [
+          13.96,
+          15.65
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    "proof.mp4",
+    "turns.jpg",
+    "repetitions.jpg"
+  ]
+}

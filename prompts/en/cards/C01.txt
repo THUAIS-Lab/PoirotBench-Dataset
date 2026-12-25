@@ -1,0 +1,1 @@
+The video shows a full deck of playing cards being cut 20 times and then dealt into three hands in rotation. It shows the cards in one hand in the order in which they arrived. Infer the other two hands from the video. List the cards in each in the order they were dealt. Label the hand nearer the camera as hand 2 and the farther one as hand 3.

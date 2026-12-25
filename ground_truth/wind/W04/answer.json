@@ -1,0 +1,10 @@
+{
+  "id": "wind/W04",
+  "answer": {
+    "speed_m_s": 9.83,
+    "grade": 5
+  },
+  "evidence": [
+    "station.csv"
+  ]
+}

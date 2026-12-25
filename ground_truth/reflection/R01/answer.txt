@@ -1,0 +1,24 @@
+Room reference · see room.jpg
+
+R1  Rectangular ceiling lights or rows of luminous panels  /  矩形顶灯或成排的照明面板
+R2  Light wood-colored wall with vertical grooves  /  浅木色竖纹墙面
+R3  Pale blue-green modular tables edged in black  /  黑边浅青色拼接桌面
+R4  White round table on a single pedestal  /  白色单柱圆桌
+M1  At least one group of pale blue-green tables  /  至少一组浅青拼桌
+M2  A second, separate group of pale blue-green tables  /  第二组独立的浅青拼桌
+M3  One freestanding white round table  /  至少一张独立白圆桌
+M4  A second freestanding white round table  /  第二张独立白圆桌
+M5  Gray chairs with backrests  /  灰色靠背椅
+M6  A rolling suitcase  /  拉杆箱
+M7  Light wood-colored wall with vertical grooves  /  浅木色竖纹墙面
+M8  Rectangular ceiling lights  /  矩形顶灯
+S1  A round white surface within a ring of pale blue-green tables  /  白色圆面位于浅青拼桌围合的中心
+S2  Laptop and blue-purple-labeled water bottle on the same freestanding white round table  /  笔记本电脑和蓝紫标水瓶在同一张独立白圆桌上
+S3  Long white box and lidded drink on the same group of tables  /  白色长盒和带盖饮料杯在同一组拼桌上
+S4  Gray bag on a chair seat, with a rolling suitcase immediately beside that chair  /  灰包放在椅面上，拉杆箱紧邻这把椅子
+S5  A stack of books on another freestanding white round table  /  一叠书本放在另一张独立白圆桌上
+S6  Pink bag hanging from the back of a chair beside the modular tables  /  粉色袋状物挂在拼桌旁的椅背上
+S7  Chairs with backs on at least two sides of one group of tables  /  同一组拼桌至少两个不同侧面各有靠背椅
+S8  Wire mesh storage beneath at least one modular table  /  至少一组拼桌的桌板下有网格置物架
+
+R entries require reflected evidence. M and S refer to the submitted model.

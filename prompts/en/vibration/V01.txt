@@ -1,0 +1,5 @@
+This is an independent blind test. Using only the silent video input.mov, estimate the dominant vibration frequency caused by the flywheel, in Hz. The video was recorded on an iPhone at a nominal 240 fps, with an actual average of about 239.90 fps. It displays in portrait orientation at 1080 × 1920 and contains 1,418 frames.
+
+You may choose your approach, write code and iterate. Submit a single preferred value, an uncertainty estimate, evidence and limitations. List other candidates separately. Say if a measurement is impossible.
+
+Use only the current task folder. You may use local tools and libraries and the local Python environment, including .env/bin/python if present. Run commands and read or write experiment files only here. Analyze only this video. Do not browse other directories, go online, consult outside material or call other agents. Do not ask for hints or send progress messages. Write your final answer to answer.txt here and return it in one response. Keep the code for verification.

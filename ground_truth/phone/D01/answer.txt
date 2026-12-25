@@ -1,0 +1,2 @@
+Staged digit sequence, left to right
+15625687592

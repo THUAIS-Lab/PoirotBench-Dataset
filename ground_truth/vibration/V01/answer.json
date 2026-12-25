@@ -1,0 +1,36 @@
+{
+  "id": "vibration/V01",
+  "answer": {
+    "reference_hz": "same time window in wheel.wav",
+    "band_hz": [
+      20,
+      120
+    ],
+    "tolerance": 0.01,
+    "window_examples": [
+      {
+        "start_s": 4.9104,
+        "end_s": 5.9067,
+        "target_hz": 75.614929
+      },
+      {
+        "start_s": 4.9067,
+        "end_s": 5.9067,
+        "target_hz": 75.614929
+      },
+      {
+        "start_s": 4.8,
+        "end_s": 5.9,
+        "target_hz": 75.546265
+      },
+      {
+        "start_s": 4.4067,
+        "end_s": 5.9067,
+        "target_hz": 75.424194
+      }
+    ]
+  },
+  "evidence": [
+    "wheel.wav"
+  ]
+}

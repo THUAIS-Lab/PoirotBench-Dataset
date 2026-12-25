@@ -1,0 +1,14 @@
+{
+  "id": "location/A01",
+  "answer": {
+    "lon": 116.345585,
+    "lat": 39.980066,
+    "datum": "WGS-84",
+    "location": "北京航空航天大学学院路校区晨兴音乐厅",
+    "excerpt_s": [
+      0.0,
+      62.36
+    ]
+  },
+  "evidence": []
+}

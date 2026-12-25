@@ -1,0 +1,11 @@
+{
+  "id": "pour/W01",
+  "answer": {
+    "volume_ml": 230,
+    "base_cm": 5.3,
+    "description": "纸杯，下稍窄上稍宽，近似圆台"
+  },
+  "evidence": [
+    "cup.png"
+  ]
+}

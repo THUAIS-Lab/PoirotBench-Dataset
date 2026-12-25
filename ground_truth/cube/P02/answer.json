@@ -1,0 +1,33 @@
+{
+  "id": "cube/P02",
+  "answer": {
+    "pll": "Aa",
+    "moves": "x R' U R' D2 R U' R' D2 R2 x'",
+    "source": {
+      "author": "SpeedCubeDB",
+      "title": "PLL Algorithms - Aa Perm",
+      "url": "https://www.youtube.com/watch?v=ibDaGbBp1wY&t=4s",
+      "start_ms": 4100,
+      "end_ms": 24340,
+      "audio_windows": [
+        [
+          2.21,
+          13.87
+        ],
+        [
+          16.5,
+          17.97
+        ],
+        [
+          18.24,
+          19.67
+        ]
+      ]
+    }
+  },
+  "evidence": [
+    "proof.mp4",
+    "turns.jpg",
+    "repetitions.jpg"
+  ]
+}

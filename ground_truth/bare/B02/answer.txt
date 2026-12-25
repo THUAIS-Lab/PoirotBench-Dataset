@@ -1,0 +1,3 @@
+Scoring text (UTF-8)
+
+Hello codex, this is me typing English
