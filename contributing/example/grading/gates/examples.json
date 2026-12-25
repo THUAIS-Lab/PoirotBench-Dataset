@@ -1,0 +1,6 @@
+[
+  {"id":"gates/G01","answer":{"first_gate":"A","speed_m_s":2},"points":100,"why":"Both fields match."},
+  {"id":"gates/G01","answer":{"first_gate":"B","speed_m_s":2.05},"points":60,"why":"The first gate is wrong. The speed is on the inclusive tolerance boundary."},
+  {"id":"gates/G01","answer":{"first_gate":"A","speed_m_s":2.06},"points":40,"why":"Only the gate is correct."},
+  {"id":"gates/G01","answer":{"first_gate":"B","speed_m_s":6},"points":0,"why":"Both fields are wrong."}
+]

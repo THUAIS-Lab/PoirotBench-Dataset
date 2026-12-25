@@ -1,0 +1,38 @@
+name: Propose an idea
+description: Describe the clues and how to check the answer. No files needed.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public discussion. Describe your idea without sharing data, reference answers or private information.
+        When the package is ready, add it to this thread. If you have the package now, you can [submit a complete task](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=task.yml) directly.
+  - type: textarea
+    id: question
+    attributes:
+      label: What can an agent infer?
+      description: Describe the allowed clues, the target and what you would withhold.
+      placeholder: A camera sees a fan’s shadow. Can an agent estimate the fan speed from that video alone?
+    validations:
+      required: true
+  - type: textarea
+    id: difficulty
+    attributes:
+      label: Why is this difficult but solvable?
+      description: Give a plausible method that uses only the clues. What does this test that existing tasks miss?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How would you verify and score an answer?
+      description: Describe an independent reference, uncertainty and what should earn partial credit.
+    validations:
+      required: true
+  - type: textarea
+    id: collection
+    attributes:
+      label: How could other researchers reuse the data?
+      description: Outline a privacy-safe collection plan and who could authorize redistribution. No files are needed yet.
+    validations:
+      required: true

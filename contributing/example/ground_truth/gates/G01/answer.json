@@ -1,0 +1,5 @@
+{
+  "id": "gates/G01",
+  "answer": {"first_gate": "A", "speed_m_s": 2.0},
+  "evidence": ["controller.csv"]
+}

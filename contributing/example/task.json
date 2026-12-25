@@ -1,0 +1,18 @@
+{
+  "task": "gates",
+  "title": "Velocity between two optical gates",
+  "category": "estimate",
+  "grading": "automatic",
+  "difficulty": "A teaching example only. The pulse width describes how long the object covers a sensor. Speed depends on the separation of the leading edges instead.",
+  "solution": "Find the first blocked sample at each gate. The earlier gate gives direction. Divide the distance between gates by the elapsed time in seconds.",
+  "sources": "Original synthetic fixture. The controller settings generated the two traces. No real sensor readings or human subjects are involved.",
+  "reuse_terms": "The team provides these synthetic values for reuse as a PoirotBench submission example.",
+  "privacy": "The two numeric files contain only simulated sensor events with relative times. No personal data or third-party assets.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/gates/score.py",
+  "grading_files": ["grading/gates/score.py"],
+  "cases": [
+    {"case": "G01", "inputs": ["trace.csv"], "weight": 1, "prompt_language": "en", "condition": "synthetic fixture"}
+  ]
+}

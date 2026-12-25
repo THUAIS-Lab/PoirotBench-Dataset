@@ -1,6 +1,6 @@
 # PoirotBench
 
-[Project website](https://poirotbench.com/) · [Media packs](#media-packs) · [Case index](cases.csv) · [Scoring](SCORING.md) · [中文说明](README.zh-CN.md)
+[Project website](https://poirotbench.com/) · [Media packs](#media-packs) · [Case index](cases.csv) · [Scoring](SCORING.md) · [Contribute](CONTRIBUTING.md) · [中文说明](README.zh-CN.md)
 
 **What can a model reconstruct from traces of an event it did not witness?** A still image and roadside audio stand in for a traffic video. Torn fragments and the sound of paper ripping preserve clues to the order of events. PoirotBench measures how well models reconstruct hidden events, identify targets and estimate physical quantities from indirect evidence.
 
@@ -110,6 +110,10 @@ The reported scores include all 87 original cases. Each task contributes equally
 | `poirot.py` and `scoring.py` | Local case export, validation and evaluation. |
 
 See [source notes](SOURCES.md) before redistributing any media. The materials include third-party recordings and content from contributors. No blanket license for those works is implied.
+
+## Contribute a task
+
+[Contribute a task](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new/choose) to propose an idea or submit a complete task. If you already opened an issue, add the package there. Use the [task kit](contributing/README.md) to bundle reusable inputs and prompts, independently verifiable answers, and your task-specific scoring script with expected results. Read the [review process and credit policy](CONTRIBUTING.md) before sharing files. Issues and attachments are public.
 
 ## Media handling
 

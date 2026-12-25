@@ -1,0 +1,82 @@
+name: Submit a complete task
+description: Attach a ZIP or link to a public download. Include your scoring script.
+title: "[Task] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you already opened an idea issue, add the package and review details there instead of creating another issue.
+        Everything here is public. Never attach personal data, consent records, private links or confidential material.
+        Read [the contribution guide](https://github.com/THUAIS-Lab/PoirotBench-Dataset/blob/main/CONTRIBUTING.md).
+        Keep answer values out of this issue. Put them in the package’s ground_truth folder.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Task family
+      options:
+        - Reconstruct
+        - Identify
+        - Estimate
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Task ID, case count and research question
+      description: State what is new, the allowed inputs, the target and a plausible solution using only those inputs. Link a related issue or PR if one exists.
+    validations:
+      required: true
+  - type: textarea
+    id: package
+    attributes:
+      label: Task package and version
+      description: Drag a ZIP (up to 25 MB) into this field or paste a versioned public download link. Check permissions before attaching. For larger packages, use a link that works when signed out.
+      placeholder: Enter the version and attach your ZIP or paste the download link.
+    validations:
+      required: true
+  - type: input
+    id: digest
+    attributes:
+      label: SHA-256 of the package
+      description: Paste the 64-character digest printed by the task kit.
+    validations:
+      required: true
+  - type: textarea
+    id: truth
+    attributes:
+      label: Independent ground truth
+      description: How was the answer measured or recorded? How can a reviewer verify it? Explain ambiguities and what the solver cannot see.
+    validations:
+      required: true
+  - type: textarea
+    id: scoring
+    attributes:
+      label: Scoring script and reproduction command
+      description: Name your script, required dependencies and the command to reproduce the examples. For human judgments, include a worksheet and explain how your script uses it.
+    validations:
+      required: true
+  - type: textarea
+    id: rubric
+    attributes:
+      label: Scoring rules and expected results
+      description: Explain tolerances, case weights, partial credit and the 0–100 calculation. Give expected scores for full, zero and applicable partial credit.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources, rights and privacy
+      description: State the source and reuse terms covering each component. Describe removals and the consent basis without identifying anyone or attaching consent documents.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before public review
+      options:
+        - label: I have permission to publish the package and allow its redistribution for benchmark use.
+          required: true
+        - label: I checked inputs, references, audio, frames, metadata and filenames for personal information.
+          required: true
+        - label: I tested the prompt separately from all answers and reproduced the example scores.
+          required: true
