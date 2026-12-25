@@ -1,0 +1,1 @@
+A cart travels at constant speed past optical gates A and B, 0.60 metres apart. The two gates share a clock. In trace.csv, a 1 means the gate is blocked. Which gate did the cart reach first, and how fast did it travel in metres per second? Return a JSON object with the keys first_gate (A or B) and speed_m_s (a nonnegative number).
