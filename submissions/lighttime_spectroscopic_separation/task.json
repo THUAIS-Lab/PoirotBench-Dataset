@@ -1,0 +1,32 @@
+{
+  "task": "lighttime_spectroscopic_separation",
+  "title": "Separating hidden stellar velocities from their pulsation clocks",
+  "category": "estimate",
+  "grading": "automatic",
+  "difficulty": "Real mixed and gapped four-year photometry does not directly measure a spectrum. Recover small opposite phase modulations in contaminated clock-mode neighborhoods, separate them from unrelated peaks, use the common orbital timing geometry, and estimate a line separation at independently recorded epochs.",
+  "solution": "Estimate several coherent carriers from the measured timestamps and solve their complex orbital sidelobes around each carrier. Model the opposite timing excursions with the eccentric-anomaly orbit under the supplied timing ephemeris. Differentiate the inferred light-travel displacement in time, multiply by the speed of light, subtract component velocities, and take the absolute value. Direct phase-modulation forward fits or other valid input-only reconstructions are acceptable.",
+  "sources": "NASA Kepler public DR25 real observations, 18 long-cadence segments; independent HERMES spectroscopic velocities from Schmid et al. 2015, copied as numerical evidence from the pinned public analysis of Hey et al. 2020. See each evidence file and exact hashes.",
+  "reuse_terms": "NASA public mission photometry for public use; original data producer acknowledged. Derived numeric reference facts based on the public Maelstrom associated data files; MIT redistributed with notice, exact source cited. Diagnostic graphic and grading code generated for this candidate and may be redistributed with original attribution. No publisher figure or text reproduced.",
+  "privacy": "No human subjects or personal information; no audio. Native target name, absolute timestamps, HDU headers and source filenames are excluded from solver inputs. Public source details are only in the separate review evidence.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/lighttime_spectroscopic_separation/score.py",
+  "grading_files": [
+    "grading/lighttime_spectroscopic_separation/score.py",
+    "grading/lighttime_spectroscopic_separation/reproduce_photometric.py"
+  ],
+  "cases": [
+    {
+      "case": "A01",
+      "inputs": [
+        "lightcurve.csv",
+        "photometry_preview.png",
+        "orbital_clock.json",
+        "spectroscopic_epochs.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "real space-based photometry; spectroscopy withheld"
+    }
+  ]
+}

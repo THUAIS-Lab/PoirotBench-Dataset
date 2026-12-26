@@ -1,0 +1,43 @@
+{
+  "id": "lighttime_spectroscopic_separation/A01",
+  "answer": {
+    "separation_km_s": {
+      "E01": 78.26,
+      "E02": 29.72,
+      "E03": 56.08,
+      "E04": 75.14,
+      "E05": 79.8,
+      "E06": 59.48,
+      "E07": 60.26,
+      "E08": 80.67,
+      "E09": 186.08,
+      "E10": 49.77,
+      "E11": 77.89,
+      "E12": 72.82,
+      "E13": 63.81,
+      "E14": 32.21,
+      "E15": 110.55,
+      "E16": 148.12,
+      "E17": 68.62,
+      "E18": 17.67,
+      "E19": 75.45,
+      "E20": 135.83,
+      "E21": 199.79,
+      "E22": 130.27,
+      "E23": 91.27,
+      "E24": 193.141
+    }
+  },
+  "evidence": [
+    "evidence.md",
+    "withheld_velocities.csv",
+    "kepler_sources.tsv",
+    "orbital_measurement_source.json",
+    "MAELSTROM_MIT.txt",
+    "photometry_only_validation.json",
+    "blind_validation.md",
+    "blind_validation.json",
+    "blind_run_1_answer.json",
+    "blind_run_2_answer.json"
+  ]
+}
