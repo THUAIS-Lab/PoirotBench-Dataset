@@ -1,0 +1,28 @@
+{
+  "task": "polarimetric_baseline_inversion",
+  "title": "Recovering polarized radio emission across an omitted interferometer baseline",
+  "category": "estimate + reconstruct",
+  "grading": "automatic",
+  "difficulty": "Sparse, irregular complex Fourier samples of signed Stokes fields do not directly reveal spatial polarization. Infer morphology from total intensity, separate polarization from intensity and recover coherent angular structure despite anisotropic baseline coverage and calibration noise. Forecast a distinct withheld high-resolution baseline through four observational sessions.",
+  "solution": "Use Stokes I to infer a physically constrained compact spatial morphology. Fit compatible signed Q and U brightness distributions to their independent sparse complex visibilities, enforcing real-map Hermitian symmetry. Propagate spatial models through the radio Fourier measurement equation to predict Q and U on the withheld track in each session. A compact ring-harmonic reference is provided, but any valid physical reconstruction is eligible.",
+  "sources": "Event Horizon Telescope Collaboration calibrated M87 polarized data, 2023-D01-01, four actual 2017 high-band observing sessions; official repository at pinned revision, four exact FITS SHA-256 hashes and source-native measured target replay in reviewer-only evidence.",
+  "reuse_terms": "Original scientific data are explicitly licensed Open Data Commons Public Domain Dedication and License (ODC-PDDL 1.0). Attribution to EHT collaboration and original observational data product retained. No publication figures, prose or third-party scripts copied. Numerical transforms, graphic, and original task code are cleared for redistribution.",
+  "privacy": "No humans, personal records or private files. Solver assets omit celestial target names, absolute observing dates, station names, original FITS headers and source filenames. Only anonymous station and session identifiers, calibrated numerical measurements and geometry are present. No hidden measurements in solver assets.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/polarimetric_baseline_inversion/score.py",
+  "grading_files": [
+    "grading/polarimetric_baseline_inversion/score.py",
+    "grading/polarimetric_baseline_inversion/reference.py",
+    "grading/polarimetric_baseline_inversion/replay_source.py"
+  ],
+  "cases": [
+    {
+      "case": "A01",
+      "inputs": ["observed_visibilities.csv", "withheld_polarization_epochs.csv", "coverage.png"],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "four genuine complex polarimetric radio-VLBI sessions; an entire independent long baseline's Q/U withheld"
+    }
+  ]
+}
