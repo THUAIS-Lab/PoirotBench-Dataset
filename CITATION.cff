@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+type: dataset
+message: "If you use PoirotBench, please cite this release."
+title: "PoirotBench: What can AI reconstruct from indirect evidence?"
+authors:
+  - name: "PoirotBench Team"
+version: "1.0"
+date-released: "2026-12-25"
+url: "https://poirotbench.com/"
+repository-code: "https://github.com/THUAIS-Lab/PoirotBench-Dataset"
+repository-artifact: "https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases/tag/v1.0"

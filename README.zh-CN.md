@@ -1,6 +1,6 @@
 # PoirotBench 数据说明
 
-[项目主页](https://poirotbench.com/) · [下载媒体包](https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases) · [逐题索引](cases.csv) · [英文说明](README.md)
+[项目主页](https://poirotbench.com/) · [下载媒体包](https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases) · [逐题索引](cases.csv) · [引用方式](https://poirotbench.com/#citation) · [英文说明](README.md)
 
 首批收录 22 项任务的 87 道计分题。所有题目都保留了原评测题面、英文题面、文字答案、结构化答案和评分规则。后续还会开放更多任务。
 
