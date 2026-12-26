@@ -1,0 +1,51 @@
+You have a sound recording and one photo from a home kitchen. There is no video.
+
+- audio.m4a: 430 seconds of continuous stereo sound. The microphones sit on glasses worn by the cook, so they move with the cook's head. The recording starts and ends partway through the cooking.
+- kitchen.jpg: the same kitchen as the cook walked in, before any cooking.
+
+Work out what the cook did. Use only these two files. You may use any local tools, for example to plot or measure the sound. Do not search the internet or look for the original recording.
+
+Jobs to look for. Some of them never happen in this recording. The cook also does things that are not listed, which you should leave out.
+
+- beat: Beating or whisking by hand in a bowl or jug
+- bread: Cutting bread or a roll with a bread knife
+- crack_eggs: Cracking eggs open
+- cut: Cutting food on a chopping board with a kitchen knife (not bread)
+- drawer: Struggling with a jammed drawer
+- grate: Grating food by hand
+- hob_beeps: Pressing the beeping touch controls of a hob
+- kettle_pour: Pouring water from a kettle into a pan
+- light_gas: Clicking the igniter to light a gas burner
+- pan_1: Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+- pan_2: Stirring or turning food in the second pan (the pan that got food later)
+- pasta: Tipping dry pasta out of its packet
+- pepper: Turning a pepper mill
+- pound: Pounding with a pestle in a mortar
+- spread: Scraping up butter and spreading it
+- tap: Running the kitchen tap
+- tip_in: Tipping chopped raw food into hot fat in a pan
+
+Answer three questions.
+
+1. timeline. List every stretch of the listed jobs as [job, start, end], in seconds from the start of the recording. If the cook stops a job and takes it up again within 9 seconds, that is one stretch. A longer break makes two stretches. Different jobs may overlap.
+
+2. breaks. The cook keeps leaving the first pan and coming back to it. Give one entry [start, end, jobs] for each break between two pan_1 stretches. start is when the cook stops tending the first pan and end is when the cook takes it up again. jobs lists the other listed jobs that begin during the break, in the order they begin. Name a job twice if it begins twice. Use an empty list if there are none.
+
+3. recipe. Which description matches what is being made? The recording may not reach the last steps.
+
+A. Aubergine and mushroom pasta. Cube an aubergine and slice mushrooms, then fry both together in one pan. Boil pasta in a second pan, drain it and mix everything.
+B. Bacon and scrambled egg baguette. Fry bacon in a pan. Beat eggs with milk and pepper and scramble them in another pan. Split and butter a baguette, then fill it.
+C. Baguette French toast. Slice a baguette. Beat eggs with milk and soak the slices. Fry them in two batches in one pan, spread with butter and serve with syrup.
+D. Fried aubergine and mushroom pizza toppings. Cube an aubergine and fry it in oil until soft, seasoning it in the pan. Wash and slice mushrooms and fry them afterwards.
+E. Fried potatoes with tomatoes and mushrooms. Soften onion and garlic in a pan with tomatoes and mushrooms. Fry chunks of potato in another pan. Season each pan.
+F. Egg mayonnaise baguette. Boil eggs in a saucepan, cool them under the tap, crack and peel them. Mash with mayonnaise and pepper. Split, butter and fill a baguette.
+G. Mushroom omelette. Wash and slice mushrooms and fry them in a pan. Beat eggs with pepper, pour them over the mushrooms and fold. Serve with buttered bread.
+H. Potato and mushroom hash. Chop potatoes, onion and mushrooms. Fry the potatoes in one pan, add the rest to the same pan and press flat until crisp underneath.
+I. Ratatouille. Wash and chop aubergine, courgette, peppers and onion. When everything is cut, fry the vegetables in oil in turn, season, add tomatoes and simmer.
+J. Roast potatoes with mushroom sauce. Cut potatoes and roast them in the oven. Slice mushrooms and fry them in a pan, then add stock and cream and let it reduce.
+K. Shakshuka with baguette. Chop onion and peppers on a board and soften them in a pan. Add tomatoes and simmer. Crack eggs into the sauce. Slice and butter a baguette.
+L. Spanish tortilla. Slice potatoes and an onion and fry them gently in one pan. Beat eggs with pepper, mix everything, pour it back and turn the tortilla over once.
+
+Finish with one JSON object in this form. The values here only show the format.
+
+{"timeline": [["grate", 12.0, 30.5], ["tap", 41.0, 44.0]], "breaks": [[30.5, 70.0, ["tap", "grate"]], [82.0, 120.0, []]], "recipe": "A"}

@@ -1,0 +1,127 @@
+{
+ "id": "kitchen_by_ear/K01",
+ "answer": {
+  "timeline": [
+   [
+    "tap",
+    20.1,
+    25.9
+   ],
+   [
+    "crack_eggs",
+    36.5,
+    49.0
+   ],
+   [
+    "tap",
+    56.0,
+    62.3
+   ],
+   [
+    "crack_eggs",
+    65.2,
+    78.0
+   ],
+   [
+    "pan_1",
+    81.4,
+    93.9
+   ],
+   [
+    "beat",
+    129.4,
+    163.1
+   ],
+   [
+    "light_gas",
+    138.5,
+    139.9
+   ],
+   [
+    "pepper",
+    166.2,
+    171.5
+   ],
+   [
+    "beat",
+    174.2,
+    188.3
+   ],
+   [
+    "pan_1",
+    212.5,
+    230.4
+   ],
+   [
+    "bread",
+    239.1,
+    257.5
+   ],
+   [
+    "pan_2",
+    275.8,
+    300.7
+   ],
+   [
+    "spread",
+    318.1,
+    357.5
+   ],
+   [
+    "pan_1",
+    363.2,
+    376.5
+   ],
+   [
+    "pan_2",
+    379.5,
+    387.9
+   ],
+   [
+    "pan_2",
+    398.7,
+    413.6
+   ]
+  ],
+  "breaks": [
+   [
+    93.9,
+    212.5,
+    [
+     "beat",
+     "light_gas",
+     "pepper",
+     "beat"
+    ]
+   ],
+   [
+    230.4,
+    363.2,
+    [
+     "bread",
+     "pan_2",
+     "spread"
+    ]
+   ]
+  ],
+  "recipe": "B",
+  "optional": [
+   [
+    "beat",
+    195.6,
+    203.5,
+    "fork used while the eggs are poured into the second pan"
+   ],
+   [
+    "pan_2",
+    193.0,
+    203.5,
+    "second pan tilted, then eggs poured in"
+   ]
+  ]
+ },
+ "evidence": [
+  "evidence.md",
+  "reference.csv"
+ ]
+}
