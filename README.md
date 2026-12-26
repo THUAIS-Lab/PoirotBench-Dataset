@@ -113,7 +113,7 @@ See [source notes](SOURCES.md) before redistributing any media. The materials in
 
 ## Contribute a task
 
-[Contribute a task](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new/choose) to propose an idea or submit a complete task. If you already opened an issue, add the package there. Use the [task kit](contributing/README.md) to bundle reusable inputs and prompts, independently verifiable answers, and your task-specific scoring script with expected results. Read the [review process and credit policy](CONTRIBUTING.md) before sharing files. Issues and attachments are public.
+**[Submit a task by pull request](CONTRIBUTING.md#submit-a-task-by-pull-request)** or **[propose an idea](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=idea.yml)**. A complete task can go straight to a PR. Use the [task kit](contributing/README.md) for the inputs, prompts, independent answer key and scoring script. Keep large files in the downloadable archive. Prefer to skip Git? [Send the ZIP](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=task.yml) and a maintainer can open the PR. Check [public sharing, review and credit](CONTRIBUTING.md) first.
 
 ## Media handling
 

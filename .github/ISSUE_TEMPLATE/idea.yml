@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         This is a public discussion. Describe your idea without sharing data, reference answers or private information.
-        When the package is ready, add it to this thread. If you have the package now, you can [submit a complete task](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=task.yml) directly.
+        When the task is ready, [open a pull request](https://github.com/THUAIS-Lab/PoirotBench-Dataset/blob/main/CONTRIBUTING.md#submit-a-task-by-pull-request) and link this issue. If you prefer, add the ZIP here and a maintainer can open the PR for you.
   - type: textarea
     id: question
     attributes:

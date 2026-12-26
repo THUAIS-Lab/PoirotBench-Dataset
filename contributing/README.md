@@ -2,7 +2,7 @@
 
 Use this kit to submit one task with one or more cases. Python 3.10 or newer is sufficient. The kit runs locally and never uploads files. A submission is a candidate for review.
 
-Only an idea? Select [Contribute a task](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new/choose) and choose **Propose an idea**. No files are needed.
+Only an idea? [Open an idea issue](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=idea.yml) with a short solution sketch. No files are needed.
 
 ## 1. Try the example
 
@@ -63,8 +63,16 @@ python3 check_task.py check shadow_speed.zip
 
 The packer creates a ZIP next to your folder, records a SHA-256 for the listed evaluation files and prints the archive digest. The candidate manifest uses the dataset’s field names. It is separate from the released index.
 
-Inspect the archive before sharing. Select [Contribute a task](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new/choose) and choose **Submit a complete task**. If you proposed the idea earlier, add the package to your existing issue.
+**[Submit a task by pull request](https://github.com/THUAIS-Lab/PoirotBench-Dataset/blob/main/CONTRIBUTING.md#submit-a-task-by-pull-request).** You can open a PR without an issue. In your fork of the dataset, run the following from the repository root. Adjust the ZIP path if necessary.
 
-Drag the ZIP (up to 25 MB) into **Task package and version** or the comment box. For larger packages, paste a versioned public link that works while signed out. Include the task ID, digest, version, provenance, grading instructions and example scores. GitHub attachments are public as soon as they upload. Keep personal data and private material out of the package and issue.
+```sh
+python3 contributing/check_task.py prepare-pr ../shadow_speed.zip
+```
+
+The command validates the archive and creates `submissions/shadow_speed/` locally. Inspect this directory before committing. It includes the task metadata, rubric, prompts, text and JSON keys, primary scoring script, examples and archive digest. Keep the full inputs, evidence and additional dependencies in the ZIP. The command does not run scoring code, modify Git or upload anything.
+
+Attach the complete ZIP (up to 25 MB) to your PR or link a versioned public download that works while signed out. Include the SHA-256, version, provenance, reproduction instructions and scores. Check privacy and reuse rights before uploading. GitHub attachments are public.
+
+Prefer to skip Git? [Send a ZIP](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=task.yml) and a maintainer can open the PR. If you previously proposed the idea, add the package to the same issue.
 
 A passing check covers structure and consistency. Human reviewers still need to verify rights, privacy, the actual evidence, difficulty and scores. The checker neither executes submitted graders nor edits the benchmark. See [the review record](REVIEW_TEMPLATE.md).
