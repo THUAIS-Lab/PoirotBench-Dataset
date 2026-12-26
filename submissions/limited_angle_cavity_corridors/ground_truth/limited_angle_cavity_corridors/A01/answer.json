@@ -1,0 +1,29 @@
+{
+  "id": "limited_angle_cavity_corridors/A01",
+  "answer": {
+    "cases": {
+      "C01": "B",
+      "C02": "N",
+      "C03": "H",
+      "C04": "H",
+      "C05": "V",
+      "C06": "V",
+      "C07": "N",
+      "C08": "B",
+      "C09": "H",
+      "C10": "N",
+      "C11": "V",
+      "C12": "B"
+    }
+  },
+  "evidence": [
+    "evidence.md",
+    "reference_witnesses.json",
+    "reconstruct.py",
+    "verify_reference.py",
+    "requirements.txt",
+    "htc2022_tb_full.mat",
+    "htc2022_tb_full_recon_fbp.mat",
+    "htc2022_tb_full_recon_fbp_seg.mat"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "task": "limited_angle_cavity_corridors",
+  "title": "Cavity corridor feasibility from limited-angle X-rays",
+  "category": "reconstruct + identify",
+  "grading": "automatic",
+  "difficulty": "Geometric inference from partial measured line integrals: reconstruct a hidden material field, label the twelve named components, then identify cost-constrained straight passages while excluding intervening cavities. One input-only tool-enabled GPT-6.2 Sol High pilot returned 12/12; this is an observation, not a success-rate estimate.",
+  "solution": "Decode two uint16 projection images with the supplied scale and geometry. Construct a sparse fan-beam operator from exact ray lengths within grid pixels and solve ridge least squares. Threshold inside the circular ROI, map the named ports to four-connected components, and scan consecutive occupied positions in every row and column to compute the minimum permitted gaps.",
+  "sources": "Measured plastic phantom and independent source-published dense FBP and binary reconstruction: Alexander Meaney, Fernando Silva de Moura, Samuli Siltanen (2022), Helsinki Tomography Challenge 2022 open tomographic dataset (HTC 2022), v1.1.1, University of Helsinki, https://doi.org/10.5281/zenodo.6984868. Work orders, task wording, grading and evidence scripts are original AI-assisted task materials. The acquisition is real, not AI-generated; the proposed corridors are virtual.",
+  "reuse_terms": "The upstream dataset and its derived measurements and reference values retain Creative Commons Attribution 4.0 International terms, https://creativecommons.org/licenses/by/4.0/. The contributor offers the original task-specific wording, work-order annotations, scripts and documentation under CC BY 4.0. Retain the upstream citation when redistributing the derived PNGs; credit and source filenames belong in external metadata, not in the evaluation clues.",
+  "privacy": "Only a machined plastic phantom and scanner data are represented. No people, biological tissue, private identifiers, audio, location tracks or private records. The two model PNGs contain 16-bit grayscale intensities with no ancillary chunks; their two JSON files contain geometry, port coordinates and work orders, not answers or source identifiers. References are separated.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/limited_angle_cavity_corridors/score.py",
+  "grading_files": [
+    "grading/limited_angle_cavity_corridors/score.py",
+    "grading/limited_angle_cavity_corridors/test_score.py"
+  ],
+  "cases": [
+    {
+      "case": "A01",
+      "inputs": [
+        "arc.png",
+        "tie.png",
+        "geometry.json",
+        "inspection.json"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "Real measured projections, two short arcs with sparse tie views"
+    }
+  ]
+}
