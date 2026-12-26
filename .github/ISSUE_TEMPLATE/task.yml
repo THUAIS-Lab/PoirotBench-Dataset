@@ -1,10 +1,11 @@
-name: Submit a complete task
-description: Attach a ZIP or link to a public download. Include your scoring script.
+name: Submit a ZIP without Git
+description: Attach a complete task or link a download. A maintainer can open the PR for you.
 title: "[Task] "
 body:
   - type: markdown
     attributes:
       value: |
+        Already using Git? [Submit a task by pull request](https://github.com/THUAIS-Lab/PoirotBench-Dataset/blob/main/CONTRIBUTING.md#submit-a-task-by-pull-request). This form is for contributors who prefer help opening a PR.
         If you already opened an idea issue, add the package and review details there instead of creating another issue.
         Everything here is public. Never attach personal data, consent records, private links or confidential material.
         Read [the contribution guide](https://github.com/THUAIS-Lab/PoirotBench-Dataset/blob/main/CONTRIBUTING.md).

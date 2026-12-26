@@ -8,7 +8,11 @@
 
 ## 贡献新任务
 
-点击[贡献任务](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new/choose)后，可以选择先讨论想法或直接提交完整任务。已有提案可在原 Issue 里补交材料。请按[任务包说明](contributing/README.md)准备可公开复用的输入、原始及英文题面、独立可核验的答案和证据，以及由出题人提供的任务专用评分脚本。同一任务的多道题可以共用脚本。请说明依赖和运行方式、如何给部分分、如何归一化到百分制，并附带可复算样例。需要人工判断时请同时提供评分表，脚本读取判定结果并计算得分。
+完整任务优先[提交 Pull Request](CONTRIBUTING.md#submit-a-task-by-pull-request)，可直接开 PR。只有想法时，先[开一个 Issue](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=idea.yml)，说明给什么线索、要推断什么、怎么解和怎样验证。暂时不用 Git 也可以[交 ZIP](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=task.yml)，由维护者协助开 PR。已有提案可在原 Issue 里补交材料。
+
+在 fork 的仓库根目录运行 `python3 contributing/check_task.py prepare-pr ../任务名.zip`，工具会把待审阅的文本和主评分脚本放到 `submissions/任务名/`。检查后提交这个目录，把完整任务包附在 PR 中或提供带版本的公开下载链接和 SHA-256。
+
+请按[任务包说明](contributing/README.md)准备可公开复用的输入、原始及英文题面、独立可核验的答案和证据，以及由出题人提供的任务专用评分脚本。同一任务的多道题可以共用脚本。请说明依赖和运行方式、如何给部分分、如何归一化到百分制，并附带可复算样例。需要人工判断时请同时提供评分表，脚本读取判定结果并计算得分。
 
 GitHub 讨论、附件和 PR 均公开。请先核实授权，检查输入和答案材料是否泄露个人信息。请勿上传未脱敏的文件、私人链接或签字授权书。详见[审核与署名规则](CONTRIBUTING.md)。
 

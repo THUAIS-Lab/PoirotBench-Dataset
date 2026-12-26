@@ -1,6 +1,6 @@
 # Task review
 
-Copy the following into the submission issue. Keep answers, private records and identifiers out of the public discussion.
+Copy the following into the submission PR or issue. Keep answers, private records and identifiers out of the public discussion.
 
 - Task ID, package version, SHA-256, related issue or PR
 - New task or additional cases for an existing task

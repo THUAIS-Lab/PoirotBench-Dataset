@@ -1,22 +1,31 @@
-## Change and related issue
+## Contribution
 
-What changes, and which issue or submission does this address? For documentation fixes, use only the relevant checks.
+<!-- For a documentation or code fix, describe the change and tests, then remove the task checklist. -->
+<!-- One task per PR. An idea issue is optional. All files and attachments are public. -->
 
-## For new tasks
+- Task ID, research question and case count
+- Task family, if known. New and mixed families are welcome.
+- Related issue, if any
 
-- Task ID, family, number of cases and new capability tested
-- Versioned public archive URL and SHA-256
-- Paths to the task description, prompt, independent reference, task-specific scoring script, worked examples and any review sheet
-- Reproduction steps and expected scores
+## Reproduction
 
-Do not paste answer values, unredacted evidence, consent records, tokens or private links here. Link the submission instead. Keep large media in the reviewed archive.
+- Review folder under `submissions/<task_id>/`
+- Full ZIP attachment or versioned public URL, version and SHA-256
+- Allowed clues, a plausible solution and how to verify it independently
+- Grading command, dependencies, expected full, zero and applicable partial scores, and conversion to 0–100
+- Sources, permission to redistribute and privacy checks
+
+Keep answer values in the designated files. Never post private links, identifying data or consent records.
+
+## Contributor checks
+
+- [ ] I checked permission to redistribute all inputs, references and code, including embedded tracks and metadata.
+- [ ] I tried the task with only the allowed clues and separately verified the reference.
+- [ ] I reproduced the example scores and checked the review files against the ZIP.
+- [ ] The published data, scores and media packs are unchanged.
 
 ## Maintainer review
 
-- [ ] Sources and terms allow public reuse and redistribution. A reviewer checked both inputs and references for privacy.
-- [ ] A clean download matches the declared checksum. The proposed ID is distinct and the files match the task layout.
-- [ ] A reviewer tested a case with only the allowed clues, checked it against independent evidence and ruled out answer leaks.
-- [ ] A reviewer reproduced correct, incorrect and applicable partial-credit examples, including weighting and normalization to 0–100.
-- [ ] The change targets the next release. The published manifest, results and scoring behavior remain reproducible.
-
-Record the outcome and any needed revisions on the linked issue. Acceptance requires human review.
+- [ ] Verify the download, digest, matching review files, novelty, privacy and reuse rights.
+- [ ] Try a blind case, verify the key independently and reproduce the scoring examples in isolation.
+- [ ] Record a decision and next release on this PR, linking the issue if applicable.

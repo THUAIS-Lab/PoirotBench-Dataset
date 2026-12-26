@@ -7,6 +7,7 @@ import math
 import re
 import stat
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -247,13 +248,40 @@ def report(path, t, digest, rows):
               "- [ ] Reproduce full, partial where applicable and zero credit. Verify weights and 0–100 normalization.",
               "- [ ] Confirm the integration PR preserves the previous release.", "",
               "Decision and rationale (request changes, accept for integration, or decline)", "",
-              "Issue, next release and PR", ""]
+              "Submission PR or issue, target release and integration PR", ""]
     with path.open("x", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print(f"Created a review sheet at {path}")
 
 
-def check(archive,expected,against,sheet=None):
+def prepare_pr(z, t, rows, digest):
+    """Copy the reviewable text from a validated submission, without running code."""
+    parent = Path("submissions")
+    need(not parent.is_symlink(), "Choose a checkout with a regular submissions directory")
+    parent.mkdir(exist_ok=True)
+    dest = parent / t
+    need(not dest.exists() and not dest.is_symlink(), f"{dest} exists. Compare revisions in a fresh folder.")
+    meta = decode(z.read("task.json").decode("utf-8-sig"))
+    files = {"task.json", rows[0]["rubric"], f"grading/{t}/examples.json", meta["grading_files"][0]}
+    for row in rows:
+        files.update(row[k] for k in ("prompt", "prompt_en", "ground_truth", "answer_text"))
+    # Only include text already checked by validate(). Clues, evidence and
+    # secondary dependencies stay in the complete ZIP, even if they are text.
+    with tempfile.TemporaryDirectory(dir=parent) as temp:
+        draft = Path(temp) / t
+        for name in sorted(files):
+            data = z.read(name)
+            need(b"\0" not in data, f"Expected text for review: {name}")
+            path = draft / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("xb") as f:
+                f.write(data)
+        (draft / "archive.sha256").write_text(digest + "\n", encoding="ascii")
+        draft.rename(dest)
+    print(f"Prepared {dest} for local review. Inspect the files before committing. Nothing was uploaded.")
+
+
+def check(archive,expected,against,sheet=None,pr=False):
     with archive.open("rb") as fh:
         actual=sha(fh)
         if expected:
@@ -267,6 +295,8 @@ def check(archive,expected,against,sheet=None):
                      and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG), "Unexpected ZIP entry")
             need("manifest.jsonl" in names,"Use a candidate ZIP made by this kit")
             t, _, rows = validate(names,z.open,against)
+            if pr:
+                prepare_pr(z, t, rows, actual)
     print(f"Structure OK: {t}, {len(rows)} case(s). Archive: {archive.name}\nSHA-256: {actual}")
     print("Human review still needed for permissions, privacy, leakage, ground truth and scores.")
     if sheet:
@@ -278,6 +308,8 @@ def main():
     sub = cli.add_subparsers(dest="cmd",required=True)
     sub.add_parser("new").add_argument("task")
     sub.add_parser("pack").add_argument("folder",type=Path)
+    draft = sub.add_parser("prepare-pr",help="Write review files under submissions/ locally")
+    draft.add_argument("archive",type=Path)
     review = sub.add_parser("check")
     review.add_argument("archive",type=Path)
     review.add_argument("--sha256")
@@ -288,6 +320,8 @@ def main():
         new(args.task)
     elif args.cmd=="pack":
         pack(args.folder)
+    elif args.cmd=="prepare-pr":
+        check(args.archive,None,None,pr=True)
     else:
         check(args.archive,args.sha256,args.against,args.report)
 

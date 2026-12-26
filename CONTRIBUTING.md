@@ -1,12 +1,12 @@
 # Contribute to PoirotBench
 
-We welcome difficult tasks that a person can solve from indirect evidence and another person can verify independently. [Contribute a task](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new/choose) to start a discussion or submit a complete package.
+What can an agent infer from the clues alone? How would you check the answer independently? We welcome hard, solvable tasks from any field.
 
 | What you have | Where to start |
 | --- | --- |
-| A research question | Choose **Propose an idea**. Explain the clue, why the task is hard, a plausible solution and the independent check. No recordings or model runs are required. |
-| A reusable task | [Prepare the package](contributing/README.md) and choose **Submit a complete task**. No prior proposal or Git experience is required. |
-| An implementation | Link your submission in a pull request. Keep large files in the versioned package. Include the small text files, scoring script, any review sheet, examples and tests for review. |
+| A complete task | **[Submit a task by pull request](#submit-a-task-by-pull-request)**. You can go straight to a PR. |
+| A research question | **[Propose an idea](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=idea.yml)**. Describe the clue, the target, a plausible solution and the independent check. No files or model runs needed. |
+| A package, but no Git workflow | **[Send a ZIP](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=task.yml)**. A maintainer can open the PR for you. If you have an idea issue, add the package there. |
 
 **Task families are open.** The first release groups tasks into reconstruction, identification and estimation. You can combine families, propose a new one or leave the choice to reviewers. Tell us what your task tests and how to verify the answer.
 
@@ -21,23 +21,47 @@ We welcome difficult tasks that a person can solve from indirect evidence and an
 
 A model failure can be useful evidence of difficulty. A submission does not need a run on each of our four configurations.
 
-## Submit and revise
+## Submit a task by pull request
 
-Use one issue per task. If you proposed the idea earlier, add a comment to that issue. Attach a versioned ZIP (up to [25 MB](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files)) or link a version a reviewer can download without signing in. Include its SHA-256, case count, reproduction steps and expected checks. Put the answer values in the package, outside the solver folder. The answer files in a public package are themselves public.
+Use one PR per task. Include all its cases together. If you have an idea issue, link it in the PR. No prior issue is required.
 
-For revisions, keep the same issue, publish a new archive version and give the new digest with a short change summary. A fixed version lets the reviewer repeat the check on exactly the files under discussion.
+1. [Fork the dataset](https://github.com/THUAIS-Lab/PoirotBench-Dataset/fork), clone your fork and create a branch. Prepare the **full task folder** with the [task kit](contributing/README.md) outside the clone. The example below assumes the folder is named `shadow_speed` and sits next to the clone.
+2. From the root of your clone, run the commands below. If you already have a ZIP from the kit, skip the pack command and point `prepare-pr` to that ZIP.
+
+```sh
+git switch -c task/shadow-speed
+python3 contributing/check_task.py pack ../shadow_speed
+python3 contributing/check_task.py prepare-pr ../shadow_speed.zip
+```
+
+3. Inspect `submissions/shadow_speed/`. The command copies the task description, prompts, text and JSON keys, main scoring script, worked examples and archive digest for review. Inputs, evidence and any additional dependencies stay in the complete ZIP. Check every file for private information and permission to publish. Keep the released manifest, scores and archives untouched.
+
+```sh
+git add -- submissions/shadow_speed/
+git diff --cached
+git commit -m "Propose the shadow_speed task"
+git push -u origin task/shadow-speed
+```
+
+4. [Compare across forks](https://github.com/THUAIS-Lab/PoirotBench-Dataset/compare). Choose your fork and branch as the head and `THUAIS-Lab/PoirotBench-Dataset` → `main` as the base. Open a pull request and fill in the [template](.github/pull_request_template.md). Include the complete ZIP, its version and SHA-256, reproduction steps and expected scores. A reviewer must be able to obtain everything in the package.
+
+### Sharing the package and revising it
+
+Attach a ZIP of up to [25 MB](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files) to the PR or [ZIP issue](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=task.yml). For larger packages, link a versioned public download that works while signed out. Keep answers in the designated files, separate from the solver inputs. All public submission files, including answer keys, are visible to others.
+
+For changes, update the same PR or issue with the new version, digest and a short summary. The helper never overwrites an existing review folder. For a revised PR, generate the new review files in a fresh working directory, compare them with the previous set, and commit the changes to the same branch.
 
 ## How we review
 
 - **Scope and rights.** Decide whether this is a new task or an extension. Check the sources, reuse terms and privacy of both the solver and reference material. Request changes if the evidence is insufficient.
 - **Reproduction.** Use our trusted [checker](contributing/check_task.py) on the archive. Try a case with only the allowed clues. Check the reference separately and look for leaks in metadata, filenames or alternate tracks. Reproduce full, zero and applicable partial credit. When judgment is needed, compare independent readings of the same worksheet.
-- **Decision.** Record the version, digest, evidence reviewed, score checks and outstanding questions in the issue. An accepted candidate proceeds to a pull request for the next release. An issue alone does not change the benchmark. The maintainers can prepare the pull request for contributors who submit a package.
+- **Decision.** Record the version, digest, evidence reviewed, scores and outstanding questions on the submission PR or issue. Check that the review files match the archive. For ZIP submissions, a maintainer can prepare the PR. Accepted tasks enter the next release through a separate integration step.
 
 Contributors with **two or more distinct accepted tasks** are eligible for authorship on the corresponding PoirotBench release. Multiple cases of one task count as one task.
 
 ## Maintainer checklist for integration
 
-Keep the v1.0 tag and its results intact. The v1.0 runner explicitly checks for 87 cases and 22 tasks. Review candidate files outside the published data tree.
+Keep the v1.0 tag and its results intact. The v1.0 runner explicitly checks for 87 cases and 22 tasks. Keep candidate files in `submissions/<task_id>/` until integration.
 
 1. Check the declared checksum and ID against the current release. Use the trusted copy of the checker from this repository.
 2. Inspect every directory. Review contributed code before running it in a clean, isolated environment. Never expose private files or credentials to a submitted program.
@@ -48,6 +72,6 @@ Keep the v1.0 tag and its results intact. The v1.0 runner explicitly checks for 
 python3 contributing/check_task.py check /path/to/task.zip --sha256 EXPECTED_DIGEST --against manifest.jsonl --report review.md
 ```
 
-The command creates a Markdown review sheet with one row per case. You can copy it into the issue after reviewing it. The checker does not open a network connection or publish comments.
+The command creates a Markdown review sheet with one row per case. You can copy it into the PR or issue after reviewing it. The checker does not open a network connection or publish comments.
 
 [Review record](contributing/REVIEW_TEMPLATE.md) · [Submission kit](contributing/README.md)
