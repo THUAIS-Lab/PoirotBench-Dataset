@@ -1,6 +1,6 @@
 # PoirotBench
 
-[Project website](https://poirotbench.com/) · [Media packs](#media-packs) · [Case index](cases.csv) · [Scoring](SCORING.md) · [Contribute](CONTRIBUTING.md) · [中文说明](README.zh-CN.md)
+[Project website](https://poirotbench.com/) · [Media packs](#media-packs) · [Case index](cases.csv) · [Scoring](SCORING.md) · [Citation](https://poirotbench.com/#citation) · [Contribute](CONTRIBUTING.md) · [中文说明](README.zh-CN.md)
 
 **What can a model reconstruct from traces of an event it did not witness?** A still image and roadside audio stand in for a traffic video. Torn fragments and the sound of paper ripping preserve clues to the order of events. PoirotBench measures how well models reconstruct hidden events, identify targets and estimate physical quantities from indirect evidence.
 
