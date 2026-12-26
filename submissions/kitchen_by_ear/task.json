@@ -1,0 +1,20 @@
+{
+  "task": "kitchen_by_ear",
+  "title": "Reconstruct a cooking session from sound",
+  "category": "reconstruct + identify",
+  "grading": "automatic",
+  "difficulty": "Single sounds are easy to name. The solver must link dozens of them: which of two sizzling pans each scrape belongs to, when the cook left a pan and what was done before coming back. The same spatula makes the same sound in both pans, and a loud fan hides quiet actions in one case.",
+  "solution": "Plot the sound as a spectrogram and mark bursts, scraping, water and sizzle. The microphones are on the cook's head, so the sizzle rises when the cook leans over a pan and the left-right balance shifts between pans. Taps of the spatula on the rim also ring differently on each pan. Use the order of events to decide which pan came first, then name the jobs in each gap and pick the recipe that fits all of them.",
+  "sources": "HD-EPIC (Perrett et al., CVPR 2025), doi.org/10.5523/bris.3cqb5b81wk2dc2379fx1mrxh47. Clips from videos P02-20240210-113925, P03-20240217-192543 and P02-20240209-184316, one frame from each, and the action, sound and recipe annotations. The questions, job list, recipe descriptions and scoring script are original to this task.",
+  "reuse_terms": "Inputs, keys and evidence are adapted from HD-EPIC under CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0): attribution required, non-commercial use only. The scoring script and task text are offered under the same terms.",
+  "privacy": "The HD-EPIC participants consented to public release, reviewed their footage and are anonymous. HD-EPIC marks no human voice in the three clips and a speech detector found none, also at 8 times the volume. The photos show no people. A notice board, calendar and shelf items were blacked out in two photos. Metadata was removed.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/kitchen_by_ear/score.py",
+  "grading_files": ["grading/kitchen_by_ear/score.py"],
+  "cases": [
+    {"case": "K01", "inputs": ["audio.m4a", "kitchen.jpg"], "weight": 1, "prompt_language": "en", "condition": "two pans, 430 s"},
+    {"case": "K02", "inputs": ["audio.m4a", "kitchen.jpg"], "weight": 1, "prompt_language": "en", "condition": "one pan under a fan, 522 s"},
+    {"case": "K03", "inputs": ["audio.m4a", "kitchen.jpg"], "weight": 1, "prompt_language": "en", "condition": "two pans at once, 523 s"}
+  ]
+}

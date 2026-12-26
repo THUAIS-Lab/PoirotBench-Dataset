@@ -1,0 +1,29 @@
+Case K02. Times are seconds from the start of the recording.
+
+Timeline
+     6.0 to   61.0  (0:06 to 1:01)  cut          Cutting food on a chopping board with a kitchen knife (not bread)
+    95.8 to  106.4  (1:35 to 1:46)  hob_beeps    Pressing the beeping touch controls of a hob
+   125.4 to  128.6  (2:05 to 2:08)  tap          Running the kitchen tap
+   152.4 to  156.7  (2:32 to 2:36)  tip_in       Tipping chopped raw food into hot fat in a pan
+   178.8 to  188.9  (2:58 to 3:08)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+   205.6 to  220.9  (3:25 to 3:40)  pepper       Turning a pepper mill
+   222.5 to  251.5  (3:42 to 4:11)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+   257.6 to  261.0  (4:17 to 4:21)  tap          Running the kitchen tap
+   301.6 to  343.1  (5:01 to 5:43)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+   346.1 to  377.7  (5:46 to 6:17)  tap          Running the kitchen tap
+   387.7 to  423.9  (6:27 to 7:03)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+   432.7 to  466.1  (7:12 to 7:46)  cut          Cutting food on a chopping board with a kitchen knife (not bread)
+   480.6 to  519.0  (8:00 to 8:39)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+
+First pan (pan_1): 5 separate stretches
+  Away from 188.9 to 222.5: pepper
+  Away from 251.5 to 301.6: tap
+  Away from 343.1 to 387.7: tap
+  Away from 423.9 to 480.6: cut
+
+Optional, neither rewarded nor penalized
+   486.6 to  488.0  hob_beeps: heat changed with a button, no beep annotated
+
+Recipe: D. Fried aubergine and mushroom pizza toppings. Cube an aubergine and fry it in oil until soft, seasoning it in the pan. Wash and slice mushrooms and fry them afterwards.
+
+To verify, compare each stretch with the rows in reference.csv. See evidence.md for the method.
