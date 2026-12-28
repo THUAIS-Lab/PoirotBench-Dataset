@@ -15,6 +15,6 @@
   "cases": [
     {"case": "K01", "inputs": ["audio.m4a", "kitchen.jpg"], "weight": 1, "prompt_language": "en", "condition": "two pans, 430 s"},
     {"case": "K02", "inputs": ["audio.m4a", "kitchen.jpg"], "weight": 1, "prompt_language": "en", "condition": "one pan under a fan, 522 s"},
-    {"case": "K03", "inputs": ["audio.m4a", "kitchen.jpg"], "weight": 1, "prompt_language": "en", "condition": "two pans at once, 523 s"}
+    {"case": "K03", "inputs": ["audio.m4a", "kitchen.jpg"], "weight": 1, "prompt_language": "en", "condition": "one pan, then two at once, 485 s"}
   ]
 }

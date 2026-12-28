@@ -1,6 +1,6 @@
 You have a sound recording and one photo from a home kitchen. There is no video.
 
-- audio.m4a: 523 seconds of continuous stereo sound. The microphones sit on glasses worn by the cook, so they move with the cook's head. The recording starts and ends partway through the cooking.
+- audio.m4a: 485 seconds of continuous stereo sound. The microphones sit on glasses worn by the cook, so they move with the cook's head. The recording starts and ends partway through the cooking.
 - kitchen.jpg: the same kitchen as the cook walked in, before any cooking.
 
 Work out what the cook did. Use only these two files. You may use any local tools, for example to plot or measure the sound. Do not search the internet or look for the original recording.
@@ -36,7 +36,7 @@ Answer three questions.
 A. Aubergine and mushroom pasta. Cube an aubergine and slice mushrooms, then fry both together in one pan. Boil pasta in a second pan, drain it and mix everything.
 B. Bacon and scrambled egg baguette. Fry bacon in a pan. Beat eggs with milk and pepper and scramble them in another pan. Split and butter a baguette, then fill it.
 C. Baguette French toast. Slice a baguette. Beat eggs with milk and soak the slices. Fry them in two batches in one pan, spread with butter and serve with syrup.
-D. Fried aubergine and mushroom pizza toppings. Cube an aubergine and fry it in oil until soft, seasoning it in the pan. Wash and slice mushrooms and fry them afterwards.
+D. Fried aubergine and mushroom pizza toppings. Cube an aubergine and fry it in oil until soft, seasoning it in the pan. Wash and slice mushrooms and fry them in the same pan once the aubergine is out.
 E. Fried potatoes with tomatoes and mushrooms. Soften onion and garlic in a pan with tomatoes and mushrooms. Fry chunks of potato in another pan. Season each pan.
 F. Egg mayonnaise baguette. Boil eggs in a saucepan, cool them under the tap, crack and peel them. Mash with mayonnaise and pepper. Split, butter and fill a baguette.
 G. Mushroom omelette. Wash and slice mushrooms and fry them in a pan. Beat eggs with pepper, pour them over the mushrooms and fold. Serve with buttered bread.

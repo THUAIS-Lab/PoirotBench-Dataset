@@ -24,6 +24,6 @@ First pan (pan_1): 5 separate stretches
 Optional, neither rewarded nor penalized
    486.6 to  488.0  hob_beeps: heat changed with a button, no beep annotated
 
-Recipe: D. Fried aubergine and mushroom pizza toppings. Cube an aubergine and fry it in oil until soft, seasoning it in the pan. Wash and slice mushrooms and fry them afterwards.
+Recipe: D. Fried aubergine and mushroom pizza toppings. Cube an aubergine and fry it in oil until soft, seasoning it in the pan. Wash and slice mushrooms and fry them in the same pan once the aubergine is out.
 
 To verify, compare each stretch with the rows in reference.csv. See evidence.md for the method.

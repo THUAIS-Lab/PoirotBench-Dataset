@@ -16,7 +16,7 @@ A single chop or splash is easy to name. The difficulty is in linking sounds: a 
 | --- | --- | ---: |
 | K01 | Two pans, with eggs, bread and butter prepared in between | 1 |
 | K02 | One pan tended five times under a loud extractor fan | 1 |
-| K03 | One spatula moves between two sizzling pans, 16 visits in all | 1 |
+| K03 | One pan at first, then one spatula moves between two sizzling pans, 11 visits in all | 1 |
 
 The job list and the recipe list are the same in every case, so they do not hint at the answer.
 
@@ -52,7 +52,7 @@ The script does all the scoring. Each case is worth 100 points and the task scor
 
 **Edge cases.** Malformed rows and unknown jobs count as wrong predictions. Missing parts earn zero. A timeout, refusal or unreadable answer earns zero for the case.
 
-**Swapped pans.** A solver may separate the two pans in K03 but take each for the other. That is a wrong answer and loses most of the timeline and break points. The prompt defines the first pan as the one that had food in it first, and the recording settles which that is.
+**Swapped pans.** A solver may separate the two pans in K03 but take each for the other. That is a wrong answer and loses most of the timeline and break points. The prompt defines the first pan as the one that had food in it first, and the recording settles which that is: only one pan is in use for the first three minutes, then the igniter clicks for the second.
 
 ## Run the scorer
 
@@ -75,12 +75,16 @@ Each cell lists separate attempts, scored out of 100. Solvers had Python and ffm
 
 | Solver | K01 | K02 | K03 | Mean |
 | --- | --- | --- | --- | ---: |
-| Claude Opus 5.6 | 68, 45 | 74, 81 | 25, 89 | 64 |
-| Claude Opus 5.6, prompt only | 19, 17 | 0, 4 | 7, 9 | 9 |
+| Claude Opus 5.6 | 82, 52 | 76, 72 | 75, 77, 84, 83 | 74 |
+| Claude Opus 5.6, prompt only | 20, 0 | 4, 6 | 2, 5 | 6 |
 
-The prompt-only row had no recording and no photo. It shows how little the text gives away. The Claude runs used the same sound and prompts but earlier versions of the K02 and K03 photos.
+The prompt-only row had no recording and no photo. It shows how little the text gives away.
 
-One K03 attempt timed most visits to the pans within about 2 s and still scored 25, because it took each pan for the other. Another scored 89, so the case can be solved from the recording.
+K03 was replaced in version 2. In version 1 the recording gave little evidence of which pan came first, and four of six attempts took each pan for the other. Scores ranged from 9 to 89. In version 2, no attempt swapped the pans.
+
+A first round on the new K03 scored 74, 66, 72 and 65. All four chose recipe D, which did not say that the mushrooms go into the same pan. The source video shows that they do, so D now says it. All three cases were then run again, and the table shows those runs.
+
+No K03 attempt found either `tip_in`. Both are quiet.
 
 ## Source and changes
 
