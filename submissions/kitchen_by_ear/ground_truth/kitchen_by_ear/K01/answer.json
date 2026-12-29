@@ -122,6 +122,12 @@
  },
  "evidence": [
   "evidence.md",
-  "reference.csv"
+  "reference.csv",
+  "trials.md",
+  "trial_prompt.txt",
+  "trial_opus_1.txt",
+  "trial_opus_2.txt",
+  "trial_prompt_only_1.txt",
+  "trial_prompt_only_2.txt"
  ]
 }

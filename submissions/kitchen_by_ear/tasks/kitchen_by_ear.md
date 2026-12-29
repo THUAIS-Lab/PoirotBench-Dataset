@@ -48,7 +48,11 @@ The script does all the scoring. Each case is worth 100 points and the task scor
 
 **Breaks.** Credit for a break is its time credit, worked out in the same way, times the agreement between the two job lists. Agreement is F1 on the longest common subsequence, so order counts. Two empty lists agree fully.
 
-**Optional stretches.** Some actions show on video but have no clear sound label. The key lists them as `optional`. A prediction that matches one is ignored.
+**Optional stretches.** Some actions show on video but have no clear sound label. The key lists them as `optional`. Reporting one costs nothing, in the timeline or in the breaks:
+
+- On its own, it is ignored.
+- Joined to a required stretch of the same job less than 9 s away, the joined times are accepted as well as the plain ones.
+- In the job list of a break, it may be included or left out.
 
 **Edge cases.** Malformed rows and unknown jobs count as wrong predictions. Missing parts earn zero. A timeout, refusal or unreadable answer earns zero for the case.
 
@@ -71,18 +75,20 @@ Start and end times come from human annotators and are usually good to about a s
 
 ## Trial runs
 
-Each cell lists separate attempts, scored out of 100. Solvers had Python and ffmpeg in a container with no internet.
+Each cell lists separate attempts, scored out of 100. None timed out or failed to answer.
 
 | Solver | K01 | K02 | K03 | Mean |
 | --- | --- | --- | --- | ---: |
-| Claude Opus 5.6 | 82, 52 | 76, 72 | 75, 77, 84, 83 | 74 |
+| Claude Opus 5.6 | 82, 52 | 76, 72 | 75, 77, 85, 84 | 74 |
 | Claude Opus 5.6, prompt only | 20, 0 | 4, 6 | 2, 5 | 6 |
 
-The prompt-only row had no recording and no photo. It shows how little the text gives away.
+**Setup.** Claude Code 2.1.358 (`claude -p`), model `claude-opus-5-6`, 28 December 2026. No effort level was set, so the default applied. Each run had a new session and a container with Python, ffmpeg and no internet. It saw only the files of its case and got no help. The prompt-only runs had no recording, no photo and no tools.
 
-K03 was replaced in version 2. In version 1 the recording gave little evidence of which pan came first, and four of six attempts took each pan for the other. Scores ranged from 9 to 89. In version 2, no attempt swapped the pans.
+**Raw answers.** The prompt as sent and every raw final answer are in `ground_truth/kitchen_by_ear/<case>/`, listed in `trials.md`.
 
-A first round on the new K03 scored 74, 66, 72 and 65. All four chose recipe D, which did not say that the mushrooms go into the same pan. The source video shows that they do, so D now says it. All three cases were then run again, and the table shows those runs.
+**These runs used the version 2 files.** Version 3 has the same sound without the hidden lead-in, and the prompt no longer says "raw" in the `tip_in` job. The solvers were not run again. The version 2 answers were scored with the version 3 script, which moved four K03 scores up by 0.2 to 1.2 points and changed no other.
+
+**Earlier versions.** In version 1, the K03 recording gave little evidence of which pan came first, and four of six attempts took each pan for the other. Scores ranged from 9 to 89. Version 2 replaced it, and no attempt since has swapped the pans. A first round on the new K03 scored 74, 66, 72 and 65 with the version 2 script. All four chose recipe D, which did not say that the mushrooms go into the same pan. The source video shows that they do, so D now says it.
 
 No K03 attempt found either `tip_in`. Both are quiet.
 
@@ -92,4 +98,4 @@ Perrett et al., *HD-EPIC: A Highly-Detailed Egocentric Video Dataset*, CVPR 2025
 
 Licence: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The inputs and keys are for non-commercial use.
 
-Changes made: the sound was cut to a shorter clip without re-encoding, and the video and metadata were removed. One frame was saved as a photo. Household items at the edge of two photos were blacked out. The action, sound and recipe annotations were filtered, joined and relabelled to form the key.
+Changes made: the sound was cut to a shorter clip at packet boundaries, without re-encoding, and the video and metadata were removed. One frame was saved as a photo. Household items at the edge of two photos were blacked out. The action, sound and recipe annotations were filtered, joined and relabelled to form the key.

@@ -6,6 +6,7 @@ python3 -B grading/kitchen_by_ear/score.py entries.jsonl   score new answers, on
 import json
 import math
 import sys
+from itertools import combinations
 from pathlib import Path
 
 CASES = ("K01", "K02", "K03")
@@ -54,6 +55,10 @@ def pair(p, r):
     return (s + near(p[1], r[1])) / 2 if s else 0.0
 
 
+def best(p, options):
+    return max(pair(p, r) for r in options)
+
+
 def align(p, r, credit):
     """Best total credit of an order-preserving one-to-one matching."""
     t = [[0.0] * (len(r) + 1) for _ in range(len(p) + 1)]
@@ -67,16 +72,23 @@ def f1(hit, n, m):
     return 2 * hit / (n + m) if n + m else 1.0
 
 
+def spans_of(r, optional):
+    """The reference stretch, and the same stretch joined to an optional one of the same job less than 9 s away."""
+    ends = [r[1]] + [o[1] for o in optional if 0 <= o[0] - r[1] < GAP]
+    starts = [r[0]] + [o[0] for o in optional if 0 <= r[0] - o[1] < GAP]
+    return [(s, e) for s in starts for e in ends]
+
+
 def timeline(rows, key):
     pred, bad = stretches(rows)
     ref, _ = stretches(key["timeline"])
     hit, n = 0.0, bad
     for job, spans in pred.items():
-        want = ref.get(job, [])
-        hit += align(spans, want, pair)
+        maybe = [o[1:3] for o in key.get("optional", []) if o[0] == job]
+        want = [spans_of(r, maybe) for r in ref.get(job, [])]
+        hit += align(spans, want, best)
         # A stretch seen on video but not annotated as audible is neither rewarded nor penalized.
-        maybe = [o for o in key.get("optional", []) if o[0] == job]
-        n += sum(1 for p in spans if any(pair(p, r) for r in want) or not any(near(p[0], o[1]) for o in maybe))
+        n += sum(1 for p in spans if any(best(p, r) for r in want) or not any(near(p[0], o[0]) for o in maybe))
     return f1(hit, n, sum(map(len, ref.values()))) if hit else 0.0
 
 
@@ -89,15 +101,34 @@ def breaks(rows):
     return sorted(good, key=lambda r: (r[0], r[1])), len(rows) - len(good)
 
 
-def break_credit(p, r):
-    """Timing credit times agreement of the two ordered job lists."""
-    same = align(p[2], r[2], lambda x, y: float(isinstance(x, str) and x == y))
-    return pair(p, r) * f1(same, len(p[2]), len(r[2]))
+def same_jobs(p, r, optional):
+    """Agreement of two ordered job lists. Each optional job may be listed or left out at no cost."""
+    p = [x if isinstance(x, str) else None for x in p]
+    spare = [i for i, x in enumerate(p) if x in optional][:12]
+    top = 0.0
+    for n in range(min(len(spare), len(optional)) + 1):
+        for drop in combinations(spare, n):
+            if all(sum(p[i] == job for i in drop) <= optional.count(job) for job in set(optional)):
+                q = [x for i, x in enumerate(p) if i not in drop]
+                top = max(top, f1(align(q, r, lambda x, y: float(x == y)), len(q), len(r)))
+    return top
 
 
 def pan(rows, key):
+    """F1 over breaks. Credit for one break is its timing credit times the agreement of the job lists."""
     got, bad = breaks(rows)
-    return f1(align(got, key["breaks"], break_credit), len(got) + bad, len(key["breaks"]))
+    optional = key.get("optional", [])
+    first = [o[1:3] for o in optional if o[0] == "pan_1"]
+
+    def credit(p, r):
+        # Tending the first pan briefly, just after a break starts or before it ends, may be reported or not.
+        starts = [r[0]] + [o[1] for o in first if 0 <= o[0] - r[0] < GAP]
+        ends = [r[1]] + [o[0] for o in first if 0 <= r[1] - o[1] < GAP]
+        time = best(p, [(s, e) for s in starts for e in ends])
+        inside = [o[0] for o in optional if o[0] != "pan_1" and r[0] <= o[1] <= r[1]]
+        return time * same_jobs(p[2], r[2], inside) if time else 0.0
+
+    return f1(align(got, key["breaks"], credit), len(got) + bad, len(key["breaks"]))
 
 
 def score(ans, key):

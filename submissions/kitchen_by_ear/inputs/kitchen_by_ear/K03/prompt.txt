@@ -23,7 +23,7 @@ Jobs to look for. Some of them never happen in this recording. The cook also doe
 - pound: Pounding with a pestle in a mortar
 - spread: Scraping up butter and spreading it
 - tap: Running the kitchen tap
-- tip_in: Tipping chopped raw food into hot fat in a pan
+- tip_in: Tipping chopped food into hot fat in a pan
 
 Answer three questions.
 
