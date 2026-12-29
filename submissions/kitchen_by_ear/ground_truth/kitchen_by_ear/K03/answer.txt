@@ -1,0 +1,40 @@
+Case K03. Times are seconds from the start of the recording.
+
+Timeline
+     3.7 to   31.4  (0:03 to 0:31)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+    37.2 to   48.5  (0:37 to 0:48)  pepper       Turning a pepper mill
+    51.8 to   59.4  (0:51 to 0:59)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+    64.4 to   69.9  (1:04 to 1:09)  tip_in       Tipping chopped food into hot fat in a pan
+    83.3 to  140.0  (1:23 to 2:20)  cut          Cutting food on a chopping board with a kitchen knife (not bread)
+   154.4 to  173.6  (2:34 to 2:53)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+   181.2 to  182.7  (3:01 to 3:02)  light_gas    Clicking the igniter to light a gas burner
+   199.5 to  218.2  (3:19 to 3:38)  tap          Running the kitchen tap
+   236.8 to  242.0  (3:56 to 4:02)  tip_in       Tipping chopped food into hot fat in a pan
+   246.6 to  279.7  (4:06 to 4:39)  cut          Cutting food on a chopping board with a kitchen knife (not bread)
+   283.1 to  285.7  (4:43 to 4:45)  pan_2        Stirring or turning food in the second pan (the pan that got food later)
+   286.4 to  290.4  (4:46 to 4:50)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+   300.3 to  309.3  (5:00 to 5:09)  tap          Running the kitchen tap
+   319.5 to  323.5  (5:19 to 5:23)  pan_2        Stirring or turning food in the second pan (the pan that got food later)
+   336.7 to  343.9  (5:36 to 5:43)  pepper       Turning a pepper mill
+   347.2 to  355.3  (5:47 to 5:55)  pan_2        Stirring or turning food in the second pan (the pan that got food later)
+   391.1 to  421.9  (6:31 to 7:01)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+   422.7 to  442.9  (7:02 to 7:22)  pan_2        Stirring or turning food in the second pan (the pan that got food later)
+   445.0 to  463.7  (7:25 to 7:43)  pan_1        Stirring or turning food in the first pan (the pan that had food in it first, perhaps before the recording starts)
+   463.8 to  473.1  (7:43 to 7:53)  pan_2        Stirring or turning food in the second pan (the pan that got food later)
+
+First pan (pan_1): 6 separate stretches
+  Away from 31.4 to 51.8: pepper
+  Away from 59.4 to 154.4: tip_in, cut
+  Away from 173.6 to 286.4: light_gas, tap, tip_in, cut, pan_2
+  Away from 290.4 to 391.1: tap, pan_2, pepper, pan_2
+  Away from 421.9 to 445.0: pan_2
+
+Optional, neither rewarded nor penalized
+   372.5 to  376.1  cut: two mushroom stems sliced, no sound annotated
+   376.9 to  381.6  tip_in: mushrooms pushed into the first pan, no sound annotated
+   236.8 to  242.8  pan_2: potatoes spread out as they go in
+   295.1 to  297.1  pan_1: first pan tasted
+
+Recipe: E. Fried potatoes with tomatoes and mushrooms. Soften onion and garlic in a pan with tomatoes and mushrooms. Fry chunks of potato in another pan. Season each pan.
+
+To verify, compare each stretch with the rows in reference.csv. See evidence.md for the method.
