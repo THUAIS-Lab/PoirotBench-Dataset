@@ -1,0 +1,55 @@
+{
+  "task": "solar_xray_flare",
+  "title": "Cross-spacecraft solar X-ray flare reconstruction from uncorrected GOES-18 flux",
+  "category": "reconstruct + estimate",
+  "grading": "automatic",
+  "difficulty": "Geostationary X-ray sensors suffer magnetospheric electron contamination and quiet-Sun baseline drift; distinguishing true solar flare peaks and excess fluence from particle spikes requires exploiting coherent two-band X-ray hardness ratios.",
+  "solution": "Jointly inspect the 0.05-0.4 nm and 0.1-0.8 nm channels to separate coherent solar flare rises from non-solar electron contamination, estimate the 15th-percentile quiet baseline, and integrate excess flux over time.",
+  "sources": "NOAA Space Weather Prediction Center (SWPC) GOES-18 primary and GOES-19 secondary 7-day XRS archives.",
+  "reuse_terms": "U.S. Government public domain data (NOAA SWPC); unrestricted public redistribution.",
+  "privacy": "Unmanned space-weather spacecraft X-ray telemetry with calendar timestamps stripped from solver inputs; zero personal data.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/solar_xray_flare/score.py",
+  "grading_files": [
+    "grading/solar_xray_flare/score.py"
+  ],
+  "cases": [
+    {
+      "case": "S01",
+      "inputs": [
+        "xray_primary_obs.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "1440-min GOES-18 uncorrected XRS trace verified by GOES-19 (window 1)"
+    },
+    {
+      "case": "S02",
+      "inputs": [
+        "xray_primary_obs.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "1440-min GOES-18 uncorrected XRS trace verified by GOES-19 (window 2)"
+    },
+    {
+      "case": "S03",
+      "inputs": [
+        "xray_primary_obs.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "1440-min GOES-18 uncorrected XRS trace verified by GOES-19 (window 3)"
+    },
+    {
+      "case": "S04",
+      "inputs": [
+        "xray_primary_obs.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "1440-min GOES-18 uncorrected XRS trace verified by GOES-19 (window 4)"
+    }
+  ]
+}

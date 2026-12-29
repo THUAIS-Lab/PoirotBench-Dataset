@@ -1,0 +1,6 @@
+Case solar_xray_flare/S03 (GOES-19 independent verification)
+peak_minute: 393
+peak_flux_log10: -6.234
+flare_letter: B
+background_flux_log10: -6.699
+excess_fluence_jm2: 0.007554

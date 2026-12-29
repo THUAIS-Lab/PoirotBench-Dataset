@@ -1,0 +1,38 @@
+[
+  {
+    "id": "solar_xray_flare/S01",
+    "answer": {
+      "peak_minute": 653,
+      "peak_flux_log10": -6.351,
+      "flare_letter": "B",
+      "background_flux_log10": -6.813,
+      "excess_fluence_jm2": 0.004227
+    },
+    "points": 100,
+    "why": "Exact match to GOES-19 independent satellite reference"
+  },
+  {
+    "id": "solar_xray_flare/S01",
+    "answer": {
+      "peak_minute": 653,
+      "peak_flux_log10": -6.261,
+      "flare_letter": "B",
+      "background_flux_log10": -6.813,
+      "excess_fluence_jm2": 0.0
+    },
+    "points": 67,
+    "why": "Correct timing/class/bg, partial peak flux, missed fluence"
+  },
+  {
+    "id": "solar_xray_flare/S01",
+    "answer": {
+      "peak_minute": 1153,
+      "peak_flux_log10": -3.0,
+      "flare_letter": "X",
+      "background_flux_log10": -9.0,
+      "excess_fluence_jm2": 99.0
+    },
+    "points": 0,
+    "why": "Uninformed constant guess"
+  }
+]

@@ -1,0 +1,11 @@
+You are given 1440 consecutive 1-minute raw uncorrected solar X-ray sensor observations (`xray_primary_obs.csv`, columns `minute_idx`, `obs_short_0p05_0p4nm_wm2`, `obs_long_0p1_0p8nm_wm2`) from a geostationary spacecraft subject to magnetospheric electron contamination.
+
+From these raw uncorrected traces alone, recover five calibrated solar X-ray metrics confirmed by an independent second geostationary spacecraft in the 0.1-0.8 nm band:
+1. `peak_minute` (int): `minute_idx` of peak calibrated 0.1-0.8 nm solar X-ray flux.
+2. `peak_flux_log10` (float): `log10(peak_flux_W_m2)` in the 0.1-0.8 nm band.
+3. `flare_letter` (string): NOAA GOES flare class letter (`A`, `B`, `C`, `M`, or `X`) at peak.
+4. `background_flux_log10` (float): `log10` of the 15th-percentile quiet-Sun 0.1-0.8 nm background flux (W/m^2).
+5. `excess_fluence_jm2` (float): time-integrated 0.1-0.8 nm flux above the 15th-percentile background over the full window (`sum(max(flux - bg, 0) * 60)` in J/m^2).
+
+Allowed tools: local Python/numerical scripts only; no web search or external lookups.
+Return a single JSON object with those five exact keys.

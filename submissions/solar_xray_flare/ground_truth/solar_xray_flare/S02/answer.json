@@ -1,0 +1,14 @@
+{
+  "id": "solar_xray_flare/S02",
+  "answer": {
+    "peak_minute": 1238,
+    "peak_flux_log10": -5.828,
+    "flare_letter": "C",
+    "background_flux_log10": -6.741,
+    "excess_fluence_jm2": 0.005158
+  },
+  "evidence": [
+    "reference_goes19_secondary.csv",
+    "evidence.md"
+  ]
+}
