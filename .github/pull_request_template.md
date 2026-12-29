@@ -2,10 +2,21 @@
 
 <!-- For a documentation or code fix, describe the change and tests, then remove the task checklist. -->
 <!-- One task per PR. An idea issue is optional. All files and attachments are public. -->
+<!-- First task here? Open one PR and wait for our first reply before sending more. -->
+<!-- Drafted by a coding agent? Open this as a draft and leave the contributor checks unticked until you have verified them yourself. -->
 
 - Task ID, research question and case count
 - Task family, if known. New and mixed families are welcome.
 - Related issue, if any
+- AI tools and models used for the task, the package or this description, and what you verified yourself
+
+## In your own words
+
+<!-- Write these three answers yourself, without an AI assistant. A few sentences each is enough. Chinese or English is fine. -->
+
+- What is hidden from the solver
+- Which clues point to it, and why they are enough
+- What the most direct script scores, such as reading off a maximum, applying the textbook formula or averaging the inputs. If no such script makes sense, say why.
 
 ## Reproduction
 
@@ -33,6 +44,7 @@ Keep answer values in the designated files. Never post private links, identifyin
 - [ ] I checked permission to redistribute all inputs, references and code, including embedded tracks and metadata.
 - [ ] I tried the task with only the allowed clues and separately verified the reference.
 - [ ] I reproduced the example scores and checked the review files against the ZIP.
+- [ ] I wrote "In your own words" myself and have read every file in this PR.
 - [ ] The published data, scores and media packs are unchanged.
 
 ## Maintainer review

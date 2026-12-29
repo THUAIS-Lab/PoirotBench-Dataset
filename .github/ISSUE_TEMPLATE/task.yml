@@ -10,6 +10,7 @@ body:
         Everything here is public. Never attach personal data, consent records, private links or confidential material.
         Read [the contribution guide](https://github.com/THUAIS-Lab/PoirotBench-Dataset/blob/main/CONTRIBUTING.md).
         Keep answer values out of this issue. Put them in the package’s ground_truth folder.
+        First task here? Send one package and wait for our first reply before sending more.
   - type: dropdown
     id: category
     attributes:
@@ -36,6 +37,20 @@ body:
     attributes:
       label: Task ID, case count and research question
       description: State what is new, the allowed inputs, the target and a plausible solution using only those inputs. Link a related issue or PR if one exists.
+    validations:
+      required: true
+  - type: textarea
+    id: own_words
+    attributes:
+      label: In your own words
+      description: "Write this yourself, without an AI assistant, in Chinese or English. A few sentences each. What is hidden from the solver? Which clues point to it, and why are they enough? What does the most direct script score, such as reading off a maximum, applying the textbook formula or averaging the inputs? If no such script makes sense, say why."
+    validations:
+      required: true
+  - type: input
+    id: ai_use
+    attributes:
+      label: AI tools used
+      description: Name the tools and models used for the task, the package or this form, and what you verified yourself. Write "none" if you used none.
     validations:
       required: true
   - type: textarea

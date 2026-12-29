@@ -28,11 +28,18 @@ Before submitting a complete task, run at least one complete case with any agent
 - **Don't help.** Give no hints or feedback during the run, and score one final answer. If you had to ask the agent to wrap up, say so.
 - **Report what happened.** List the agent, model, effort setting, date, number of runs and every score, including timeouts and missing answers. Keep the exact prompt and raw final answers with the evidence in the case's `ground_truth` folder. If a run saw anything it shouldn't have, label it and don't count it as a blind result.
 
-If possible, also report what a trivial answer scores, such as a constant guess or a run with the prompt only. This shows how much of the score comes from the clues.
+Report two more numbers:
+
+- **The most direct script (required).** Write the shortest program you can that uses only the inputs, such as reading off a maximum, applying the textbook formula or averaging the inputs, and score it. This shows how much of the task is left once the obvious computation is done. If no such script makes sense for your task, say why.
+- **A trivial answer (if possible).** Score a constant guess or a run with the prompt only. This shows how much of the score comes from the clues.
 
 ## Submit a task by pull request
 
 Use one PR per task. Include all its cases together. If you have an idea issue, link it in the PR. No prior issue is required.
+
+- **Start with one.** If this is your first task here, open a single PR and wait for our first reply before sending more. We are a small team, and an early answer on fit saves you from rebuilding several tasks.
+- **Agent-drafted PRs start as drafts.** If a coding agent wrote the PR, open it as a draft, name the agent and model, and leave the contributor checks unticked. Mark it ready once you have read every file and verified the checks yourself.
+- **Three answers are yours to write.** The template asks what is hidden from the solver, which clues point to it and what the most direct script scores. Write these yourself, without an AI assistant, in Chinese or English. They tell us how you see the task, which a generated summary does not.
 
 1. [Fork the dataset](https://github.com/THUAIS-Lab/PoirotBench-Dataset/fork), clone your fork and create a branch. Prepare the **full task folder** with the [task kit](contributing/README.md) outside the clone. The example below assumes the folder is named `shadow_speed` and sits next to the clone.
 2. From the root of your clone, run the commands below. If you already have a ZIP from the kit, skip the pack command and point `prepare-pr` to that ZIP.
