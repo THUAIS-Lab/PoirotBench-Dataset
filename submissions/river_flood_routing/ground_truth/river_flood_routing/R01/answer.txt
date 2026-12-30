@@ -1,0 +1,5 @@
+Case river_flood_routing/R01 (Potomac River (Point of Rocks -> Little Falls, ~40 mi))
+peak_downstream_cfs: 68100.0
+peak_hour: 193
+mean_downstream_cfs: 28911.1
+min_downstream_cfs: 8420.0

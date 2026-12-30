@@ -1,0 +1,5 @@
+Case river_flood_routing/R02 (Susquehanna River (Harrisburg -> Marietta, ~26 mi))
+peak_downstream_cfs: 190000.0
+peak_hour: 184
+mean_downstream_cfs: 96265.5
+min_downstream_cfs: 36200.0

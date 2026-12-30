@@ -1,0 +1,10 @@
+You are given 240 consecutive hourly discharge measurements (`hydrograph.csv`) from an upstream river streamgage (`upstream_cfs`, hours 0..239) and a synchronized downstream river streamgage (`downstream_cfs_calib`, provided ONLY for calibration hours 0..71 and withheld for hours 72..239).
+
+Using the 72-hour calibration overlap to infer wave travel lag, channel attenuation, and lateral-inflow scaling, reconstruct four summary metrics of the withheld downstream discharge over hours `72..239`:
+1. `peak_downstream_cfs` (float): maximum downstream discharge (cubic feet per second) in hours 72..239.
+2. `peak_hour` (int): `hour_idx` (in `72..239`) at which `peak_downstream_cfs` occurs.
+3. `mean_downstream_cfs` (float): mean downstream discharge (cfs) across hours 72..239.
+4. `min_downstream_cfs` (float): minimum downstream discharge (cfs) across hours 72..239.
+
+Allowed tools: local Python/numerical scripts only; no web search or external lookups.
+Return a single JSON object with those four exact keys.

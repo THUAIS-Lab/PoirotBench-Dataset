@@ -1,0 +1,35 @@
+[
+  {
+    "id": "river_flood_routing/R01",
+    "answer": {
+      "peak_downstream_cfs": 68100.0,
+      "peak_hour": 193,
+      "mean_downstream_cfs": 28911.1,
+      "min_downstream_cfs": 8420.0
+    },
+    "points": 100,
+    "why": "Exact downstream hydrograph reconstruction"
+  },
+  {
+    "id": "river_flood_routing/R01",
+    "answer": {
+      "peak_downstream_cfs": 68100.0,
+      "peak_hour": 200,
+      "mean_downstream_cfs": 28911.1,
+      "min_downstream_cfs": 11367.0
+    },
+    "points": 67,
+    "why": "Correct peak/mean, partial timing, missed minimum"
+  },
+  {
+    "id": "river_flood_routing/R01",
+    "answer": {
+      "peak_downstream_cfs": 27240.0,
+      "peak_hour": 72,
+      "mean_downstream_cfs": 11564.4,
+      "min_downstream_cfs": 3368.0
+    },
+    "points": 0,
+    "why": "Unscaled constant baseline misses every metric"
+  }
+]

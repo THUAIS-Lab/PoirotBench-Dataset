@@ -1,0 +1,5 @@
+Case river_flood_routing/R03 (Delaware River (Port Jervis -> Trenton, ~118 mi))
+peak_downstream_cfs: 63500.0
+peak_hour: 206
+mean_downstream_cfs: 30392.3
+min_downstream_cfs: 12200.0

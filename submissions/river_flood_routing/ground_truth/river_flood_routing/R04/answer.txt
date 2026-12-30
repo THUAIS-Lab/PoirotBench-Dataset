@@ -1,0 +1,5 @@
+Case river_flood_routing/R04 (James River (Cartersville -> Richmond, ~44 mi))
+peak_downstream_cfs: 47400.0
+peak_hour: 187
+mean_downstream_cfs: 19525.7
+min_downstream_cfs: 4630.0

@@ -1,0 +1,13 @@
+{
+  "id": "river_flood_routing/R01",
+  "answer": {
+    "peak_downstream_cfs": 68100.0,
+    "peak_hour": 193,
+    "mean_downstream_cfs": 28911.1,
+    "min_downstream_cfs": 8420.0
+  },
+  "evidence": [
+    "reference_downstream.csv",
+    "evidence.md"
+  ]
+}

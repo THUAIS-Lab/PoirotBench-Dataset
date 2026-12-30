@@ -1,0 +1,55 @@
+{
+  "task": "river_flood_routing",
+  "title": "Infer downstream river discharge hydrograph from upstream streamgage and short overlap",
+  "category": "reconstruct + estimate",
+  "grading": "automatic",
+  "difficulty": "Downstream hydrographs exhibit kinematic wave travel lag, peak attenuation/dispersion, and non-constant lateral tributary inflow across 26-118 mile river reaches.",
+  "solution": "Fit a Muskingum or lagged linear-reservoir routing model plus lateral inflow scaling on the 72-hour calibration overlap, then propagate the upstream discharge trace across hours 72..239.",
+  "sources": "USGS National Water Information System (NWIS) instantaneous discharge records for four paired river reaches (Potomac, Susquehanna, Delaware, James).",
+  "reuse_terms": "U.S. Government public domain data (USGS NWIS); unrestricted public redistribution.",
+  "privacy": "Unmanned federal hydrological streamgage discharge telemetry with calendar dates stripped from solver inputs; zero personal data.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/river_flood_routing/score.py",
+  "grading_files": [
+    "grading/river_flood_routing/score.py"
+  ],
+  "cases": [
+    {
+      "case": "R01",
+      "inputs": [
+        "hydrograph.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "240h paired USGS streamgages (01638500 -> 01646500)"
+    },
+    {
+      "case": "R02",
+      "inputs": [
+        "hydrograph.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "240h paired USGS streamgages (01570500 -> 01576000)"
+    },
+    {
+      "case": "R03",
+      "inputs": [
+        "hydrograph.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "240h paired USGS streamgages (01434000 -> 01463500)"
+    },
+    {
+      "case": "R04",
+      "inputs": [
+        "hydrograph.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "240h paired USGS streamgages (02035000 -> 02037500)"
+    }
+  ]
+}
