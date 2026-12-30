@@ -1,0 +1,42 @@
+[
+  {
+    "id": "pleth_respiration/P01",
+    "answer": {
+      "mean_hr_bpm": 91.95,
+      "mean_rr_brpm": 22.33,
+      "rr_trend": "decreasing"
+    },
+    "points": 100,
+    "why": "Exact heart rate, respiratory rate, and trend match"
+  },
+  {
+    "id": "pleth_respiration/P01",
+    "answer": {
+      "mean_hr_bpm": 91.95,
+      "mean_rr_brpm": 23.83,
+      "rr_trend": "decreasing"
+    },
+    "points": 75,
+    "why": "Exact HR and trend, RR within 2.0 BrPM partial band"
+  },
+  {
+    "id": "pleth_respiration/P01",
+    "answer": {
+      "mean_hr_bpm": 91.95,
+      "mean_rr_brpm": 14.0,
+      "rr_trend": "increasing"
+    },
+    "points": 30,
+    "why": "Correct HR from PPG pulse peaks but missed respiratory modulation"
+  },
+  {
+    "id": "pleth_respiration/P01",
+    "answer": {
+      "mean_hr_bpm": 70.0,
+      "mean_rr_brpm": 14.0,
+      "rr_trend": "increasing"
+    },
+    "points": 0,
+    "why": "Generic adult resting prior fails all three tolerances"
+  }
+]

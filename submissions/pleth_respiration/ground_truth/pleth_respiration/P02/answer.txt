@@ -1,0 +1,4 @@
+Case pleth_respiration/P02
+mean_hr_bpm: 76.65 BPM (synchronized 3-lead ECG monitor average over 0-179 s)
+mean_rr_brpm: 17.57 BrPM (synchronized thoracic impedance pneumography average; first half 17.41, second half 17.73, delta +0.32)
+rr_trend: stable

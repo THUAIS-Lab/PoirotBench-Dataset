@@ -1,0 +1,55 @@
+{
+  "task": "pleth_respiration",
+  "title": "Recover respiratory rate and heart rate from raw optical photoplethysmography",
+  "category": "estimate + reconstruct",
+  "grading": "automatic",
+  "difficulty": "Heart rate is prominent in PPG systolic peaks, but respiratory rate is encoded only as weak secondary modulations (baseline wander, pulse amplitude, and inter-beat interval modulation) that are easily confounded by motion and cardiac harmonics.",
+  "solution": "Bandpass-filter the 125 Hz PPG to extract systolic peaks and instantaneous heart rate, then fuse respiratory-induced intensity variation (RIIV), amplitude variation (RIAV), and frequency variation (RIFV) spectral peaks in 0.1-0.6 Hz across first and second 90-second halves.",
+  "sources": "PhysioNet BIDMC PPG and Respiration Dataset v1.0.0 (records bidmc_01, bidmc_03, bidmc_05, bidmc_07; Pimentel et al., IEEE Trans. Biomed. Eng. 2017).",
+  "reuse_terms": "Released under Creative Commons Attribution 4.0 International (CC BY 4.0) via PhysioNet; full attribution preserved.",
+  "privacy": "De-identified PhysioNet physiological waveform traces containing only relative time and voltage/pleth samples; zero patient identifiers, dates, names, or demographics.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/pleth_respiration/score.py",
+  "grading_files": [
+    "grading/pleth_respiration/score.py"
+  ],
+  "cases": [
+    {
+      "case": "P01",
+      "inputs": [
+        "pleth.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "180s clinical PPG at 125 Hz (BIDMC record 01)"
+    },
+    {
+      "case": "P02",
+      "inputs": [
+        "pleth.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "180s clinical PPG at 125 Hz (BIDMC record 03)"
+    },
+    {
+      "case": "P03",
+      "inputs": [
+        "pleth.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "180s clinical PPG at 125 Hz (BIDMC record 05)"
+    },
+    {
+      "case": "P04",
+      "inputs": [
+        "pleth.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "180s clinical PPG at 125 Hz (BIDMC record 07)"
+    }
+  ]
+}

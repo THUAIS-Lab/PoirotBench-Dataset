@@ -1,0 +1,13 @@
+{
+  "id": "pleth_respiration/P02",
+  "answer": {
+    "mean_hr_bpm": 76.65,
+    "mean_rr_brpm": 17.57,
+    "rr_trend": "stable"
+  },
+  "evidence": [
+    "reference_numerics.csv",
+    "reference_ecg_resp_25hz.csv",
+    "evidence.md"
+  ]
+}

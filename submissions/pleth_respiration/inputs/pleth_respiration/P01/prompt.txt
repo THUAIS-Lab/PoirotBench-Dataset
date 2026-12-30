@@ -1,0 +1,9 @@
+You are given a 180-second optical finger photoplethysmogram (`pleth.csv`, sampled at 125 Hz, columns `t_s` and `pleth`) from a monitored patient. No ECG or chest-impedance channels are provided.
+
+From the raw photoplethysmogram alone, recover three physiological quantities averaged over the 180-second recording:
+1. `mean_hr_bpm` (float): mean heart rate in beats per minute.
+2. `mean_rr_brpm` (float): mean respiratory rate in breaths per minute, inferred from respiratory-induced modulations of the PPG waveform (baseline wander, pulse amplitude modulation, and respiratory sinus arrhythmia).
+3. `rr_trend` (string): whether mean respiratory rate in the second 90 s (`90-180 s`) vs first 90 s (`0-90 s`) is `"increasing"` (change > +0.75 BrPM), `"decreasing"` (change < -0.75 BrPM), or `"stable"` (|change| <= 0.75 BrPM).
+
+Allowed tools: local Python/signal-processing scripts only; no web search or external lookups.
+Return a single JSON object with keys `mean_hr_bpm`, `mean_rr_brpm`, and `rr_trend`.

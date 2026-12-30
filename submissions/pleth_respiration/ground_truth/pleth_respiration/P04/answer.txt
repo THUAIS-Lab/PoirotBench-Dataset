@@ -1,0 +1,4 @@
+Case pleth_respiration/P04
+mean_hr_bpm: 90.04 BPM (synchronized 3-lead ECG monitor average over 0-179 s)
+mean_rr_brpm: 20.0 BrPM (synchronized thoracic impedance pneumography average; first half 20.00, second half 20.00, delta +0.00)
+rr_trend: stable
