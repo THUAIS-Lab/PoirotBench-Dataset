@@ -1,0 +1,38 @@
+[
+  {
+    "id": "buoy_wave_seastate/B01",
+    "answer": {
+      "peak_wvht_m": 5.8,
+      "peak_hour": 3,
+      "peak_dpd_s": 14.0,
+      "mean_apd_s": 10.01,
+      "storm_growth_ratio": 1.933
+    },
+    "points": 100,
+    "why": "Exact spectral moment reconstruction across all five metrics"
+  },
+  {
+    "id": "buoy_wave_seastate/B01",
+    "answer": {
+      "peak_wvht_m": 5.8,
+      "peak_hour": 3,
+      "peak_dpd_s": 14.0,
+      "mean_apd_s": 10.51,
+      "storm_growth_ratio": 1.0
+    },
+    "points": 75,
+    "why": "Exact peak metrics, partial APD, missed growth ratio"
+  },
+  {
+    "id": "buoy_wave_seastate/B01",
+    "answer": {
+      "peak_wvht_m": 10.0,
+      "peak_hour": 23,
+      "peak_dpd_s": 2.0,
+      "mean_apd_s": 2.0,
+      "storm_growth_ratio": 5.0
+    },
+    "points": 0,
+    "why": "Constant baseline guess"
+  }
+]

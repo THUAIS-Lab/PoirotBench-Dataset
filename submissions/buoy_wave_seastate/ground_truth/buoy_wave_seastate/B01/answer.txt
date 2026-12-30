@@ -1,0 +1,6 @@
+Case buoy_wave_seastate/B01 (NOAA NDBC station 46042, 48h)
+peak_wvht_m: 5.8
+peak_hour: 3
+peak_dpd_s: 14.0
+mean_apd_s: 10.01
+storm_growth_ratio: 1.933

@@ -1,0 +1,55 @@
+{
+  "task": "buoy_wave_seastate",
+  "title": "Reconstruct ocean sea-state metrics from raw non-uniform wave spectra",
+  "category": "reconstruct + estimate",
+  "grading": "automatic",
+  "difficulty": "NOAA NDBC frequency bins have non-uniform bandwidths df_k widening at higher frequencies; naive uniform sums distort m_0 and especially the second spectral moment m_2 required for average wave period APD = sqrt(m_0/m_2).",
+  "solution": "Integrate non-uniform bin widths df_k to obtain m_0 = sum S(f_k) df_k and m_2 = sum f_k^2 S(f_k) df_k per hour, yielding H_s = 4*sqrt(m_0), DPD = 1/f_peak, and APD = sqrt(m_0/m_2).",
+  "sources": "NOAA National Data Buoy Center (NDBC) realtime2 archives for stations 46042, 46026, 41009, and 44013.",
+  "reuse_terms": "U.S. Government public domain data (NOAA NDBC); unrestricted public redistribution.",
+  "privacy": "Unmanned offshore oceanographic buoy telemetry with timestamps and station IDs stripped from solver inputs; zero personal data.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/buoy_wave_seastate/score.py",
+  "grading_files": [
+    "grading/buoy_wave_seastate/score.py"
+  ],
+  "cases": [
+    {
+      "case": "B01",
+      "inputs": [
+        "wave_spectra.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "48h NOAA NDBC buoy spectral log (station 46042)"
+    },
+    {
+      "case": "B02",
+      "inputs": [
+        "wave_spectra.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "48h NOAA NDBC buoy spectral log (station 46026)"
+    },
+    {
+      "case": "B03",
+      "inputs": [
+        "wave_spectra.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "48h NOAA NDBC buoy spectral log (station 41009)"
+    },
+    {
+      "case": "B04",
+      "inputs": [
+        "wave_spectra.csv"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "48h NOAA NDBC buoy spectral log (station 44013)"
+    }
+  ]
+}

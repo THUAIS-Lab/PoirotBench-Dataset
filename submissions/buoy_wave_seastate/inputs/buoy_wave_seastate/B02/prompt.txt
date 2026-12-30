@@ -1,0 +1,11 @@
+You are given 48 consecutive hourly non-directional ocean wave energy spectral density logs (`wave_spectra.csv`, column `hour_idx` from 0 to 47, followed by spectral density `S(f)` in m^2/Hz at each frequency bin `S_<freq>Hz`).
+
+From these raw frequency-domain spectral densities alone, reconstruct five sea-state summary parameters matching the buoy's standard meteorological report:
+1. `peak_wvht_m` (float): maximum significant wave height (m) over the sequence.
+2. `peak_hour` (int): `hour_idx` at which `peak_wvht_m` occurs.
+3. `peak_dpd_s` (float): dominant wave period (seconds) at `peak_hour`.
+4. `mean_apd_s` (float): mean average wave period (seconds) across all hours.
+5. `storm_growth_ratio` (float): ratio `max(WVHT) / min(WVHT)` across the sequence.
+
+Allowed tools: local Python/numerical scripts only; no web search or external lookups.
+Return a single JSON object with those five exact keys.

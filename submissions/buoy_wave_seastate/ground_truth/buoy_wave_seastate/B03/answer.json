@@ -1,0 +1,14 @@
+{
+  "id": "buoy_wave_seastate/B03",
+  "answer": {
+    "peak_wvht_m": 2.0,
+    "peak_hour": 38,
+    "peak_dpd_s": 6.0,
+    "mean_apd_s": 5.97,
+    "storm_growth_ratio": 1.429
+  },
+  "evidence": [
+    "reference_stdmet.csv",
+    "evidence.md"
+  ]
+}
