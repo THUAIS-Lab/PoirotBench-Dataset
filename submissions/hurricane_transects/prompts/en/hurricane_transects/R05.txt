@@ -1,0 +1,22 @@
+Can a single Doppler radar recover the wind measured by an aircraft crossing a hurricane?
+
+In this historical exercise a ground radar scanned a Northern Hemisphere tropical cyclone. An aircraft crossed its core at approximately 700 hPa. Its horizontal wind observations are withheld. Estimate the Earth-relative air velocity at every actual track point. Aircraft motion and ocean-surface winds are outside the target. This exercise is for offline retrospective evaluation only.
+
+Inputs
+
+track.csv is chronological. t_s gives seconds relative to an airborne vortex fix. The aircraft is normally near the center at that time. x_km and y_km are eastward and northward distances in a local plane centered on the radar. These coordinates preserve the azimuth and geodesic range from the radar. The underlying aircraft positions have only arcminute resolution. Finite differences of successive positions are poor estimates of ground speed. alt_m gives geopotential altitude in meters. Each target is a 30-second mean flight-level wind sampled along the aircraft path, centered on the time in that row.
+
+Open radar.npz with numpy.load("radar.npz", allow_pickle=False). Each row represents one actual radar ray.
+
+• sweep indexes scans. Each scan is limited to an azimuth sector facing the area of interest. time_s uses the aircraft clock. az_deg is clockwise from north, and elev_deg above horizontal, in degrees. site_alt_m is the antenna altitude in meters, a scalar.
+• range_km is a common 1D vector of slant ranges. dbz and vr_mps are ray by gate matrices of reflectivity in dBZ and Doppler radial velocity in m/s. Positive velocity is away from the radar. NaNs mark unavailable measurements. Some sweeps contain reflectivity only and the same elevation may be swept several times.
+• nyq_mps gives the Nyquist velocity for each ray. At high speeds the radial velocity can fold, with an ambiguity of integer multiples of twice that limit. You may exploit physical consistency across space, time, elevation or different pulse repetition frequencies. Radar measures the line-of-sight motion of scatterers in its beam. The transverse component is unobserved. Scan timing, curvature, shear, precipitation and clutter matter. You may use a 4/3 Earth-radius approximation for beam height.
+• Report wind vectors pointing in the direction of motion, positive east and north in the radar plane. Rotate horizontal radial and transverse components at each point into the plane using the radar azimuth at that point. Absolute geographic coordinates are unnecessary.
+
+Submission
+
+Save UTF-8 answer.json with exactly one field, uv. Its value must be an array in track.csv row order, one pair of finite numbers [eastward, northward] in m/s per row. Also retain a short method note and reproducible code explaining the folding and transverse-wind treatment and uncertainty. Only the JSON is scored automatically.
+
+Let E be the sum of the Euclidean lengths of the two-dimensional vector errors and S the sum of the observed wind speeds. The score is 100 × max(0, 1 − E/S). Predicting calm everywhere scores zero. Malformed output, duplicate keys, missing rows or no submission also score zero. Give your best estimates. Instrument differences and the unobserved direction can preclude exact pointwise recovery.
+
+Use only the two supplied files and local coding, numerical and plotting tools. No internet, source or storm lookup, other models, pretrained weights, external weather data, other cases or answer keys. Work independently and submit just one final answer.
