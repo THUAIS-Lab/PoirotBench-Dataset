@@ -1,0 +1,75 @@
+{
+  "task": "hurricane_transects",
+  "title": "Wind across the eye from a single ground radar",
+  "category": "estimate",
+  "difficulty": "The measured line-of-sight motion is folded at multiple Nyquist limits. Beam heights, sample times and aircraft positions differ. The transverse component requires structural assumptions. A track-only circular prior is already informative. Scores should be compared against it.",
+  "solution": "Fit an advecting vortex to the wrapped radial velocities, use spatially weighted residuals for smaller features, then evaluate the wind in the radar plane on the actual aircraft transect. Verify with independent Air Force flight-level observations.",
+  "sources": "NOAA NEXRAD Level II via the NOAA Open Data Dissemination archive and U.S. Air Force reconnaissance via https://www.nhc.noaa.gov/archive/recon/. Full URLs, observation dates and product hashes appear in each source.json.",
+  "reuse_terms": "## Credit and reuse\n\nNOAA NEXRAD Level II observations are available under the [NOAA open data terms](https://registry.opendata.aws/noaa-nexrad/). The NHC archive distributes historical U.S. Air Force reconnaissance messages. The underlying U.S. government material is in the public domain in the United States and is not subject to U.S. copyright protection. See the [NWS notice](https://www.weather.gov/disclaimer). There is no claim of ownership of the observations. The selection, coordinate conversions, masks and all task materials are independent research work. No government affiliation or endorsement is implied. These transformed data and estimates are for historical evaluation only.",
+  "privacy": "Historical public meteorological instrument data. All dates, unit identifiers, center fixes, geographic station names, source filenames and absolute coordinates are confined to the review side. Aircraft call signs in the unmodified bulletins designate the flight. No personnel roster or personal identifiers are used. Public weather data allow re-identification of storms.",
+  "cleared_for_release": true,
+  "grading": "automatic",
+  "partial_credit": true,
+  "scoring_command": "python3 grading/hurricane_transects/score.py --examples",
+  "grading_files": [
+    "grading/hurricane_transects/score.py",
+    "grading/hurricane_transects/direct_baseline.py"
+  ],
+  "cases": [
+    {
+      "case": "R01",
+      "inputs": [
+        "track.csv",
+        "radar.npz"
+      ],
+      "weight": 1,
+      "prompt_language": "zh",
+      "condition": "Single ground radar and a flight path",
+      "level": ""
+    },
+    {
+      "case": "R02",
+      "inputs": [
+        "track.csv",
+        "radar.npz"
+      ],
+      "weight": 1,
+      "prompt_language": "zh",
+      "condition": "Single ground radar and a flight path",
+      "level": ""
+    },
+    {
+      "case": "R03",
+      "inputs": [
+        "track.csv",
+        "radar.npz"
+      ],
+      "weight": 1,
+      "prompt_language": "zh",
+      "condition": "Single ground radar and a flight path",
+      "level": ""
+    },
+    {
+      "case": "R04",
+      "inputs": [
+        "track.csv",
+        "radar.npz"
+      ],
+      "weight": 1,
+      "prompt_language": "zh",
+      "condition": "Single ground radar and a flight path",
+      "level": ""
+    },
+    {
+      "case": "R05",
+      "inputs": [
+        "track.csv",
+        "radar.npz"
+      ],
+      "weight": 1,
+      "prompt_language": "zh",
+      "condition": "Single ground radar and a flight path",
+      "level": ""
+    }
+  ]
+}
