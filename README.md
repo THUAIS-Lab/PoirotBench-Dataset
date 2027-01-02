@@ -1,6 +1,6 @@
 # PoirotBench
 
-[Project website](https://poirotbench.com/) · [Media packs](#media-packs) · [Case index](cases.csv) · [Scoring](SCORING.md) · [Citation](https://poirotbench.com/#citation) · [Contribute](CONTRIBUTING.md) · [中文说明](README.zh-CN.md)
+[Project website](https://poirotbench.com/) · [Media packs](#media-packs) · [Case index](cases.csv) · [Scoring](SCORING.md) · [Citation](https://poirotbench.com/#citation) · [Contribute](CONTRIBUTING.md) · [WeChat & Slack](https://poirotbench.com/join) · [中文说明](README.zh-CN.md)
 
 **What can a model reconstruct from traces of an event it did not witness?** A still image and roadside audio stand in for a traffic video. Torn fragments and the sound of paper ripping preserve clues to the order of events. PoirotBench measures how well models reconstruct hidden events, identify targets and estimate physical quantities from indirect evidence.
 
@@ -112,6 +112,8 @@ The reported scores include all 87 original cases. Each task contributes equally
 See [source notes](SOURCES.md) before redistributing any media. The materials include third-party recordings and content from contributors. No blanket license for those works is implied.
 
 ## Contribute a task
+
+Still shaping an idea? [Join us on WeChat or Slack](https://poirotbench.com/join) to discuss which clues to share and how to verify an answer. No files or GitHub issue needed.
 
 **[Submit a task by pull request](CONTRIBUTING.md#submit-a-task-by-pull-request)** or **[propose an idea](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=idea.yml)**. A complete task can go straight to a PR. Use the [task kit](contributing/README.md) for the inputs, prompts, independent answer key and scoring script. Keep large files in the downloadable archive. Prefer to skip Git? [Send the ZIP](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=task.yml) and a maintainer can open the PR. Check [public sharing, review and credit](CONTRIBUTING.md) first.
 

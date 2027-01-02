@@ -5,6 +5,7 @@ What can an agent infer from the clues alone? How would you check the answer ind
 | What you have | Where to start |
 | --- | --- |
 | A complete task | **[Submit a task by pull request](#submit-a-task-by-pull-request)**. You can go straight to a PR. |
+| An early idea | [Discuss it on WeChat or Slack](https://poirotbench.com/join). No files or GitHub issue needed. |
 | A research question | **[Propose an idea](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=idea.yml)**. Describe the clue, the target, a plausible solution and the independent check. No files or model runs needed. |
 | A package, but no Git workflow | **[Send a ZIP](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=task.yml)**. A maintainer can open the PR for you. If you have an idea issue, add the package there. |
 

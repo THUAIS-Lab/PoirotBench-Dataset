@@ -1,12 +1,14 @@
 # PoirotBench 数据说明
 
-[项目主页](https://poirotbench.com/) · [下载媒体包](https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases) · [逐题索引](cases.csv) · [引用方式](https://poirotbench.com/#citation) · [英文说明](README.md)
+[项目主页](https://poirotbench.com/) · [下载媒体包](https://github.com/THUAIS-Lab/PoirotBench-Dataset/releases) · [逐题索引](cases.csv) · [引用方式](https://poirotbench.com/#citation) · [微信共创群与 Slack](https://poirotbench.com/join) · [英文说明](README.md)
 
 首批收录 22 项任务的 87 道计分题。所有题目都保留了原评测题面、英文题面、文字答案、结构化答案和评分规则。后续还会开放更多任务。
 
 **其中 21 项任务的 84 道题可以下载输入素材。** 寻人任务的三段视频含有清晰正脸，暂不公开。原题、目标出现的时间区间和已有成绩仍可查阅。公开素材重测时请跳过这三题，脚本会给出已完成任务的成绩，保留总分为空。原评测的 22 项任务均分保持不变。
 
 ## 贡献新任务
+
+有个想法，还没想好怎么出题？欢迎加入[微信共创群或 Slack](https://poirotbench.com/join)，一起聊聊给智能体哪些线索、怎样验证答案。讨论前无需准备素材或提交 Issue。
 
 完整任务优先[提交 Pull Request](CONTRIBUTING.md#submit-a-task-by-pull-request)，可直接开 PR。只有想法时，先[开一个 Issue](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=idea.yml)，说明给什么线索、要推断什么、怎么解和怎样验证。暂时不用 Git 也可以[交 ZIP](https://github.com/THUAIS-Lab/PoirotBench-Dataset/issues/new?template=task.yml)，由维护者协助开 PR。已有提案可在原 Issue 里补交材料。
 
