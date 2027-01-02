@@ -1,0 +1,204 @@
+{
+  "id": "g1_contact_recovery/XYZ",
+  "answer": {
+    "X": {
+      "events": [
+        {
+          "ms": 2560,
+          "part": "shin",
+          "side": "R",
+          "rung": 1,
+          "sustained": false,
+          "impulse_Ns": 15.338735891225504
+        },
+        {
+          "ms": 3014,
+          "part": "shin",
+          "side": "R",
+          "rung": 1,
+          "sustained": false,
+          "impulse_Ns": 12.829653112513274
+        },
+        {
+          "ms": 3034,
+          "part": "foot",
+          "side": "L",
+          "rung": 1,
+          "sustained": true,
+          "impulse_Ns": 68.59136717599918
+        },
+        {
+          "ms": 3512,
+          "part": "foot",
+          "side": "R",
+          "rung": 2,
+          "sustained": true,
+          "impulse_Ns": 67.4882797669631
+        },
+        {
+          "ms": 4164,
+          "part": "foot",
+          "side": "L",
+          "rung": 2,
+          "sustained": true,
+          "impulse_Ns": 96.78348717920122
+        },
+        {
+          "ms": 4860,
+          "part": "shin",
+          "side": "L",
+          "rung": 3,
+          "sustained": true,
+          "impulse_Ns": 65.51971316228442
+        },
+        {
+          "ms": 5076,
+          "part": "hand",
+          "side": "R",
+          "rung": 2,
+          "sustained": false,
+          "impulse_Ns": 15.327587690411333
+        }
+      ],
+      "floor_foot": "R",
+      "floor_ms": 5144,
+      "pelvis_ms": 5966,
+      "peak_zone": "head",
+      "pelvis_dz_cm": -105.0329557,
+      "lidar_dz_cm": -150.00787259999998
+    },
+    "Y": {
+      "events": [
+        {
+          "ms": 1714,
+          "part": "thigh",
+          "side": "L",
+          "rung": 2,
+          "sustained": false,
+          "impulse_Ns": 13.84994682762488
+        },
+        {
+          "ms": 1944,
+          "part": "foot",
+          "side": "L",
+          "rung": 1,
+          "sustained": true,
+          "impulse_Ns": 86.54072512812274
+        },
+        {
+          "ms": 2002,
+          "part": "shin",
+          "side": "R",
+          "rung": 2,
+          "sustained": false,
+          "impulse_Ns": 12.461596376574207
+        },
+        {
+          "ms": 2230,
+          "part": "hand",
+          "side": "L",
+          "rung": 4,
+          "sustained": true,
+          "impulse_Ns": 25.820498707324642
+        },
+        {
+          "ms": 2394,
+          "part": "shin",
+          "side": "L",
+          "rung": 2,
+          "sustained": false,
+          "impulse_Ns": 17.34524937362675
+        },
+        {
+          "ms": 2596,
+          "part": "shin",
+          "side": "R",
+          "rung": 1,
+          "sustained": false,
+          "impulse_Ns": 42.17675444272678
+        },
+        {
+          "ms": 2596,
+          "part": "thigh",
+          "side": "R",
+          "rung": 2,
+          "sustained": false,
+          "impulse_Ns": 30.99951506223476
+        }
+      ],
+      "floor_foot": "R",
+      "floor_ms": 2382,
+      "pelvis_ms": 3256,
+      "peak_zone": "hip",
+      "pelvis_dz_cm": 30.164883400000004,
+      "lidar_dz_cm": -20.951518699999998
+    },
+    "Z": {
+      "events": [
+        {
+          "ms": 2026,
+          "part": "shin",
+          "side": "L",
+          "rung": 2,
+          "sustained": false,
+          "impulse_Ns": 13.851167241090208
+        },
+        {
+          "ms": 2306,
+          "part": "foot",
+          "side": "L",
+          "rung": 1,
+          "sustained": true,
+          "impulse_Ns": 67.68489963856268
+        },
+        {
+          "ms": 2782,
+          "part": "foot",
+          "side": "R",
+          "rung": 2,
+          "sustained": true,
+          "impulse_Ns": 32.121444883859674
+        },
+        {
+          "ms": 3096,
+          "part": "foot",
+          "side": "R",
+          "rung": 1,
+          "sustained": true,
+          "impulse_Ns": 30.413745614995914
+        }
+      ],
+      "floor_foot": "L",
+      "floor_ms": 3168,
+      "pelvis_ms": 3494,
+      "peak_zone": "hip",
+      "pelvis_dz_cm": 30.0874615,
+      "lidar_dz_cm": -18.616882800000006
+    }
+  },
+  "evidence": [
+    "X_checks.npz",
+    "X_contacts.npz",
+    "Y_checks.npz",
+    "Y_contacts.npz",
+    "Z_checks.npz",
+    "Z_contacts.npz",
+    "agent_trial.md",
+    "audit.json",
+    "direct.json",
+    "direct_score.json",
+    "evidence.md",
+    "fixed.json",
+    "fixed_score.json",
+    "geometry.json",
+    "input_hashes.json",
+    "instructions.txt",
+    "max_62.json",
+    "max_62_note.txt",
+    "max_62_score.json",
+    "max_63.json",
+    "max_63_note.txt",
+    "max_63_score.json",
+    "scenes.json"
+  ]
+}

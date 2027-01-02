@@ -1,0 +1,53 @@
+Ladder incident investigation | What loaded the ladder?
+
+A maintenance team received three onboard recordings from a G1 humanoid. In each trial the robot fell beside a ladder. The team noticed several abrupt changes in the load at the base of the ladder. Some think that the robot stepped back onto a lower rung before falling. Others suspect that its hands or legs hit the ladder.
+
+For each recording reconstruct the loading events. Which body parts touched which rungs, and when? Reconstruct how the robot returned to the floor. The three trials are independent. A particular sequence can occur repeatedly or never.
+
+1. Available material
+
+X, Y and Z each contain synchronized recordings. Start each clock at 0 ms. Each simulated clip lasts 6.4 seconds and its last synchronized sample is at 6380 ms. Only consider events in the supplied interval.
+
+* *_rgb.mp4 is a torso camera recording at 1280 x 720, 50 fps. Frame f corresponds to 20f ms. Cyan marks the left hand tip, wrist and vicinity of the ankle. Orange marks the right counterparts. Colors indicate side only.
+* *_lidar.npz contains times t_ms and xyz_m indexed by time, ray and coordinate. A torso-mounted LiDAR samples 400 rays every 2 ms. Coordinates in meters are forward, left and up from the LiDAR origin. Range is quantized to millimeters. The zero vector denotes no return. A return may come from the robot itself.
+* Only RGB and LiDAR are supplied. The waist can rotate, so the pelvis and LiDAR may move differently. The ladder force and pelvis specific force records are withheld. Infer the requested quantities from the supplied material.
+* calibration.json provides geometry and calibration. Facing the ladder, world x points forward, y left and z up. The origin is the floor projection of the center of rung 1. Number rungs 1 to 7 from bottom to top. Use the robot's own left and right.
+
+2. Events
+
+List substantial rung loads. Track each combination of body region, side and rung separately. When several contact points in a combination occur at once, sum their forces and count that time only once. Merge contacts separated by less than 80 ms of actual separation. Record the first touch as the onset. Different parts can touch simultaneously. Multiple events can occur on one rung.
+
+For each episode use its first 200 ms, padding the time after the episode with zeros. Sum only the three-dimensional force vectors that the specified body region exerts on that rung, using a sample period of 0.002 s. The magnitude of the resulting impulse vector is J in N·s. Sum vectors before taking their norm. Report events with J at least 12 N·s. Brief impacts may qualify. Individual spikes in the whole ladder's load need not be independent events.
+
+For each event give
+* ms — first touch in integer milliseconds.
+* part — foot includes sole, toe and heel. shin includes ankle shell, lower leg and knee. thigh includes hip and thigh shell. hand denotes the hemispherical end pad. arm includes wrist, forearm and upper arm. trunk includes head, torso and pelvis.
+* side — L or R, or C for the central trunk.
+* rung — integer from 1 to 7.
+* sustained — true if cumulative contact lasts at least 80 ms in the first 200 ms, false otherwise. Exclude gaps.
+* impulse_Ns — your estimate of J.
+
+3. Return to the floor
+
+* floor_ms, floor_foot — time and side of the first new sustained flat-floor contact by either foot after the start of the first sustained foothold on a rung. Ongoing floor contact does not count. Apply the same duration test without an impulse threshold.
+* pelvis_ms — first time the pelvis shell touches the flat floor, even briefly.
+* peak_zone — find the time of maximum magnitude of the pelvis specific force over the entire recording. Within 8 ms on either side, including the endpoints, sum upward impulses from the floor by region. Report the largest contributor. head is the head, hip includes pelvis, hips and thighs, torso is the remaining trunk, arm includes the entire upper limb and hand, leg includes knee and below including feet, and none denotes no floor impulse in the window.
+* pelvis_dz_cm and lidar_dz_cm — height changes of the pelvis center and LiDAR origin respectively from 4600 to 6060 ms, final minus initial in cm, positive upward.
+
+4. Submission
+
+Submit one JSON object keyed by X, Y and Z. Each record must contain the events array and the six fields in section 3. Sort by nondecreasing onset time. Ties are allowed. Use null for uncertain values. An empty array reports no events. Do not submit alternatives. Also give a brief investigation note explaining the last substantial rung load before foot return in each clip. State whether a foot stepped back from a higher to a lower rung and identify an observation that rules out an alternative. The note is for review and carries no extra points.
+
+Use only the supplied files and offline local tools. Do not consult other samples, external material, simulation sources, references or other models. The supplied scoring.txt is translated below.
+
+Scoring
+
+Each record scores out of 100. Average the three unrounded scores equally. The number of events is unknown.
+
+Rung events (80)
+Match predictions to true events one-to-one to maximize total credit. List lengths may differ. Each pair earns up to one point. A correct rung earns 0.15. A correct region earns 0.40 and unlocks 0.20 for the correct side, 0.10 for correct sustained status and 0.15 for absolute impulse error within 4 N·s or 30% of the true value. Multiply this sum by 1 for onset error at most 80 ms, 0.5 for 81–160 ms and 0 otherwise. Award 160 times total pair credit divided by the sum of predicted and true event counts. Misses and extra reports both reduce credit.
+
+Floor and motion (20)
+Foot return and pelvis contact each earn 4 points within 80 ms, 2 within 160 ms. The correct foot earns 4 if the return time error is at most 160 ms. The correct peak zone earns 4. Each height change earns 2 within 8 cm and 1 within 16 cm.
+
+Missing values earn no credit. Report integer times from 0 to 6380 ms, finite values and nonnegative impulses. Follow the required fields and types, without duplicate keys. Simultaneous true events can be matched separately.

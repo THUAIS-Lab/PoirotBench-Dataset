@@ -1,0 +1,34 @@
+G1 ladder incidents | XYZ reference
+
+Verify with python3 -B grading/g1_contact_recovery/evidence.py from the task root.
+Time in ms, impulse in N s and height change in cm. See answer.json for unrounded values.
+
+X   The left shin contacts rung 3. The last qualifying rung event before foot return is a short right hand impact on rung 2. No effective step back.
+time  side  part  rung  sustained  impulse
+2560  R  shin  1  False  15.3387
+3014  R  shin  1  False  12.8297
+3034  L  foot  1  True  68.5914
+3512  R  foot  2  True  67.4883
+4164  L  foot  2  True  96.7835
+4860  L  shin  3  True  65.5197
+5076  R  hand  2  False  15.3276
+Foot R at 5144. Pelvis at 5966. Peak zone head. Height changes -105.0330 pelvis and -150.0079 LiDAR.
+
+Y   The last qualifying rung load before foot return is the left hand on rung 4. Two distinct right leg contacts start simultaneously later. No effective step back.
+time  side  part  rung  sustained  impulse
+1714  L  thigh  2  False  13.8499
+1944  L  foot  1  True  86.5407
+2002  R  shin  2  False  12.4616
+2230  L  hand  4  True  25.8205
+2394  L  shin  2  False  17.3452
+2596  R  shin  1  False  42.1768
+2596  R  thigh  2  False  30.9995
+Foot R at 2382. Pelvis at 3256. Peak zone hip. Height changes 30.1649 pelvis and -20.9515 LiDAR.
+
+Z   The right foot moves from rung 2 down to rung 1 and sustains support there before the left foot returns to the floor.
+time  side  part  rung  sustained  impulse
+2026  L  shin  2  False  13.8512
+2306  L  foot  1  True  67.6849
+2782  R  foot  2  True  32.1214
+3096  R  foot  1  True  30.4137
+Foot L at 3168. Pelvis at 3494. Peak zone hip. Height changes 30.0875 pelvis and -18.6169 LiDAR.
