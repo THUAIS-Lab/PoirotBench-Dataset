@@ -1,0 +1,63 @@
+{
+  "task": "haft_tappeh_sign_sequence",
+  "title": "Read canonical cuneiform sign sequences from ancient clay relief",
+  "category": "reconstruct",
+  "grading": "automatic",
+  "difficulty": "Recognize real cuneiform impressions in authentic 3D-scanned Middle Elamite period clay tablets, matching visually variable wedges to canonical sign identities across 24 previously unseen line sequences. The canonical glyph atlas and disjoint calibrated tablets support visual recognition but cannot reveal the reading directly; multiple similar signs require palaeographic discrimination.",
+  "solution": "Read each marked clay sign in order from left to right, compare its wedge arrangement to modern canonical glyph chart and real calibrated tablet examples, and record the exact Unicode identity. The original source annotation indices and expert sign readings mapped with the released signlist fix each target.",
+  "sources": "Ahlborn, Lukas and Homburg, Timo (2025), MaiCuBeDa HT, heiDATA v1.1 DOI 10.11588/DATA/8TCR5C; source manual transcription workflow documented in peer-reviewed DOI 10.5334/joad.172.",
+  "reuse_terms": "Source photographs/3D surface image renders and source derived data CC BY-SA 4.0; image target annotations also explicitly CC BY-SA 4.0. Derived cards/atlas and source annotations retain attribution and license. Canonical glyph atlas rendered with Noto Sans Cuneiform (SIL OFL 1.1). Original task instructions/scorer MIT.",
+  "privacy": "Ancient inanimate clay tablets; no modern person, private location, metadata or archival identifiers exposed in solver files. All filenames anonymized and raster PNG technical metadata stripped. Source details present only in reviewer evidence.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/haft_tappeh_sign_sequence/score.py",
+  "grading_files": [
+    "grading/haft_tappeh_sign_sequence/score.py"
+  ],
+  "cases": [
+    {
+      "case": "A01",
+      "inputs": [
+        "C01.png",
+        "C02.png",
+        "C03.png",
+        "C04.png",
+        "C05.png",
+        "C06.png",
+        "C07.png",
+        "C08.png",
+        "Q01.png",
+        "Q02.png",
+        "Q03.png",
+        "Q04.png",
+        "Q05.png",
+        "Q06.png",
+        "Q07.png",
+        "Q08.png",
+        "Q09.png",
+        "Q10.png",
+        "Q11.png",
+        "Q12.png",
+        "Q13.png",
+        "Q14.png",
+        "Q15.png",
+        "Q16.png",
+        "Q17.png",
+        "Q18.png",
+        "Q19.png",
+        "Q20.png",
+        "Q21.png",
+        "Q22.png",
+        "Q23.png",
+        "Q24.png",
+        "atlas_01.png",
+        "atlas_02.png",
+        "calibration.json",
+        "catalog.json"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "24 query lines from actual ancient tablet relief and 8 disjoint tablet calibration lines."
+    }
+  ]
+}
