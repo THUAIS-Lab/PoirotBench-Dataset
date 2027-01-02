@@ -1,0 +1,45 @@
+{
+  "task": "laser_thermal_crack_trace",
+  "title": "Recover a fatigue-crack centerline from two laser-thermography frames",
+  "category": "reconstruct",
+  "grading": "automatic",
+  "difficulty": "The same stationary fracture can generate a ridge, a discontinuity, or a wake as the heating spot moves. A single contrast-only path can track the heating pattern instead of the fracture. Seven recordings have a range of contrast conditions. Crop midpoint passes 1/7; a paired horizontal-gradient path passes 3/7. This is not a claim of low success rates for all agents.",
+  "solution": "Use the three annotated calibration maps to learn how stable local thermal discontinuities can relate to the centerline. Normalize the paired maps separately, find cues recurring across observations, and trace a smooth centerline jointly across rows. Report intersections at the specified rows. Do not use the source archive or source crosswalk during a blind run.",
+  "sources": "Helvig et al., FLYD-S, kevinhelvig/FLYD commit 210577e2d6175134ae38be785bd2ca7b7a449408; experiment described in DOI 10.1117/12.3000481. Seventeen real grayscale thermal crops and matching deposited manual segmentation masks. Calibration and query recordings have disjoint physical specimens.",
+  "reuse_terms": "The FLYD source frames and mask crops are redistributed under the upstream MIT license, included as FLYD_LICENSE.txt. Original task instructions, metadata and author-written verification code are supplied under the MIT license, included as SUBMISSION_LICENSE.txt. Screen-free PNG crops preserve source pixels after grayscale decoding.",
+  "privacy": "All images are interior grayscale views of bare metal or matching binary annotation masks. No faces, text overlays, voices, accounts, location data, third-party marks or personal records. All PNGs were inspected for metadata and contain only required image chunks. Source identifiers are kept out of the blind material; public specimen/acquisition identifiers appear only in verification evidence.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/laser_thermal_crack_trace/score.py",
+  "grading_files": [
+    "grading/laser_thermal_crack_trace/score.py"
+  ],
+  "cases": [
+    {
+      "case": "A01",
+      "inputs": [
+        "cases.json",
+        "C01_01.png",
+        "C02_01.png",
+        "C03_01.png",
+        "Q01_01.png",
+        "Q01_02.png",
+        "Q02_01.png",
+        "Q02_02.png",
+        "Q03_01.png",
+        "Q03_02.png",
+        "Q04_01.png",
+        "Q04_02.png",
+        "Q05_01.png",
+        "Q05_02.png",
+        "Q06_01.png",
+        "Q06_02.png",
+        "Q07_01.png",
+        "Q07_02.png"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "3 calibration examples and 7 paired experimental recordings"
+    }
+  ]
+}
