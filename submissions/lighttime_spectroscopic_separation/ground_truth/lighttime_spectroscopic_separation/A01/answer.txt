@@ -1,0 +1,28 @@
+Independent spectroscopy of the two stars; absolute separation in km/s at 24 published exposure times.
+
+E01 78.260
+E02 29.720
+E03 56.080
+E04 75.140
+E05 79.800
+E06 59.480
+E07 60.260
+E08 80.670
+E09 186.080
+E10 49.770
+E11 77.890
+E12 72.820
+E13 63.810
+E14 32.210
+E15 110.550
+E16 148.120
+E17 68.620
+E18 17.670
+E19 75.450
+E20 135.830
+E21 199.790
+E22 130.270
+E23 91.270
+E24 193.141
+
+Neither brightness nor the combined mean velocity establishes this key. See evidence.md and withheld_velocities.csv.
