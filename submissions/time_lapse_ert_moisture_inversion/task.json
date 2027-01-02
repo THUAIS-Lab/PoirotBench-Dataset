@@ -1,0 +1,31 @@
+{
+  "task": "time_lapse_ert_moisture_inversion",
+  "title": "Time-Lapse Electrical Resistivity Inversion of Soil-Water Profiles",
+  "category": "reconstruct + estimate",
+  "grading": "automatic",
+  "difficulty": "Recover independently measured, spatially heterogeneous depth-resolved soil moisture variation from real multi-epoch nonlocal four-electrode apparent resistivities and independent thermal observations. The later period contains localized wetting and drying not captured by global regression or persistence. Electrical inverse and calibrated petrophysical problems are coupled.",
+  "solution": "Form 2.5D half-space Green-function sensitivity kernels integrated along the invariant transverse direction, regularized invert common-reference log-resistivity changes, correct with independently measured temperatures, and calibrate physically constrained monotone petrophysical models from earlier independent moisture-probe data. Use grouped calibration date validation to combine model variants.",
+  "sources": "B. Loiseau et al., Dataset for EA-ERT: a new ensemble approach to convert time-lapse ERT data to soil water content, Zenodo DOI 10.5281/zenodo.13142111 (Avignon field data). Actual raw ERT, independently measured neutron water content and temperature, and laboratory starting parameters.",
+  "reuse_terms": "Specific Zenodo dataset CC BY 4.0 International https://creativecommons.org/licenses/by/4.0/ ; original and adapted files credited to all authors with transformations described. Contributor visualization, text, and code CC BY 4.0.",
+  "privacy": "Agricultural field instrument measurements, no human data/private individual information. Solver assets contain only anonymous positions, campaign order and numerical fields; no original source paths, dates, names, source coordinates or hidden audit water measurements. Reviewer source records are publicly licensed.",
+  "cleared_for_release": true,
+  "partial_credit": true,
+  "scoring_command": "python3 -B grading/time_lapse_ert_moisture_inversion/score.py",
+  "grading_files": [
+    "grading/time_lapse_ert_moisture_inversion/score.py",
+    "grading/time_lapse_ert_moisture_inversion/replay_source.py",
+    "grading/time_lapse_ert_moisture_inversion/reference.py"
+  ],
+  "cases": [
+    {
+      "case": "A01",
+      "inputs": [
+        "field_measurements.npz",
+        "field_overview.png"
+      ],
+      "weight": 1,
+      "prompt_language": "en",
+      "condition": "Real time-lapse ERT and separately measured temperature / soil moisture, contiguous later independent campaign audit."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Time-Lapse Electrical Resistivity Inversion of Soil-Water Profiles
+
+Author Xiao Cui (USTC; Independent Researcher if affiliation restrictions apply), task version 1.0. CC BY 4.0. One case A01, positive weight 1. Only declared model-facing prompt and files may be used; no source identifiers or keyed reference.
+
+Scoring: python3 -B grading/time_lapse_ert_moisture_inversion/score.py runs examples; python3 -B grading/time_lapse_ert_moisture_inversion/score.py response.json scores a new response. Python 3.10+, standard library only. Score 36 profiles equally, using pointwise RMS across the available independent measured depths, in volumetric percentage points. Full 100 if RMS <=1.5 pp, half 50 if <=3.0 pp, zero otherwise. Missing or malformed profile earns zero. Values for missing source depths ignored. Return whole JSON response exactly per prompt. Exact key 100.
+
+Source replay: python3 -B grading/time_lapse_ert_moisture_inversion/replay_source.py compares all source hashes, raw instrument valid quadrupoles, calibration and withheld independent neutron-probe values. Input-only reference: python3 -B grading/time_lapse_ert_moisture_inversion/reference.py response.json with NumPy/SciPy, optional independent calibration-only parameter-selection replay. Do not use the key as an inversion prior. A model prediction is not the ground truth; true source independent measured volumes are the key. See separate evidence for rights, source pairing, scientific uncertainty, tolerance and input transformations.
+
+## Independent difficulty check
+A complete fresh GPT-6.2 Sol Medium blind run scored 45.8333/100 on all 36 profiles, with raw response and scoring report included in reviewer evidence. An earlier GPT-6.2 Sol High run was recorded at 55.5556/100; the exact raw response was not retained, so it is disclosed as historical context only, not reproducible evidence. Independent measured source replay and input-only physical reference (62.5/100) were reproduced on the original frozen inputs.

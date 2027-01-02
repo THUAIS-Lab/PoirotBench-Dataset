@@ -1,0 +1,1 @@
+The 36 actual later-campaign water profiles are in answer.json, volumetric percent, 14 depths per probe with null where the source had no measurement. Independent measured values come directly from original neutron-probe CSV and author-paired campaign order. No inversion output is a ground-truth key.
