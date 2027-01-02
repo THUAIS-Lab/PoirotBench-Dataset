@@ -1,0 +1,20 @@
+Cavity corridor feasibility, A01
+
+Work order | Horizontal cost | Vertical cost | Expected code
+---------- | --------------- | ------------- | -------------
+C01 | 8 | 7 | B
+C02 | 13 | infinite | N
+C03 | 8 | infinite | H
+C04 | 8 | infinite | H
+C05 | infinite | 5 | V
+C06 | infinite | 6 | V
+C07 | infinite | 8 | N
+C08 | 5 | 9 | B
+C09 | 8 | infinite | H
+C10 | 8 | 7 | N
+C11 | infinite | 5 | V
+C12 | 6 | 10 | B
+
+The shown costs come from the registered source-published dense FBP at 0.017 inverse mm.
+The costs, witnesses and all stability checks are reproducible with verify_reference.py.
+See evidence.md for independent verification, acceptance conditions and source attribution.
